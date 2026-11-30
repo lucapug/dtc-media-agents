@@ -1,0 +1,80 @@
+{
+  "note": "Keep in sync with cuoco-factory/casting/candidates.json - the open and frontier casting legs must share the same brief.",
+  "style_prefix": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette",
+  "scene_suffix": "in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+  "settings": {
+    "size": "1024x1024",
+    "num_inference_steps": 20,
+    "guidance_scale": 4.5,
+    "seed": 7
+  },
+  "selection_criteria": [
+    "identity legibility: a distinct, memorable face that survives reference-based scene changes",
+    "full body visible: the anchor must carry pose and costume into dance clips",
+    "expressiveness: reads as warm and theatrical, so the balletto feels in character",
+    "style fit: the illustration style must sit well next to the dish illustrations",
+    "clean render: no readable text, no watermarks, no anatomy artifacts"
+  ],
+  "candidates": [
+    {
+      "id": "c01",
+      "slug": "older-mustache-toque",
+      "chef": "a cheerful older italian chef with a thick gray moustache, white toque and red neckerchief",
+      "pose": "holding a wooden spoon up like a conductor baton, mid gesture"
+    },
+    {
+      "id": "c02",
+      "slug": "bandana-beard",
+      "chef": "a confident middle-aged italian chef with a black bandana and a trimmed beard",
+      "pose": "arms crossed, smiling at the camera"
+    },
+    {
+      "id": "c03",
+      "slug": "nonna-rolling-pin",
+      "chef": "a warm smiling italian grandmother chef with silver hair in a bun, floral apron over white chef whites",
+      "pose": "waving hello with one hand, holding a rolling pin in the other"
+    },
+    {
+      "id": "c04",
+      "slug": "young-bun-pizza",
+      "chef": "a young italian chef with dark hair tied in a bun and a striped apron",
+      "pose": "tossing a disc of pizza dough high in the air"
+    },
+    {
+      "id": "c05",
+      "slug": "handlebar-laugh",
+      "chef": "a robust italian chef with a handlebar moustache and thick eyebrows, no hat",
+      "pose": "laughing with eyes closed, both hands resting on his belly"
+    },
+    {
+      "id": "c06",
+      "slug": "tall-toque-elegant",
+      "chef": "a tall thin italian chef with a long white toque and a pencil moustache",
+      "pose": "leaning on a wooden counter with one elbow, poised and elegant"
+    },
+    {
+      "id": "c07",
+      "slug": "freckles-tasting",
+      "chef": "a freckled italian chef with short curly hair and a linen apron",
+      "pose": "tasting from a wooden spoon, eyes wide with delight"
+    },
+    {
+      "id": "c08",
+      "slug": "neckerchief-dance",
+      "chef": "a middle-aged italian chef with a red neckerchief, rolled sleeves and hair under a small white cap",
+      "pose": "mid dance step, one arm up, snapping fingers"
+    },
+    {
+      "id": "c09",
+      "slug": "silver-presenting",
+      "chef": "a stately italian chef with combed back silver hair and a pressed white jacket",
+      "pose": "presenting an empty serving platter with both hands"
+    },
+    {
+      "id": "c10",
+      "slug": "wiry-bowtie-pointing",
+      "chef": "a wiry italian chef with a waxed moustache and a bow tie under his open collar",
+      "pose": "pointing upward with a wooden spoon, one eyebrow raised"
+    }
+  ]
+}

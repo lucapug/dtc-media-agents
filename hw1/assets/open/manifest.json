@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "leg": "open",
+  "run_id": "20261130T145823Z",
+  "spec": {
+    "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+    "revision": "ac0da2ff55fbe434795be0dce883042e4d49e2fc",
+    "variant": "fp16",
+    "gpu": "L40S"
+  },
+  "settings": {
+    "size": "1024x1024",
+    "num_inference_steps": 20,
+    "guidance_scale": 4.5,
+    "seed": 7
+  },
+  "timing": {
+    "ready_s": 0.33,
+    "startup_s": null,
+    "median_gen_s": 2.665,
+    "cached_skips": 0
+  },
+  "candidates": [
+    {
+      "id": "c01",
+      "slug": "older-mustache-toque",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a cheerful older italian chef with a thick gray moustache, white toque and red neckerchief, holding a wooden spoon up like a conductor baton, mid gesture, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "older-mustache-toque-7f322b9b.png",
+      "bytes": 1991043,
+      "sha256": "215ed766b28571c7c1b116006286c3faaa12d22c9e0469ae2ad27be1b4245a81",
+      "latency_s": 11.18131933299992
+    },
+    {
+      "id": "c02",
+      "slug": "bandana-beard",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a confident middle-aged italian chef with a black bandana and a trimmed beard, arms crossed, smiling at the camera, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "bandana-beard-9dc13914.png",
+      "bytes": 1862734,
+      "sha256": "435f9850326b3f5e191a246ba193334d05f9081d0c51be7e556ba68d7bedf854",
+      "latency_s": 2.6230283329987287
+    },
+    {
+      "id": "c03",
+      "slug": "nonna-rolling-pin",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a warm smiling italian grandmother chef with silver hair in a bun, floral apron over white chef whites, waving hello with one hand, holding a rolling pin in the other, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "nonna-rolling-pin-acb12b61.png",
+      "bytes": 1970048,
+      "sha256": "4483e656bbd1d99eee00c6171d09c6e20f523f451ef51ef37d928334bc38ba18",
+      "latency_s": 2.804581917000178
+    },
+    {
+      "id": "c04",
+      "slug": "young-bun-pizza",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a young italian chef with dark hair tied in a bun and a striped apron, tossing a disc of pizza dough high in the air, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "young-bun-pizza-49f49225.png",
+      "bytes": 1925432,
+      "sha256": "0459b682352791aa70911fce7609f562a248077622f681c081d9684bcff6e83b",
+      "latency_s": 2.634903750000376
+    },
+    {
+      "id": "c05",
+      "slug": "handlebar-laugh",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a robust italian chef with a handlebar moustache and thick eyebrows, no hat, laughing with eyes closed, both hands resting on his belly, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "handlebar-laugh-5dbcd3c4.png",
+      "bytes": 1858175,
+      "sha256": "b272e192138f82b1007ffa8504e6d25ebf6396ce45adb67f6de7fa2e7bec36b4",
+      "latency_s": 2.695151291000002
+    },
+    {
+      "id": "c06",
+      "slug": "tall-toque-elegant",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a tall thin italian chef with a long white toque and a pencil moustache, leaning on a wooden counter with one elbow, poised and elegant, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "tall-toque-elegant-52672dfc.png",
+      "bytes": 1940123,
+      "sha256": "f529c7c8aae19691141b457e663b45845984a9a38de7fc1618e381cca667e5e9",
+      "latency_s": 2.6080402080006024
+    },
+    {
+      "id": "c07",
+      "slug": "freckles-tasting",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a freckled italian chef with short curly hair and a linen apron, tasting from a wooden spoon, eyes wide with delight, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "freckles-tasting-a635d4da.png",
+      "bytes": 2075856,
+      "sha256": "2f56be525095d0b7964c1500f2916dcdbc6d85b396568ec23fa0f5da97199bf4",
+      "latency_s": 3.1447119589993235
+    },
+    {
+      "id": "c08",
+      "slug": "neckerchief-dance",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a middle-aged italian chef with a red neckerchief, rolled sleeves and hair under a small white cap, mid dance step, one arm up, snapping fingers, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "neckerchief-dance-cb224409.png",
+      "bytes": 1872499,
+      "sha256": "2ea200e1d06ad65592631915b533cb0e2b0e785e0ac2b7f465124cf134e9bd2b",
+      "latency_s": 2.735713041998679
+    },
+    {
+      "id": "c09",
+      "slug": "silver-presenting",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a stately italian chef with combed back silver hair and a pressed white jacket, presenting an empty serving platter with both hands, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "silver-presenting-df86fb5c.png",
+      "bytes": 1831917,
+      "sha256": "14af81cd7fc0fcf41254570b96ae478c07574fd3b473cd74e005d930c6276d73",
+      "latency_s": 2.6261094999990746
+    },
+    {
+      "id": "c10",
+      "slug": "wiry-bowtie-pointing",
+      "prompt": "warm hand-painted storybook illustration, soft gouache textures, gentle dark outlines, muted terracotta olive and cream palette, full body portrait of a wiry italian chef with a waxed moustache and a bow tie under his open collar, pointing upward with a wooden spoon, one eyebrow raised, in a cozy italian trattoria kitchen with copper pans on the wall, warm morning light, clean uncluttered background, no text, no letters, no watermark",
+      "seed": 7,
+      "file": "wiry-bowtie-pointing-04ed4221.png",
+      "bytes": 2027508,
+      "sha256": "c84785fe838eb4ee10c464fb6307fa8f44e81c5b20f12afafdfd9ae066cc6065",
+      "latency_s": 2.6159825419999834
+    }
+  ]
+}
