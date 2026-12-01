@@ -52,8 +52,7 @@ The idea: a casting call for a chef. Ten candidates, one GPU run — the winner
 becomes the reference sheet that keeps the same chef across 100 Italian
 recipe illustrations and clips in my capstone project.
 
-My code: https://github.com/lucapug/dtc-media-agents/tree/main/hw1
-
+My code: https://github.com/lucapug/dtc-media-agents/tree/personal/hw1
 @DataTalksClub @Nebius
 ```
 
