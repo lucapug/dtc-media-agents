@@ -42,15 +42,24 @@ loaded); container startup is read from the console timestamps.
 ## Learning in public (LinkedIn draft)
 
 ```text
-Completed Module 1 of Production AI Agents for Generative Media!
+Completed Module 1 of Production AI Agents for Generative Media! 🎬
 
-I ran Sana on Nebius Serverless AI and generated this image (attached).
-It takes 2.7 s to generate one asset (median of 10).
-At 1000 assets, one costs about $0.0012.
+My homework: a casting call for a chef. Ten candidate characters, generated in
+ONE GPU run (one startup, one model load, ten generations) with Sana on a
+Nebius Serverless Endpoint.
 
-The idea: a casting call for a chef. Ten candidates, one GPU run — the winner
-becomes the reference sheet that keeps the same chef across 100 Italian
-recipe illustrations and clips in my capstone project.
+The numbers:
+• 2.7 s per asset (median of 10)
+• ~$0.13 for the whole 5-minute window — the fixed part (startup + weights
+  load) dominates at small N
+• projected at N=1000: ~$0.0012 per asset — the fixed cost stays the same
+  (~$0.09 in total), it just spreads over more assets and barely shows
+
+Why a casting call? The winner becomes the reference sheet that keeps the same
+character consistent across 100 Italian recipe illustrations, voice lines and
+clips in my capstone project.
+
+(The nonna won. 🍝👵)
 
 My code: https://github.com/lucapug/dtc-media-agents/tree/personal/hw1
 @DataTalksClub @Nebius
