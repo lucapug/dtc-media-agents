@@ -1,0 +1,455 @@
+# PydanticAI Mini-Course
+
+A standalone primer on [PydanticAI](https://pydantic.dev/docs/ai/), written as a companion to the
+DataTalksClub course *Production AI Agents for Generative Media*. The goal is to learn the
+framework itself, not just the slices the course uses — but every concept is anchored to where the
+course and the capstone will make you use it.
+
+> Version note: this fork pins `pydantic-ai-slim[openai,mcp] 2.71.0` (see `uv.lock`). PydanticAI
+> renamed several APIs across major versions, so older tutorials online may disagree with the
+> names here. When in doubt, trust the course code (`02-multi-agent-media-workflows/code/`) and
+> the [official docs](https://pydantic.dev/docs/ai/).
+
+The running metaphor for this whole file: **a restaurant kitchen**. PydanticAI is not the stove
+(that is Nebius Serverless); it is the *brigade system* — who decides what, how orders are typed,
+how dishes are checked before they leave the kitchen.
+
+## Contents
+
+1. [What PydanticAI is](#1-what-pydanticai-is)
+2. [The agent loop](#2-the-agent-loop)
+3. [Models and providers](#3-models-and-providers)
+4. [The Agent object](#4-the-agent-object)
+5. [Tools](#5-tools)
+6. [Observability](#6-observability)
+7. [Structured output](#7-structured-output)
+8. [Dependencies](#8-dependencies)
+9. [Multi-agent patterns](#9-multi-agent-patterns)
+10. [MCP](#10-mcp)
+11. [Where the course uses each concept](#11-where-the-course-uses-each-concept)
+12. [Kitchen glossary](#12-kitchen-glossary)
+13. [Flash cards](#13-flash-cards)
+14. [Learn by rebuilding](#14-learn-by-rebuilding)
+15. [Resources](#15-resources)
+
+---
+
+## 1. What PydanticAI is
+
+An agent framework by the Pydantic team, with the same philosophy as FastAPI and Pydantic itself:
+type hints as contracts, validation at the boundaries, dependency injection.
+
+What that buys you, specifically for media agents:
+
+- Tool arguments come from Python signatures, so the model cannot invent a schema.
+- Tool results and final answers can be validated before your code acts on them.
+- The agent layer is model-agnostic: same agent, different LLM (the course swaps in fallback
+  models without touching the agent).
+
+Why the course needs this: media agents launch GPU work that costs real money and takes minutes.
+"Media agents are an engineering problem, not a prompting problem" — you need typed gates,
+retries with feedback, and a log of every call, not just a good prompt.
+
+Packaging: the course installs the slim core with only the extras it needs:
+
+```bash
+uv add "pydantic-ai-slim[openai,mcp]"
+```
+
+The kitchen: PydanticAI is the brigade system — the chef, the stations, the pass, and the rule
+that nothing leaves the kitchen unchecked.
+
+## 2. The agent loop
+
+One mental model to keep:
+
+```mermaid
+flowchart LR
+    P["run(prompt)"] --> AG["Agent<br/>instructions + tools"]
+    AG --> LLM["model"]
+    LLM -- "tool call (typed args)" --> T["tool runs in our code"]
+    T -- "result / ToolReturn" --> LLM
+    LLM -- "final answer" --> V["output validation"]
+    V -- "invalid: retry" --> LLM
+    V -- "valid" --> OUT["result.output"]
+```
+
+The model proposes; the framework validates; your code executes. This repeats until the model
+produces a final answer that passes validation.
+
+Kitchen: the ticket arrives, the chef reads the standing briefing, shouts typed orders at the
+stations, plates come back, the pass checks the final plate before it leaves — if it is
+off-spec, it goes back to the chef with a correction note.
+
+## 3. Models and providers
+
+A model in PydanticAI is a swappable brain. For OpenAI-compatible endpoints (Nebius Token
+Factory), point the OpenAI model class at the custom base URL:
+
+```python
+import os
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.providers.openai import OpenAIProvider
+
+model = OpenAIChatModel(
+    model_name="zai-org/GLM-5.3-Flash",
+    provider=OpenAIProvider(
+        base_url="https://api.tokenfactory.nebius.com/v1/",
+        api_key=os.environ["NEBIUS_API_KEY"],
+    ),
+)
+```
+
+### Fallbacks: availability vs validity
+
+An agent run makes many LLM calls, and a busy model sometimes answers HTTP 529 ("System is
+overloaded"). `FallbackModel` chains models: on such an error the same request goes to the next
+one.
+
+```python
+from pydantic_ai.models.fallback import FallbackModel
+
+lesson_model = FallbackModel(
+    token_factory_model("zai-org/GLM-5.3-Flash"),
+    token_factory_model("MiniMaxAI/MiniMax-M3.1-Flash"),
+    token_factory_model("nvidia/Nemotron-3.5-Super-VL"),
+)
+```
+
+Two rules the course teaches:
+
+- Use fallbacks for the *media agent*: one busy model must not break a run. A call a fallback
+  answered costs that model's price.
+- Never use fallbacks for a *judge*: a fallback would switch judges on a busy minute, and you
+  would get verdicts from a model you did not test. Pin the judge, test that one.
+
+Kitchen: the substitute chef keeps service alive when the head chef is busy — but you do not
+swap food critics mid-tasting.
+
+## 4. The Agent object
+
+The Agent bundles model, instructions and tools:
+
+```python
+from pydantic_ai import Agent
+
+media_instructions = """
+You help user create a video advertisement based on the idea they give you.
+
+First generate an image and then use the image to generate a video. The
+video should be 5 seconds with 16 fps unless user asks for a different
+configuration.
+
+Before generating the video, make sure that the image contains what you expect.
+If it doesn't, regenerate it with a different prompt.
+""".strip()
+
+media_agent = Agent(
+    model=model,
+    tools=[sana_generator.generate_image_tool, wan_generator.generate_video_tool, view_image],
+    instructions=media_instructions,
+)
+```
+
+Three text slots, with different lifetimes:
+
+| Slot | Set where | Lifetime | Kitchen |
+| --- | --- | --- | --- |
+| Instructions | Agent constructor | Every run of this agent | Standing briefing |
+| Prompt | Each `run()` call | This run only | Today's ticket |
+| Tool docstrings | Each function | Every run, read by the LLM | The recipe taped to the station |
+
+If you do not set `name=`, PydanticAI infers it from the variable name — that is why the course's
+`NamedCallback` prints `media_agent`.
+
+Running, three ways:
+
+```python
+result = await media_agent.run(prompt)              # async (notebooks)
+result = media_agent.run_sync(prompt)               # sync code
+async with media_agent.run_stream(prompt) as s: ... # streamed
+print(result.output)                                # final validated answer
+```
+
+Other useful results: `result.usage()` (tokens), `result.all_messages()` (full transcript —
+feed it back via `run(..., message_history=...)` to continue a conversation).
+
+## 5. Tools
+
+A tool is a plain Python function. Everything the model needs is read from the function itself:
+
+- name = function name
+- description = docstring (the model reads it — write it for the model, not for humans)
+- arguments schema = signature + type hints
+- return value = what goes back into the conversation
+
+Registration: `tools=[fn]` on the constructor, or the decorators `@agent.tool` (gets a
+`RunContext`) and `@agent.tool_plain` (no context).
+
+### The two tools that matter for production media
+
+`ToolReturn` splits what the framework sees from what the model additionally sees:
+
+```python
+from pathlib import Path
+from pydantic_ai import BinaryContent, ToolReturn
+
+def view_image(path: str) -> ToolReturn:
+    """
+    Look at an image. Use it to check a generated image before making a video from it.
+    """
+    return ToolReturn(
+        return_value=f"Image {path} is attached",   # tool result
+        content=[BinaryContent(data=Path(path).read_bytes(), media_type="image/png")],  # sent to the model too
+    )
+```
+
+Lesson 2.2's problem: the agent received a *path*, not pixels, so it made a video from an image
+nobody had looked at. `ToolReturn` + `BinaryContent` closes that gap: the image enters the
+conversation and a multimodal model can actually look.
+
+`ModelRetry` is how a tool pushes back. Return or raise it and the model gets the feedback and
+must call again:
+
+```python
+from pydantic_ai import ModelRetry
+
+def generate_keyframe_options(prompts: list[str]) -> list[str]:
+    if not prompts or len(prompts) > 4:
+        return ModelRetry("Send 1 to 4 prompts: one Job pays one model load.")
+    ...
+```
+
+### The boundary principle (lesson 2.3, "Who decides what")
+
+- The agent decides *when*: when to start an Endpoint, which prompts to send.
+- Our code decides everything that *costs money or touches credentials*: GPU type, spot or
+  on-demand, tokens, caps, cleanup.
+
+Instructions alone are not a guarantee. Every rule that protects an expensive step lives in tool
+code, not in the prompt — the agent can ignore a prompt; it cannot bypass your function body.
+
+Kitchen: the chef decides when to fire the expensive course, but the walk-in fridge stays
+locked; only the stations hold keys, and the pass rejects any plate that skips a check.
+
+## 6. Observability
+
+The course's pattern: an event stream handler that prints every tool call.
+
+```python
+from pydantic_ai.messages import FunctionToolCallEvent
+
+class NamedCallback:
+    def __init__(self, agent):
+        self.agent_name = agent.name
+
+    async def print_function_calls(self, ctx, event):
+        if hasattr(event, "__aiter__"):            # nested stream: recurse
+            async for sub in event:
+                await self.print_function_calls(ctx, sub)
+            return
+        if isinstance(event, FunctionToolCallEvent):
+            print(f"TOOL CALL ({self.agent_name}): {event.part.tool_name}({event.part.args})")
+
+    async def __call__(self, ctx, event):
+        return await self.print_function_calls(ctx, event)
+```
+
+Pass it per run: `media_agent.run(prompt, event_stream_handler=callback)`. Read the trace and you
+see the loop: image call, then the image path feeding the video call — plus how much the agent
+embellished your one-line idea into a full prompt.
+
+Lighter-weight options: `result.all_messages()` for the transcript after the fact;
+`message_history=` to continue it. The same team also builds Logfire, a hosted observability
+platform that instruments PydanticAI (not used in the course lessons — pointer only).
+
+Kitchen: the expediter calling out every order as it happens — after a bad service, the tape
+tells you exactly which station dropped the ball.
+
+## 7. Structured output
+
+This is what turns an agent from a chatbot into a component your code can branch on.
+
+```python
+from pydantic import BaseModel
+
+class Review(BaseModel):
+    verdict: str            # "PASS" or "RETRY" — code branches on this
+    problems: list[str]
+    fix: str
+
+image_judge = Agent(
+    model=token_factory_model("..."),   # pinned model: a judge is tested, not swapped
+    output_type=Review,
+    instructions="Compare the image with the brief. Check every must-show and must-not-show item.",
+)
+```
+
+`result.output` is a validated `Review` instance. Validators can reject bad-shaped answers and
+force the model to try again:
+
+```python
+@image_judge.output_validator
+def needs_a_fix(ctx, review: Review) -> Review:
+    if review.verdict == "RETRY" and not (review.problems and review.fix):
+        raise ModelRetry("A RETRY must list the problems and propose a fix.")
+    return review
+```
+
+A `RETRY` without a fix gives the caller nothing to act on, so it is refused — and the judge is
+asked again, automatically.
+
+Design notes from lesson 2.4 worth stealing for the capstone:
+
+- A brief a model can check from one image: "must show" / "must not show". Adjectives like
+  "whimsical" gate nothing and stay out of the checklist.
+- Test the judge on images with known verdicts before trusting it; count false acceptances
+  (a bad keyframe wastes a 20-minute video) as worse than false rejections (one more batch).
+- Exactly this shape — typed verdict, problems, fix — is the capstone's dish-fidelity judge.
+
+## 8. Dependencies
+
+`deps` is per-run state shared by all tools, injected and typed — not a global, not a prompt:
+
+```python
+from dataclasses import dataclass, field
+from pydantic_ai import RunContext
+
+@dataclass
+class Card:
+    keyframe_batches: int = 0
+    reviews: dict[str, Review] = field(default_factory=dict)
+    video_made: bool = False
+
+agent = Agent(model=model, deps_type=Card, tools=[...])
+
+@agent.tool
+def review_image(ctx: RunContext[Card], image: str) -> str:
+    if image in ctx.deps.reviews:
+        return ModelRetry("Each image is reviewed once.")
+    review = image_judge.run_sync(...).output   # delegation (next section)
+    ctx.deps.reviews[image] = review
+    ...
+```
+
+Run with `media_agent.run(prompt, deps=Card())`. The state lives in memory: a new `Card()` or a
+kernel restart resets the caps. Limits that must survive a restart are a later-module topic
+(lesson 3.4, run limits).
+
+Kitchen: the tally board on the wall of the kitchen — how many dishes fired, how many sent
+back — wiped clean at closing time.
+
+## 9. Multi-agent patterns
+
+Lesson 2.4's pattern is *agent delegation*: the judge is a second agent, called from inside a
+tool of the main agent:
+
+```python
+review = image_judge.run_sync([brief, BinaryContent(...)]).output
+```
+
+Details that matter:
+
+- The judge has its own instructions and its own pinned model — separation of concerns: the
+  model that wrote the prompt does not grade its own homework.
+- `usage=ctx.usage` (passed to the delegate's run) counts the judge's tokens inside the parent
+  agent's usage, so the cost report stays honest.
+
+Other patterns in the docs guide (multi-agent applications): hand-off, planner/worker.
+The capstone pipeline — planner, image gen, judge, keyframe edit, voice, video — is a chain of
+delegations around one orchestrating agent.
+
+Kitchen: the chef de cuisine never tastes their own dish for the final check; the sous-chef
+(critic) does, and their verdict is recorded on the same order ticket.
+
+## 10. MCP
+
+The course installs the `mcp` extra. PydanticAI can act as an MCP client: connect to MCP servers
+(stdio or HTTP) and expose their tools to an agent like any other toolset. Not exercised in the
+Module 2 lessons — see the docs' MCP section when you want to plug external tool servers into
+the factory.
+
+## 11. Where the course uses each concept
+
+| Concept | Introduced | You will use it again in |
+| --- | --- | --- |
+| `OpenAIChatModel` + provider on Token Factory | 2.2 | HW2 planner; capstone Planner LLM |
+| Plain-function tools from `gen.py` | 2.1–2.2 | Walking skeleton, recipe 041 |
+| `NamedCallback` trace | 2.2 | HW2 traces; every later notebook |
+| `ToolReturn` + `BinaryContent` | 2.2 | Judge inputs (2.4); capstone dish-fidelity judge |
+| `FallbackModel` (media agent only) | 2.3, `agent_utils.py` | All media agents; never for judges |
+| Endpoint/Job tools + `ModelRetry` | 2.3 | HW3 batch, kill and resume |
+| Judge with `output_type` + validator | 2.4 | Capstone judge A/B (golden set, 80 percent agreement) |
+| `deps` (Card) + `gate()` rules in code | 2.4 | Capstone: no video without a PASS |
+| Delegation + `usage=ctx.usage` | 2.4 | Cost per asset (Module 3), eval (Module 4) |
+
+Modules 3 and 4 (as released) focus on batch Jobs, spot interruption, cost and run limits, then
+evaluation, fine-tuning and MLflow tracing — the PydanticAI teaching is concentrated in Module 2,
+which is exactly why this file exists. The framework stays pinned at repo level, so expect it to
+remain the agent layer of the factory.
+
+## 12. Kitchen glossary
+
+| PydanticAI | Kitchen |
+| --- | --- |
+| Model | The chef's brain — swappable, with a substitute on call |
+| Agent | The chef de cuisine |
+| Instructions | The standing briefing |
+| run prompt | Today's ticket |
+| Tool | A station, with typed order slips |
+| Tool docstring | The recipe taped to the station |
+| ToolReturn + BinaryContent | Showing the chef the actual dish, not just the word "plated" |
+| ModelRetry | The pass sends the dish back with a correction note |
+| output_type | The plate spec the pass checks before service |
+| deps | The tally board: dishes fired, sent back, wiped at closing |
+| FallbackModel | The substitute chef for service continuity (never for critics) |
+| NamedCallback | The expediter calling out every order |
+| Judge agent | The critic who tastes before the dish leaves — always the same critic |
+
+## 13. Flash cards
+
+Process-order mnemonic:
+
+> **Brief** the chef, hand in the **ticket**, the chef fires **stations** with typed slips,
+> **looks at the dish** before the expensive course, the **pass** checks the plate spec,
+> off-spec plates go **back with a note**, the expediter **calls out every order**,
+> a **substitute chef** covers overload, and the **tally board** keeps the score in code.
+
+Q&A:
+
+1. Why `OpenAIChatModel` + `OpenAIProvider` for Token Factory? — Token Factory is
+   OpenAI-compatible; you swap base URL and key, keep the whole agent.
+2. Why no fallback on the judge? — A fallback switches judges under load; verdicts would come
+   from a model you never tested. Pin and test one judge.
+3. Tool docstring vs type hints? — Docstring tells the model *when* to call; type hints define
+   *what* it must pass. Both are read by the model.
+4. What reaches the model with `ToolReturn`? — `return_value` is the tool result; `content`
+   (e.g. `BinaryContent`) is extra material attached to the conversation, including images.
+5. `ModelRetry` vs raising an exception? — An exception kills the run; `ModelRetry` returns the
+   feedback to the model so it can correct itself.
+6. Where do money-and-credential decisions live? — In tool code, never only in instructions:
+   the agent decides when, your code decides what it costs.
+7. What resets `deps` state? — A new `Card()` or a kernel restart; in-memory only.
+8. How does the judge's token cost appear in the parent run? — `usage=ctx.usage` on the
+   delegate call folds it into the parent's usage.
+
+## 14. Learn by rebuilding
+
+1. Rebuild lessons 2.1 + 2.2 as a marimo notebook (`02-media-agent.py`) in this fork, with
+   generation cells behind a `run_live` guard. Watch the trace: how much did the agent
+   embellish your one-line idea?
+2. Give the media agent an `output_type` (a small `Plan`: image prompt, video prompt, seconds,
+   fps) and compare traces with and without it.
+3. Write a `gate()` that refuses a second video per run with `ModelRetry`, and test it with
+   asserts and no LLM.
+4. Prototype the capstone judge: `Review` + validator + the four `judge-fixtures` images with
+   reference verdicts — a miniature of the golden-set A/B.
+
+## 15. Resources
+
+- PydanticAI docs: https://pydantic.dev/docs/ai/
+- PydanticAI GitHub: https://github.com/pydantic/pydantic-ai
+- Nebius Token Factory cookbook (agents): https://github.com/nebius/token-factory-cookbook/blob/main/agents/README.md
+- Course lessons: `02-multi-agent-media-workflows/02-agent.md`, `03-gpu-tools.md`, `04-judge-loop.md`
+- Course code: `code/gen.py`, `code/agent_utils.py`, `code/gpu_utils.py`, `code/job_gen.py`
+- Lesson notebooks: `code/03-gpu-tools.ipynb`, `code/04-judge-loop.ipynb`

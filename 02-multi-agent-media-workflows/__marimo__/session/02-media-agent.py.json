@@ -1,0 +1,237 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "81422c3c19068e0c43f54cecc32ab74c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"02-media-agent-lessons-21-22-marimo-edition\">02 \u00b7 Media Agent \u2014 lessons 2.1 + 2.2 (marimo edition)</h1>\n<span class=\"paragraph\">Rebuilds the notebook Alexey builds live in the videos (the one lesson notebook that\nis <strong>not</strong> committed to the course repo):</span>\n<ol>\n<li><strong>2.1</strong> \u2014 direct generation: Sana makes an image, Wan2.2-I2V turns it into a video\n   (the image becomes the first frame).</li>\n<li><strong>2.2</strong> \u2014 a PydanticAI agent (<code>zai-org/GLM-5.3-Flash</code> on Nebius Token Factory) with\n   the two generators as tools; <code>NamedCallback</code> prints every tool call; then\n   <code>view_image</code> (<code>ToolReturn</code> + <code>BinaryContent</code>) lets the agent actually look at the\n   image before making the video.</li>\n</ol>\n<h2 id=\"live-checklist-only-when-the-switch-below-is-on\">Live checklist (only when the switch below is ON)</h2>\n<ul>\n<li>Sana Endpoint RUNNING \u2014 reuse your Module 1 endpoint; its bearer token goes in\n  <code>IMAGE_TOKEN</code> in the <code>.env</code> next to this file.</li>\n<li>Wan2.2-I2V-A14B Endpoint RUNNING \u2014 <code>VIDEO_ENDPOINT</code> and <code>VIDEO_TOKEN</code> in <code>.env</code>.</li>\n<li><code>NEBIUS_API_KEY</code> (Token Factory) in <code>.env</code>.</li>\n<li><strong>After the run, stop both Endpoints</strong> \u2014 they bill while RUNNING\n  (<code>nebius ai endpoint list</code> to verify). Lesson 2.3's reference run: a Sana\n  start-to-stop for one image cost about USD 0.15; video is the expensive step.</li>\n</ul>\n<span class=\"paragraph\">Offline (switch OFF) every generation cell stops with a note \u2014 zero cost, safe for\n<code>marimo export html</code>.</span>\n<span class=\"paragraph\">Companion notes: <a href=\"../notes/pydantic-ai-mini-course.md\">notes/pydantic-ai-mini-course.md</a></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "5a09eb16363aa2999890a9d9316d4abf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>False</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "fae36fe4514b8b4b67db5c88f269c1da",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "74c3dd775a27973c313f231270815d63",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><div class=\"language-mysql highlight\"><pre><span></span><code><span class=\"c1\">## Environment</span>\n\n<span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">Variable</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">What</span><span class=\"w\"> </span><span class=\"n\">it</span><span class=\"w\"> </span><span class=\"k\">is</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"k\">Status</span><span class=\"w\"> </span><span class=\"o\">|</span>\n<span class=\"o\">|---|---|---|</span>\n<span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n n-Quoted\">`IMAGE_ENDPOINT`</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">Sana</span><span class=\"w\"> </span><span class=\"n\">Endpoint</span><span class=\"w\"> </span><span class=\"k\">URL</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">MISSING</span><span class=\"w\"> </span><span class=\"o\">|</span>\n</code></pre></div>\n<span class=\"paragraph\">| <code>IMAGE_TOKEN</code> | Sana bearer token (your Module 1 endpoint has one) | MISSING |\n| <code>VIDEO_ENDPOINT</code> | Wan2.2-I2V Endpoint URL | MISSING |\n| <code>VIDEO_TOKEN</code> | Wan2.2 bearer token | MISSING |\n| <code>NEBIUS_API_KEY</code> | Nebius Token Factory (agent model) | MISSING |</span>\n<div class=\"language-mysql highlight\"><pre><span></span><code><span class=\"n n-Quoted\">`.env`</span><span class=\"w\"> </span><span class=\"k\">is</span><span class=\"w\"> </span><span class=\"n\">loaded</span><span class=\"w\"> </span><span class=\"k\">from</span><span class=\"w\"> </span><span class=\"n\">the</span><span class=\"w\"> </span><span class=\"n\">folder</span><span class=\"w\"> </span><span class=\"k\">of</span><span class=\"w\"> </span><span class=\"n\">this</span><span class=\"w\"> </span><span class=\"n\">notebook</span><span class=\"w\"> </span><span class=\"p\">(</span><span class=\"k\">never</span><span class=\"w\"> </span><span class=\"k\">committed</span><span class=\"w\"> </span><span class=\"n\">\u2014</span><span class=\"w\"> </span><span class=\"n n-Quoted\">`**.env`</span><span class=\"w\"> </span><span class=\"k\">is</span><span class=\"w\"> </span><span class=\"k\">in</span>\n<span class=\"n n-Quoted\">`.gitignore`</span><span class=\"p\">).</span><span class=\"w\"> </span><span class=\"n n-Quoted\">`BUCKET`</span><span class=\"w\"> </span><span class=\"k\">and</span><span class=\"w\"> </span><span class=\"n n-Quoted\">`S3_ENDPOINT_URL`</span><span class=\"w\"> </span><span class=\"k\">from</span><span class=\"w\"> </span><span class=\"n n-Quoted\">`code/.env.example`</span><span class=\"w\"> </span><span class=\"n\">are</span><span class=\"w\"> </span><span class=\"k\">only</span>\n<span class=\"n\">needed</span><span class=\"w\"> </span><span class=\"k\">in</span><span class=\"w\"> </span><span class=\"n\">lesson</span><span class=\"w\"> </span><span class=\"mf\">2.3</span><span class=\"p\">.</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "27bd3e28bb6fb2efd1a56f55840a365b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='lEQa-0' random-id='b805a150-882c-196a-29cd-371543333b4a'><marimo-switch data-initial-value='false' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eLive mode \u2014 calls the Endpoints and Token Factory (costs money)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-switch></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "8561e57004612d76e544ec4ab17654db",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "2e7e0090f17045f16d4f84610d57181e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">\u23f8\ufe0f Sana image generation (2.1): skipped. Flip the switch above to run live \u2014 check the Endpoints are RUNNING first, and stop them right after the run.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "2d79c1ee7c2b62797fb552d9dfaba247",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": [],
+          "code": "mo.image(src=seed_image, width=420)"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "e03f79a48855a92b959c158e07ea194f",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": [],
+          "code": "from gen import VideoGenerator\n\nrequire_live(\"Wan2.2 I2V video generation (2.1) \u2014 a few minutes on GPU\")\nwan_generator = VideoGenerator(\n    os.environ[\"VIDEO_ENDPOINT\"],\n    \"Wan-AI/Wan2.2-I2V-A14B-Diffusers\",\n    token=os.environ[\"VIDEO_TOKEN\"],\n)\nvideo_path = wan_generator.generate_video_tool(\"advertisement\", seed_image, 5.0, 16)\nvideo_path"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "99c527a1d250eb7876b5058b10e01679",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": [],
+          "code": "mo.video(src=video_path)"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "46b8b93f366487362d20d79d20a0dcd4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"why-the-video-looks-like-the-image-even-though-the-agent-only-passed-a-path\">Why the video looks like the image, even though the agent only passed a path</h2>\n<span class=\"paragraph\">Two different channels:</span>\n<table>\n<thead>\n<tr>\n<th>Channel</th>\n<th>What travels</th>\n<th>Who sees it</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>agent \u2192 tool</td>\n<td>a <strong>path</strong> (a string)</td>\n<td>only the LLM</td>\n</tr>\n<tr>\n<td>tool \u2192 Endpoint</td>\n<td>the <strong>image bytes</strong></td>\n<td>Wan2.2</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><code>generate_video</code> (<code>code/gen.py</code>) reads the file from disk \u2014\n<code>image_bytes = Path(image_path).read_bytes()</code> \u2014 and posts it as multipart\n<code>input_reference</code> to the Wan2.2 endpoint. Wan2.2 is an <strong>I2V</strong> model: the image\nliterally becomes the first frame, and even the video's width/height are computed\nfrom the image's aspect ratio (<code>video_size()</code> in <code>gen.py</code>). So the video derives\nfrom the seed image <strong>by construction of the pipeline</strong>, not because the prompt\ndescribes it \u2014 the video prompt only describes motion.</span>\n<span class=\"paragraph\">The lesson's blind spot is the other channel: the <em>agent</em> only saw the path, so it\ncould not tell what the image actually showed. <code>view_image</code> (below) fixes exactly\nthat.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "e846eef0de6585542b8faa355e99ad5f",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": [],
+          "code": "from pydantic_ai import Agent\nfrom agent_utils import NamedCallback, token_factory_model\n\nrequire_live(\"Token Factory model + media agent v1 (tokens cost money)\")\nmodel = token_factory_model(\"zai-org/GLM-5.3-Flash\")\n\nmedia_instructions = \"\"\"\nYou help user create a video advertisement based on the idea they give you.\n\nFirst generate an image and then use the image to generate a video. The\nvideo should be 5 seconds with 16 fps unless user asks for a different\nconfiguration.\n\"\"\".strip()\n\nmedia_agent = Agent(\n    model=model,\n    tools=[\n        sana_generator.generate_image_tool,\n        wan_generator.generate_video_tool,\n    ],\n    instructions=media_instructions,\n)\ncallback = NamedCallback(media_agent)\nmedia_agent"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "a2315fa3cd99f9c94cb0fbe0ba48fefd",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": [],
+          "code": "require_live(\"Agent run v1 \u2014 1 Sana generation + 1 Wan video + LLM tokens\")\nresult_v1 = await media_agent.run(IDEA, event_stream_handler=callback)\nmo.md(f\"\"\"## Agent v1 answer\\n```\\n{result_v1.output}\\n```\"\"\")"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "453645d9f84a75d50dd4aa2c8ded08e2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"reading-the-v1-trace\">Reading the v1 trace</h2>\n<span class=\"paragraph\">In the <code>TOOL CALL</code> lines above, notice:</span>\n<ul>\n<li>The agent did <strong>not</strong> pass our one-line idea as-is: it wrote a much richer prompt\n  for Sana and a separate <em>motion</em> prompt for Wan2.2 \u2014 this is what the agent is\n  for (\"so it can prompt them better\").</li>\n<li><code>duration=5, fps=16</code> came from the <strong>instructions</strong>, not from the user message.</li>\n<li>The image <strong>path</strong> returned by <code>generate_image_tool</code> flows straight into\n  <code>generate_video_tool</code> \u2014 and the agent has no idea what the image shows.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "9a633e772282cc989471e41dc869609c",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": [],
+          "code": "from pydantic_ai import BinaryContent, ToolReturn\n\ndef view_image(path: str) -> ToolReturn:\n    \"\"\"\n    Look at an image. Use it to check a generated image before making a video from it.\n    \"\"\"\n    with open(path, \"rb\") as fh:\n        data = fh.read()\n    return ToolReturn(\n        return_value=f\"Image {path} is attached\",\n        content=[BinaryContent(data=data, media_type=\"image/png\")],\n    )\n\nmedia_instructions_v2 = \"\"\"\nYou help user create a video advertisement based on the idea they give you.\n\nFirst generate an image and then use the image to generate a video. The\nvideo should be 5 seconds with 16 fps unless user asks for a different\nconfiguration.\n\nBefore generating the video, make sure that the image contains what you expect.\nIf it doesn't, regenerate it with a different prompt.\n\"\"\".strip()\n\nmedia_agent_v2 = Agent(\n    model=model,\n    tools=[\n        sana_generator.generate_image_tool,\n        wan_generator.generate_video_tool,\n        view_image,\n    ],\n    instructions=media_instructions_v2,\n)\n# NamedCallback only needs the agent's name, and this one is different \u2014 rebuild it.\ncallback_v2 = NamedCallback(media_agent_v2)\nmedia_agent_v2"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "44186e1285f8174dafea25845f8c8ab8",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": [],
+          "code": "require_live(\"Agent run v2 \u2014 adds one LLM image-read per check\")\nresult_v2 = await media_agent_v2.run(IDEA, event_stream_handler=callback_v2)\nmo.md(f\"\"\"## Agent v2 answer\\n```\\n{result_v2.output}\\n```\"\"\")"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "96e1faca2f2237653c32ae17d8156102",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"takeaways\">Takeaways</h2>\n<ul>\n<li>In the v2 trace the order is <code>generate_image_tool</code> \u2192 <code>view_image</code> \u2192\n  <code>generate_video_tool</code>: the agent looks before it spends. If something is missing,\n  the instructions tell it to regenerate first.</li>\n<li>The \"judge\" here is the agent's own model reading an image \u2014 the separate, pinned\n  judge with a typed verdict arrives in lesson 2.4.</li>\n<li>Rules that cost money live in tool <strong>code</strong>, not in the prompt \u2014 that principle\n  starts in 2.3 (<code>03-gpu-tools.ipynb</code>) and becomes the gate in 2.4.</li>\n<li>After live runs: stop the Endpoints (<code>nebius ai endpoint list</code> \u2014 nothing RUNNING).</li>\n</ul>\n<span class=\"paragraph\">Next steps: notebook <code>code/03-gpu-tools.ipynb</code> (2.3), then <code>code/04-judge-loop.ipynb</code>\n(2.4). Framework primer: <code>notes/pydantic-ai-mini-course.md</code>. HW2 rebuilds this flow\nfor recipe 041 (<em>torta della nonna</em>) on offline fakes.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
