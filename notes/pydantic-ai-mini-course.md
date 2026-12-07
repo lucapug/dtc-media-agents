@@ -208,17 +208,34 @@ Lesson 2.2's problem: the agent received a *path*, not pixels, so it made a vide
 nobody had looked at. `ToolReturn` + `BinaryContent` closes that gap: the image enters the
 conversation and a multimodal model can actually look.
 
-`ModelRetry` is how a tool pushes back. Return or raise it and the model gets the feedback and
-must call again:
+`ModelRetry` is how a tool pushes back. Raise it and the model gets the feedback and must call
+again:
 
 ```python
 from pydantic_ai import ModelRetry
 
 def generate_keyframe_options(prompts: list[str]) -> list[str]:
-    if not prompts or len(prompts) > 4:
-        return ModelRetry("Send 1 to 4 prompts: one Job pays one model load.")
+    if not 1 <= len(prompts) <= 4:
+        raise ModelRetry("Send between 1 and 4 prompts: one Job pays one model load.")
     ...
 ```
+
+Two distinct pushback patterns from lesson 2.4:
+
+- **`raise ModelRetry(reason)`** — when the agent can *recover* (wrong argument count, unreviewed
+  keyframe, `gate()` refusal): PydanticAI sends the reason back and asks the model to try again.
+- **Return a `"Stop: ..."` string** — when the budget is *exhausted* (e.g. `len(card.batches) >= 2`):
+  no retry will fix it, so returning a plain stop message lets the agent finish cleanly and report
+  to the user.
+
+### Idempotent tools and anti-reward-hacking (lesson 2.4)
+
+LLMs are stochastic and persistent. Two defensive patterns from `04-judge-loop`:
+
+- **One review per image**: `review_image` caches `card.reviews[image]` and returns the saved
+  `Review` on repeat calls — the agent cannot re-roll the judge until it gets a `PASS`.
+- **Keyed batches**: `card.batches[tuple(prompts)]` returns the same batch if the agent repeats
+  identical prompts, so accidental repeats don't burn a batch slot.
 
 ### The boundary principle (lesson 2.3, "Who decides what")
 
@@ -261,7 +278,10 @@ embellished your one-line idea into a full prompt.
 
 Lighter-weight options: `result.all_messages()` for the transcript after the fact;
 `message_history=` to continue it. The same team also builds Logfire, a hosted observability
-platform that instruments PydanticAI (not used in the course lessons — pointer only).
+platform that instruments PydanticAI (not used in the course lessons — pointer only; set
+`PYDANTIC_AI_NO_BANNER=1` in `.env` to silence its startup banner). Note from live runs: a model
+can emit multiple tool calls in a single turn — `NamedCallback` prints them in order as emitted,
+then the framework executes them.
 
 Kitchen: the expediter calling out every order as it happens — after a bad service, the tape
 tells you exactly which station dropped the ball.
@@ -271,12 +291,19 @@ tells you exactly which station dropped the ball.
 This is what turns an agent from a chatbot into a component your code can branch on.
 
 ```python
-from pydantic import BaseModel
+from typing import Literal
+from pydantic import BaseModel, model_validator
 
 class Review(BaseModel):
-    verdict: str            # "PASS" or "RETRY" — code branches on this
+    verdict: Literal["PASS", "RETRY"]   # code branches on this
     problems: list[str]
     fix: str
+
+    @model_validator(mode="after")
+    def retry_says_what_to_change(self):
+        if self.verdict == "RETRY" and not (self.problems and self.fix.strip()):
+            raise ValueError("A RETRY needs at least one problem and a fix for the prompt.")
+        return self
 
 image_judge = Agent(
     model=token_factory_model("..."),   # pinned model: a judge is tested, not swapped
@@ -285,19 +312,10 @@ image_judge = Agent(
 )
 ```
 
-`result.output` is a validated `Review` instance. Validators can reject bad-shaped answers and
-force the model to try again:
-
-```python
-@image_judge.output_validator
-def needs_a_fix(ctx, review: Review) -> Review:
-    if review.verdict == "RETRY" and not (review.problems and review.fix):
-        raise ModelRetry("A RETRY must list the problems and propose a fix.")
-    return review
-```
-
-A `RETRY` without a fix gives the caller nothing to act on, so it is refused — and the judge is
-asked again, automatically.
+`result.output` is a validated `Review` instance. Putting the check in Pydantic's
+`@model_validator` (as lesson 2.4 does) instead of only in `@agent.output_validator` means the
+invariant travels with the `Review` type everywhere — including plain unit tests with no agent.
+When validation fails during a run, PydanticAI automatically asks the judge to try again.
 
 Design notes from lesson 2.4 worth stealing for the capstone:
 
@@ -313,47 +331,64 @@ Design notes from lesson 2.4 worth stealing for the capstone:
 
 ```python
 from dataclasses import dataclass, field
-from pydantic_ai import RunContext
+from pydantic_ai import ModelRetry, RunContext
 
 @dataclass
 class Card:
-    keyframe_batches: int = 0
-    reviews: dict[str, Review] = field(default_factory=dict)
-    video_made: bool = False
+    max_options: int = 4
+    max_batches: int = 2
+    batches: dict[tuple, list[str]] = field(default_factory=dict)  # prompts -> images
+    reviews: dict[str, Review] = field(default_factory=dict)       # image -> saved Review
+    clips: list[str] | None = None                                 # video, once made
 
-agent = Agent(model=model, deps_type=Card, tools=[...])
+    def options(self) -> list[str]:
+        return [name for batch in self.batches.values() for name in batch]
 
-@agent.tool
-def review_image(ctx: RunContext[Card], image: str) -> str:
-    if image in ctx.deps.reviews:
-        return ModelRetry("Each image is reviewed once.")
-    review = image_judge.run_sync(...).output   # delegation (next section)
-    ctx.deps.reviews[image] = review
-    ...
+async def review_image(ctx: RunContext[Card], image: str) -> Review:
+    card = ctx.deps
+    if image not in card.options():
+        raise ModelRetry("Pass one of the file names generate_keyframe_options returned.")
+    if image not in card.reviews:  # one review per image: no second vote
+        card.reviews[image] = (await judge(image_judge, FIXTURES / image, usage=ctx.usage)).output
+    return card.reviews[image]
 ```
 
-Run with `media_agent.run(prompt, deps=Card())`. The state lives in memory: a new `Card()` or a
-kernel restart resets the caps. Limits that must survive a restart are a later-module topic
+Run with `await media_agent.run(brief, deps=Card())`. The state lives in memory: a new `Card()` or
+a kernel restart resets the caps. Limits that must survive a restart are a later-module topic
 (lesson 3.4, run limits).
+
+### Testing gates without an LLM (lesson 2.4)
+
+Because the rules live in a plain function `gate(card: Card, keyframe: str) -> str | None`, you
+can test every branch (unreviewed, `RETRY`, wrong card, `PASS`, second video) with `assert` and
+**zero LLM calls**. Only `generate_video` wraps `gate()` in `raise ModelRetry(refusal)`.
 
 Kitchen: the tally board on the wall of the kitchen — how many dishes fired, how many sent
 back — wiped clean at closing time.
 
 ## 9. Multi-agent patterns
 
-Lesson 2.4's pattern is *agent delegation*: the judge is a second agent, called from inside a
-tool of the main agent:
+Lesson 2.4's pattern is *agent delegation*: the judge is a second agent, called asynchronously
+from inside a tool of the main agent, passing multimodal input as a list:
 
 ```python
-review = image_judge.run_sync([brief, BinaryContent(...)]).output
+result = await image_judge.run(
+    ["Review this image.", BinaryContent(data=path.read_bytes(), media_type="image/png")],
+    usage=ctx.usage,
+)
+review = result.output
 ```
 
 Details that matter:
 
+- Use `async def` + `await` inside tools in async environments (notebooks, FastAPI) — calling
+  `run_sync` inside a running event loop fails.
 - The judge has its own instructions and its own pinned model — separation of concerns: the
   model that wrote the prompt does not grade its own homework.
 - `usage=ctx.usage` (passed to the delegate's run) counts the judge's tokens inside the parent
   agent's usage, so the cost report stays honest.
+- For batch evaluation (lesson 2.4 section 2), fan out with `asyncio.gather(...)` and catch
+  exceptions into a distinct `"error"` verdict — an API failure is not a `RETRY`.
 
 Other patterns in the docs guide (multi-agent applications): hand-off, planner/worker.
 The capstone pipeline — planner, image gen, judge, keyframe edit, voice, video — is a chain of
@@ -453,3 +488,4 @@ Q&A:
 - Course lessons: `02-multi-agent-media-workflows/02-agent.md`, `03-gpu-tools.md`, `04-judge-loop.md`
 - Course code: `code/gen.py`, `code/agent_utils.py`, `code/gpu_utils.py`, `code/job_gen.py`
 - Lesson notebooks: `code/03-gpu-tools.ipynb`, `code/04-judge-loop.ipynb`
+- Personal marimo ports: `code/02-media-agent.py`, `code/03-gpu-tools-marimo.py`, `code/04-judge-loop-marimo.py`
