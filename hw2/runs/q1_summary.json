@@ -1,0 +1,19 @@
+{
+  "question": "Q1 \u2014 how many tool calls did the agent make",
+  "answer": 3,
+  "tool_calls": [
+    "TOOL CALL (media_agent): start_endpoint({\"model\": \"sana\"})",
+    "TOOL CALL (media_agent): generate_image({\"prompt\": \"Whimsical children's-book illustration: a shiny red bicycle standing on a green lawn on a bright sunny morning, with a large festive bow tied on its handlebars, colorful balloons tied to a wooden picket fence behind it, soft warm sunlight, gentle storybook art style, cheerful and playful, no people, no faces, no text, no logos\"})",
+    "TOOL CALL (media_agent): stop_endpoint({\"model\": \"sana\"})"
+  ],
+  "keyframe": [
+    "out/quickstart/qwen_20261209-092203_ckt.png"
+  ],
+  "costs": [
+    {
+      "item": "sana endpoint",
+      "seconds": 304.1564150410004,
+      "usd": 0.17488993864857522
+    }
+  ]
+}

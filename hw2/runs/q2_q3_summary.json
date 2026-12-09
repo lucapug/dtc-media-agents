@@ -1,0 +1,17 @@
+{
+  "question": "Q2 \u2014 len(options) after the run / Q3 \u2014 cost per image",
+  "answer_q2": 4,
+  "answer_q3_usd": 0.0319,
+  "job_cost_usd": 0.1274,
+  "seconds": 221.6,
+  "tool_calls": [
+    "TOOL CALL (job_agent): generate_keyframe_options({\"prompts\": [\"Whimsical children's book illustration: a cheerful shiny red bicycle with a giant satin ribbon bow tied on its handlebars, standing on a sun-dappled green lawn on a bright sunny morning, colorful balloons tied to a white picket fence behind it, golden morning light and long soft shadows, storybook gouache textures, warm joyful palette, no people, no text, no logos\", \"Storybook watercolor scene: a bright red kid's bicycle with an oversized polka-dot bow on its handlebars parked on lush green grass on a sunny morning, red, yellow and blue balloons bobbing from a wooden garden fence behind, a couple of wrapped birthday presents on the lawn, dew sparkling on the grass, hand-painted picture book style with soft edges, no people, no faces, no text, no logos\", \"Charming picture-book art: a classic red bicycle with a big fluffy gift bow on its handlebars tilted on a green lawn in warm morning sunlight, a row of pastel balloons tied along a garden fence in the background, butterflies and floating sparkles, whimsical hand-drawn crayon and colored-pencil textures, bright cheerful colors, gentle storybook composition, no people, no text, no logos\", \"Whimsical storybook illustration, side view: a red bicycle with a huge red-and-gold ribbon bow on its handlebars resting on neatly trimmed green grass under a clear sunny morning sky, a bunch of balloons tied to the fence behind it, rounded shapes, soft warm light, cozy gouache children's-book style, festive and playful mood, no people, no faces, no text, no logos\"]})"
+  ],
+  "costs": [
+    {
+      "item": "images job vz22hr",
+      "seconds": 221.6257365419997,
+      "usd": 0.1274347985116498
+    }
+  ]
+}

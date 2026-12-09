@@ -23,3 +23,6 @@ out/
 
 # marimo session snapshots (regenerable cache)
 __marimo__/
+
+# HW2: keep the homework run drivers, logs and evidence
+!hw2/runs/

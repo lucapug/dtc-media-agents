@@ -1,0 +1,49 @@
+{
+  "question": "Q4 \u2014 PASS with the shorter brief / Q5 \u2014 matches with the full brief",
+  "judge_model": "zai-org/GLM-5.3-Flash",
+  "answer_q4": 2,
+  "q4_verdicts": {
+    "02-first-image.png": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": ""
+    },
+    "2b_gift_under_stars.webp": {
+      "verdict": "RETRY",
+      "problems": [
+        "A person (a girl with a clearly visible face) appears in the image, which violates the 'Must not show: people or faces' rule.",
+        "The small decorated Christmas tree and wrapped presents from the brief are missing (the telescope, snow, and starry sky are present)."
+      ],
+      "fix": "Regenerate the scene with the telescope unattended, standing on snow-covered ground under a starry night sky, and add the small decorated Christmas tree and wrapped presents beside it. Prompt along these lines: \"Whimsical children's-book watercolor illustration: a brass telescope standing upright on snow under a starry night sky, a small decorated Christmas tree and wrapped presents nearby, snowy winter landscape, no people, no characters, no faces, no figures.\""
+    },
+    "h100_k01_illustration.png": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "The image fully satisfies the brief: the golden telescope on its tripod is prominently featured on snow-covered ground, beneath a dark starry night sky filled with stars and snowflakes. Decorated Christmas trees and wrapped presents are present in a whimsical children's-book style. No people or faces appear anywhere in the image."
+    }
+  },
+  "answer_q5": 15,
+  "q5_trials": {
+    "02-first-image.png": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "2b_gift_under_stars.webp": [
+      "RETRY",
+      "RETRY",
+      "RETRY",
+      "RETRY",
+      "RETRY"
+    ],
+    "h100_k01_illustration.png": [
+      "RETRY",
+      "RETRY",
+      "RETRY",
+      "RETRY",
+      "RETRY"
+    ]
+  }
+}

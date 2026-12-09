@@ -325,6 +325,12 @@ def _(CASES, FIXTURES, gallery):
 def _(mo):
     mo.md("""
     ### Try one model
+
+    **HW2 Q4**: run this cell with a shortened brief — remove "readable text or
+    letters" and "logos or brand names" from the "Must not show" line, so it reads
+    `Must not show: people or faces` — then count the PASS on the 3 images. **HW2
+    Q5** restores the full line (what the `brief` cell above holds) and judges each
+    image 5 times: 15 calls, count the verdicts that match the reference.
     """)
 
 
@@ -474,18 +480,10 @@ def _(mo):
 
 
 @app.cell
-def _(
-    JUDGE_MODELS,
-    image_judge_for,
-    score,
-    show_judge,
-    token_factory_model,
-    trials,
-):
-    JUDGE_MODEL = max(JUDGE_MODELS, key=lambda m: score[m])  # or set it yourself
-    image_judge = image_judge_for(token_factory_model(JUDGE_MODEL))
-    print("Judge model:", JUDGE_MODEL)
-    show_judge([t for t in trials if t["model"] == JUDGE_MODEL])
+def _(MODEL_NAME, image_judge_for, token_factory_model):
+    # HW2 Q4/Q5: everyone uses the same judge — the model from 2.2, pinned, no fallback
+    image_judge = image_judge_for(token_factory_model(MODEL_NAME))
+    print("Judge model:", MODEL_NAME)
     return (image_judge,)
 
 
@@ -821,6 +819,20 @@ def _(FIXTURES, card, mo):
     mo.vstack([mo.video(src=FIXTURES / c) for c in clips]) if clips else mo.md(
         "(no clip made)"
     )
+
+
+@app.cell
+async def _(Card, NamedCallback, brief, media_agent, mo, require_live):
+    require_live("HW2 Q6 — the review-and-retry loop with one batch (about 10 calls)")
+    card_q6 = Card(max_batches=1)  # HW2 Q6: the card gets only one keyframe batch
+    result_q6 = await media_agent.run(
+        brief, deps=card_q6, event_stream_handler=NamedCallback(media_agent)
+    )
+    print(f"HW2 Q6: len(card.reviews) = {len(card_q6.reviews)}")
+    for _name, _review in card_q6.reviews.items():
+        print(f"  {_name}: {_review.verdict}")
+    print(f"HW2 Q6: card.clips = {card_q6.clips}")
+    mo.md(f"""HW2 Q6 — the agent's answer:\n```\n{result_q6.output}\n```""")
 
 
 @app.cell

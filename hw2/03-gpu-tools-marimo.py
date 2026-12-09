@@ -155,10 +155,11 @@ def _(mo):
 
 @app.cell
 def _():
+    # HW2: the homework replaces Emma's idea with this one (Leo, 9, red bicycle)
     IDEA = (
-        "Emma's Christmas card. Emma, 7, wished for a telescope. Show the telescope, glowing softly, "
-        "on snow under a starry night sky, with a small decorated Christmas tree, wrapped presents "
-        "and twinkling lights, in a whimsical children's-book style. "
+        "Leo's birthday card. Leo, 9, wished for a red bicycle. Show the bicycle with a big bow "
+        "on its handlebars, on a green lawn on a sunny morning, with balloons tied to a fence "
+        "behind it, in a whimsical children's-book style. "
         "No people, no faces, no text, no logos."
     )
     KEYFRAME_SIZE = (832, 480)  # the video's shape (Wan2.2 in 1.4): nothing gets cropped later
@@ -180,8 +181,9 @@ def _(mo):
 
 @app.cell
 def _():
-    SANA_ENDPOINT_PRICE = 0.91  # H100, spot measured 2026-12-03 — set to today's price
-    JOB_GPU_PRICE = 0.91  # H100, spot measured 2026-12-03 — set to today's price
+    # HW2 Q3 fixes the H100 spot price at 2.07 USD/h for the cost-per-image formula
+    SANA_ENDPOINT_PRICE = 2.07  # H100, spot — the homework's fixed price
+    JOB_GPU_PRICE = 2.07  # H100, spot — the homework's fixed price
     return JOB_GPU_PRICE, SANA_ENDPOINT_PRICE
 
 
@@ -531,6 +533,7 @@ def _(
     import json
 
     MAX_OPTIONS = 4
+    seconds_captured = {}  # HW2 Q3: the tool keeps the Job's run time here
 
     def preempted(job) -> bool:
         """Whether the Job ended in ERROR because Nebius took the spot GPU back."""
@@ -591,6 +594,7 @@ def _(
                 break
             print(f"Job {job.id} was preempted: creating it once more")
         seconds = time.monotonic() - started  # both Jobs, if there were two: both are billed
+        seconds_captured["q3"] = seconds  # HW2 Q3: print this value after the run
         if job.status != "COMPLETED":
             raise RuntimeError(f"Job {job.id} ended {job.status}: see nebius ai job logs {job.id}")
 
@@ -609,10 +613,11 @@ def _(
 
 @app.cell
 def _(Agent, generate_keyframe_options, model):
+    # HW2 Q2: asks for 6 prompts (> MAX_OPTIONS = 4) to see the ModelRetry
     job_instructions = """
     You make keyframe options for an animated Christmas card, based on the idea the user gives you.
 
-    Write 4 different prompts for the idea and generate them with one call to
+    Write 6 different prompts for the idea and generate them with one call to
     generate_keyframe_options. The call runs a GPU Job that takes several minutes
     and costs money: call it only once.
 
@@ -651,7 +656,9 @@ async def _(
     job_agent,
     jobs,
     mo,
+    options,
     require_live,
+    seconds_captured,
     time,
 ):
     require_live("Section 2 run — starts a spot H100 Job (several minutes + USD)")
@@ -661,6 +668,15 @@ async def _(
     finally:
         for job in jobs:
             cancel_job(job)  # whatever happens to the agent, no Job of this run keeps running
+    # HW2 Q2 + Q3: how many images the Jobs made, and what one image cost
+    paths_s2 = [p for p, _ in options]
+    job_seconds = seconds_captured.get("q3", 0)
+    job_cost = job_seconds / 3600 * 2.07
+    print(f"HW2 Q2: len(options) = {len(paths_s2)}")
+    print(
+        f"HW2 Q3: seconds = {job_seconds:.1f} → job_cost = {job_cost:.4f}, "
+        f"cost_per_image = {job_cost / len(paths_s2) if paths_s2 else 0:.4f} USD"
+    )
     mo.md(
         f"""Took {time.monotonic() - start_s2:.0f} s. Option paths:\n```\n{result_s2.output}\n```"""
     )
