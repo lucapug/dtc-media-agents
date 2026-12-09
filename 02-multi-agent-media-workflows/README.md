@@ -25,7 +25,7 @@ By the end of this module, you will be able to:
 
 * Build a media agent with [PydanticAI](https://pydantic.dev/docs/ai/) that uses image and video models on Serverless AI as tools, and see every tool call it makes
 * Let the agent start GPU Endpoints with the models it needs and stop them when it's done, and make sure your code stops and deletes them even when the agent run breaks
-* Make several keyframe options in one Serverless Job, create it again only when Nebius took the spot GPU back, and split its cost into the fixed start and load and the generation, with the Module 1 cost terms
+* Make several keyframe options in one Serverless Job, so the start and the model load are paid once for all the options, and create it again only when Nebius took the spot GPU back
 * Add a separate reviewer agent with a typed verdict, test it on images with known verdicts, and enforce in code that only a keyframe that passed becomes a video
 
 Default path for the whole module:
@@ -45,11 +45,11 @@ Default path for the whole module:
 
 ## Homework 2: Media Agent
 
-Turn your Homework 1 generator into an agent with a judge: the agent generates your media assets with a GPU tool, and a separate judge checks each asset against your criteria.
+Turn your Homework 1 generator into an agent with a judge.
 
-* Run your model as a GPU tool on a Serverless Endpoint or Job, as in 2.3
-* The judge returns `PASS`, or `RETRY` with what to fix, as in 2.4, and the agent generates again on `RETRY`
-* Leave nothing running
+* Run your model as a GPU tool on a Serverless Endpoint or Job, as in 2.3, and report the tool calls and the time for one asset
+* Test the judge on at least 4 assets you labelled yourself, as in 2.4, and report how many it got right
+* Generate 5 assets with at most 2 retries each, and report the generations, the pass rate and the cost per accepted asset
 
 Questions and submission: [homework.md](../cohorts/2026/homework/02-multi-agent-media-workflows/homework.md).
 
@@ -72,7 +72,7 @@ One page per lesson at the module root. The code you download in the lessons is 
     ├── 03-gpu-tools.ipynb          # 2.3: the lesson's notebook
     ├── 04-judge-loop.ipynb         # 2.4: the lesson's notebook
     ├── agent_utils.py              # 2.3, 2.4: the model from 2.2, the tool-call logger, an image gallery
-    ├── gpu_utils.py                # 2.3: leftover Endpoints and Jobs, costs
+    ├── gpu_utils.py                # 2.3: leftover Endpoints and Jobs, bucket copies
     └── job_gen.py                  # 2.3: the script the Job runs to make keyframe options
 ```
 
