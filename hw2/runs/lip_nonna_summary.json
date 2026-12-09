@@ -1,0 +1,45 @@
+{
+  "question": "Learning in Public \u2014 Nonna's Sunday lunch",
+  "brief": "Idea: Nonna's Sunday lunch. Nonna, 70, rolls fresh pasta in her sunny Italian\nkitchen, in a warm whimsical children's-book style\n\nMust show: the grandmother with a rolling pin, flour on the wooden table,\na bowl of eggs\nMust not show: readable text or letters, logos or brand names",
+  "job_seconds": 222.16623983299996,
+  "options": {
+    "out/jobs/images-20261209-093349/image-0.png": {
+      "verdict": "RETRY",
+      "problems": [
+        "Missing required element: no bowl of eggs is visible anywhere. The bowl on the table contains red tomato sauce, and the bowl on the windowsill appears empty \u2014 neither shows eggs.",
+        "All other requirements are satisfied: the grandmother is clearly rolling pasta with a rolling pin, flour is spread on the wooden table, and there is no readable text, letters, logos, or brand names in the image."
+      ],
+      "fix": "Add a bowl of eggs to the scene. Update the prompt to include: \"a rustic ceramic bowl filled with whole eggs, eggshells clearly visible, sitting on the floured wooden table beside the pasta\" (or on the windowsill). Keep the existing warm whimsical children's-book watercolor style, the grandmother with her rolling pin, and the flour-dusted table \u2014 only add the egg bowl so all three required elements are present. Ensure the bowl contains plainly visible eggs with no lettering or decoration on it.",
+      "prompt": "Whimsical children's-book illustration, watercolor and ink: a cheerful 70-year-old Italian grandmother with silver hair in a bun and floral apron rolls fresh pasta dough with a long wooden rolling pin on a flour-dusted farmhouse table, soft clouds of flour in golden sunlight, a bowl of eggs and a copper pot of bubbling Sunday tomato sauce on the rustic stove behind her, checkered curtains, potted basil on the windowsill, cozy sunny Italian kitchen, warm pastel palette, gentle storybook texture, no readable text, no logos"
+    },
+    "out/jobs/images-20261209-093349/image-1.png": {
+      "verdict": "RETRY",
+      "problems": [
+        "Missing rolling pin: the grandmother appears to be kneading dough with her bare hands; no clearly visible rolling pin, which is a required element.",
+        "Missing bowl of eggs: the bowls on the table contain what looks like flour or batter; no bowl with whole eggs (shells) is clearly visible.",
+        "Readable text present: there is an artist signature/lettering in the bottom-right corner, which violates the 'no readable text or letters' rule."
+      ],
+      "fix": "Regenerate with these prompt changes: (1) explicitly describe \"Nonna gripping a long wooden rolling pin with both hands, rolling out a flat sheet of pasta dough\" so the rolling pin is unmistakable; (2) replace the vague flour/batter bowl with \"a ceramic bowl filled with whole brown eggs with visible eggshells\" placed near the flour; (3) append negative instructions \"no text, no letters, no signature, no watermark, no logo\" and crop or inpaint out the artist signature in the bottom-right corner. Keep the existing sunny kitchen, flour-dusted wooden table, and whimsical children's-book style.",
+      "prompt": "Whimsical children's-book style scene, soft gouache: Nonna, age 70, laughing warmly as she stretches a thin sheet of pasta under her rolling pin, flour dusting the worn wooden table and her hands, glass bowl of eggs and flour nearby, big red sauce pot gently steaming on a vintage stove, strings of garlic and hanging herbs, sunlit Italian kitchen with terracotta tiles and lace-curtained window, rounded friendly shapes, storybook charm, no readable text, no logos"
+    },
+    "out/jobs/images-20261209-093349/image-2.png": {
+      "verdict": "RETRY",
+      "problems": [
+        "Missing 'bowl of eggs': eggs are visible (two on the left of the table, two near the pot on the right), but they are sitting loose on the surfaces \u2014 there is no bowl filled with eggs, so this required element is not clearly shown."
+      ],
+      "fix": "Add an explicit bowl of eggs to the scene: add \"a ceramic bowl filled with eggs sitting on the flour-dusted wooden table near the grandmother\" to the image prompt (e.g., \"a rustic ceramic bowl filled with brown eggs on the floured wooden table beside the rolling pin\"). Keep the rest of the scene unchanged.",
+      "prompt": "Storybook illustration for a children's card: wide cozy view of a sunny Italian kitchen where a kind 70-year-old grandmother rolls pasta dough at a large wooden table thickly dusted with flour, rolling pin mid-stroke, a basket of eggs and a pot of rich Sunday sauce simmering on the stove, steam curling up, laundry-line of fresh pasta strips, warm golden light through the window, playful hand-painted watercolor style with soft edges, whimsical and heartwarming, no readable text, no logos"
+    },
+    "out/jobs/images-20261209-093349/image-3.png": {
+      "verdict": "RETRY",
+      "problems": [
+        "Missing rolling pin: the grandmother is working the pasta with her bare hands; no rolling pin is visible in her hands or anywhere on the table.",
+        "Missing bowl of eggs: no bowl of eggs appears in the scene \u2014 only a red pot, copper pans, a small saucepan and a basket of bread are shown on the table.",
+        "Minor: she is handling a mass of cooked-looking pasta strands rather than rolling fresh pasta dough, which weakens the 'rolls fresh pasta' action from the brief."
+      ],
+      "fix": "Regenerate with an explicit focus on the missing required items: \"warm whimsical children's-book illustration of a smiling 70-year-old Italian grandmother rolling out a thin sheet of fresh pasta with a wooden rolling pin held in both hands, a wooden bowl of brown eggs sitting on the flour-dusted wooden table beside her, sunny rustic Italian kitchen with steaming pots and geraniums on the windowsill, soft warm light, no text, no letters, no logos.\" Emphasize \"rolling pin clearly visible in her hands\" and \"bowl of eggs prominently on the table\" so the model doesn't substitute other cookware.",
+      "prompt": "Whimsical children's-book art, warm colored pencils: elderly Italian grandmother with glasses and a polka-dot apron rolling out pasta dough on a floury wooden table, tiny flour particles sparkling in sunbeams, ceramic bowl of eggs, small red sauce pot bubbling on an old-fashioned stove with steam whistle, copper pans on the wall, geraniums on the sill, rustic Italian village kitchen glow, soft dreamy palette, tender storybook mood, no readable text, no logos"
+    }
+  },
+  "passes": 0
+}
