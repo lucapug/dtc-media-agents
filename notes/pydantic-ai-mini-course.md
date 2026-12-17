@@ -26,11 +26,12 @@ how dishes are checked before they leave the kitchen.
 8. [Dependencies](#8-dependencies)
 9. [Multi-agent patterns](#9-multi-agent-patterns)
 10. [MCP](#10-mcp)
-11. [Where the course uses each concept](#11-where-the-course-uses-each-concept)
-12. [Kitchen glossary](#12-kitchen-glossary)
-13. [Flash cards](#13-flash-cards)
-14. [Learn by rebuilding](#14-learn-by-rebuilding)
-15. [Resources](#15-resources)
+11. [The Harness and Pax](#11-the-harness-and-pax)
+12. [Where the course uses each concept](#12-where-the-course-uses-each-concept)
+13. [Kitchen glossary](#13-kitchen-glossary)
+14. [Flash cards](#14-flash-cards)
+15. [Learn by rebuilding](#15-learn-by-rebuilding)
+16. [Resources](#16-resources)
 
 ---
 
@@ -357,6 +358,18 @@ Run with `await media_agent.run(brief, deps=Card())`. The state lives in memory:
 a kernel restart resets the caps. Limits that must survive a restart are a later-module topic
 (lesson 3.4, run limits).
 
+### deps are for tools, not for the model
+
+`ctx.deps` never enters the model's prompt. An instruction like "pass the record's `voice_line`
+from deps" makes the agent *guess* the value — in a capstone rehearsal the agent passed the
+English caption instead of the Italian voice line. Three rules:
+
+- A value the record owns is read by the **tool's code**: `generate_voice(ctx)` takes no text
+  argument — it reads what it needs from `ctx.deps` itself.
+- The agent only decides **when** to call the tool; it never restates what the record says.
+- Cheap guard before paying for GPU: rehearse with the real agent and real planner but **fake
+  Endpoint/Job/judge** (module-level fakes, zero tokens) — this bug class shows up in the trace.
+
 ### Testing gates without an LLM (lesson 2.4)
 
 Because the rules live in a plain function `gate(card: Card, keyframe: str) -> str | None`, you
@@ -404,7 +417,194 @@ The course installs the `mcp` extra. PydanticAI can act as an MCP client: connec
 Module 2 lessons — see the docs' MCP section when you want to plug external tool servers into
 the factory.
 
-## 11. Where the course uses each concept
+## 11. The Harness and Pax
+
+Not touched by any course module — this section exists because the ideas transfer to **Home
+Factory**: an agent that edits config, runs commands, remembers between sessions, and has to
+survive restarts. It builds directly on everything above.
+
+Core PydanticAI is already what the docs call *a light harness*: the typed agent loop, any model,
+your own tools, structured output. Point an agent at long-running work — fix a codebase, research
+a question, keep a house running — and what it needs *around* the loop grows: a workspace to act
+in, memory that carries across sessions, sub-agents, context management for long runs, durable
+execution that survives a restart. [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/)
+(`pydantic-ai-harness`) is the official library for that "around the loop", shipped as one
+primitive: a **capability**, a self-contained unit of agent behavior you add to
+`capabilities=[...]` on any agent. There are 100+ of them, and complete agents like `Coder` and
+`Researcher` are themselves combinations of capabilities.
+
+```python
+from pydantic_ai import Agent
+from pydantic_ai.capabilities import LocalWorkspace
+from pydantic_ai_harness import Coder
+
+coder = Agent(
+    "anthropic:claude-opus-5-5",   # any provider string — the course's Token Factory models too
+    capabilities=[LocalWorkspace("."), Coder()],
+)
+```
+
+Four layers carry the idea; each package installs the one it is built on (`pydantic-ai-pax` →
+`pydantic-ai-harness` → `pydantic-ai-slim`):
+
+| Layer | Package | What it is | Start here when |
+| --- | --- | --- | --- |
+| Pydantic AI | `pydantic-ai` | The loop, models from every provider, tools, structured output, the capability system | Building an agent or an LLM feature |
+| Harness | `pydantic-ai-harness` | The SDK for a harness of your own: workspaces, file/shell tools, memory, sub-agents, context management | The agent must edit files, run commands, remember, delegate, or keep working through long runs |
+| `Coder` | in the Harness | A ready-made coding agent in one capability; you supply the workspace and any guardrails | You want a coding agent in your own code, to extend or swap parts |
+| Pax | `pydantic-ai-pax` | The TUI in front of `Coder`, and a terminal interface for *any* Pydantic AI agent | You want to *use* a coding agent, or run your own agent in a terminal |
+
+```mermaid
+flowchart TD
+    PAI["pydantic-ai<br/>the loop: models, tools, output types"]
+    H["pydantic-ai-harness<br/>capabilities: workspace, memory, safety, context"]
+    C["Coder<br/>ready-made coding agent (one capability)"]
+    P["Pax (beta)<br/>terminal TUI or headless"]
+    H -- "installs" --> PAI
+    C -- "a combined capability of" --> H
+    P -- "fronts" --> C
+    P -. "fronts any agent: --agent" .-> PAI
+```
+
+`Coder` and Pax work without each other: build on `Coder` and never open Pax, or point Pax at an
+agent that is entirely yours. Neither is `clai`, the legacy CLI that ships with Pydantic AI.
+
+### Capabilities: what the course hand-rolled, packaged
+
+Workspaces come first, because every file-and-shell capability runs *in the run's workspace*:
+`LocalWorkspace` on this machine (docs' own warning: not a sandbox — commands can reach anything
+you can), a Docker or Podman container, local micro-VMs (smolvm, BoxLite), cloud sandboxes
+(Modal, E2B, Daytona, Render, Sprites, boxd, Kubernetes), or SSH. Capabilities never pick one for
+you: attach none and the run fails at its start, telling you what to attach.
+
+| Hand-rolled in the course | The capability that generalizes it |
+| --- | --- |
+| Tool list on the Agent | `FileSystem` / `Shell` in the workspace |
+| `NamedCallback` prints | `Instrumentation` — OpenTelemetry spans for every model and tool call |
+| `Card` tally board in `deps` | `Memory` — namespaced, searchable, survives restarts (in-memory/file/Postgres) |
+| `gate()` rules in tool code | `Permissions` / `Guardrails` / `Tool Call Judge` — enforced before the tool runs |
+| Judge called from inside a tool | `Subagents` — named child agents via `delegate_task` |
+| `FallbackModel` chains | `Model Fallback` (core) + `Model Router`; in Pax, `chain:NAME` fallback chains |
+| `AGENTS.md` conventions | `RepoContext` — reads `AGENTS.md`/`CLAUDE.md` at run start |
+| Run limits and cost caps (Module 3) | `SpendLimits`, `ReportRemainingBudget`, `ToolBudgets` |
+
+The mapping is directional: the course teaches the mechanism; capabilities are the packaged
+versions with the rough edges already handled (loop detection, JSON argument repair, tool-output
+spills, budget reporting). `Coder` itself is just `FileSystem` + `Shell` + `RepoContext` +
+`SubAgents` + context controls + default instructions — use it whole, or compose your own set:
+
+```python
+agent = Agent(
+    "openai:gpt-6.1-sol",
+    capabilities=[
+        LocalWorkspace(".", read_only=True),
+        FileSystem(tools=["read_file", "list_files", "grep"]),  # no write, no edit
+        RepoContext(),                                     # your AGENTS.md / CLAUDE.md
+        ClearToolResults(max_fraction=0.8, keep_pairs=3),  # long runs stay in the window
+        ToolOutputLimits(),                                # one big file cannot flood context
+    ],
+    instructions="Answer from the code. Quote the file and line you got each claim from.",
+)
+```
+
+No `Shell` and no write tool in the list — so there is no way to run a command or change a file.
+No `Coder` setting gives you that: `Coder` always adds `Shell`, so the model would get the tool
+and a refusal at call time instead of never having had it. *The capabilities an agent does not
+have are the clearest statement of what it cannot do* — the boundary principle from the tools
+section (rules live in code, not in the prompt) pushed up to architecture level: enforced by
+absence, needing neither prompt nor runtime check.
+
+One caveat to memorize: allowlists and `read_only=True` are guardrails against accidents, **not a
+security boundary** — an allowlisted `git` or `python` can spawn anything, and commands share the
+host user's full reach, SSH keys and cloud credentials included. An agent you do not fully trust
+belongs in a sandbox workspace, on a machine that is not yours.
+
+### Model-agnostic on purpose
+
+If you have met DeepSeek's harness, the shape is familiar — the agent decomposed into plugins
+there too. The difference is who the harness serves: a vendor harness is built around one model
+family, while the Pydantic AI Harness hangs capabilities off a model-agnostic loop. No particular
+model family benefits from it; the same `capabilities=[...]` list runs unchanged under any
+provider string — the same freedom the fallback chains in section 3 use. Swap the brain without
+touching the harness.
+
+### Why this matters for Home Factory
+
+Reuse order, cheapest-first:
+
+- **Workspace as the safety dial**: `LocalWorkspace` on the home server for trusted work; a
+  container or micro-VM workspace when the agent must not touch the host. Harness files (shell
+  job logs, spilled tool outputs) land in `.pydantic-ai-harness/` in the working directory,
+  git-ignored.
+- **`Memory` + `Skills`**: remembers across sessions (namespaced, bounded prompt injection,
+  on-demand search); skills are `SKILL.md` procedures loaded on demand — routines without prompt
+  bloat.
+- **`MCP` (core) is the integration slot**: most Harness integrations (GitHub, Notion, Slack,
+  Google Workspace and friends) wrap hosted MCP servers; the same capability connects *any* MCP
+  server — whatever fronts your services, home devices included (see section 10).
+- **`Permissions` / `Guardrails` / `SpendLimits`**: the home is a production system. Keep the
+  course rule — the agent decides *when*, your code decides what it costs — but enforce it with
+  capabilities instead of hand-written gates; `Tool approval` adds a human checkpoint per call.
+- **Durable execution / `Step Persistence`**: home services restart. Ten durability engines
+  (Temporal, DBOS, Prefect and friends) and save/resume/fork of runs make agent work survivable.
+- **`Coder` is optional**: relevant only if the factory edits its own repo; the primitives above
+  are the actual reuse.
+
+Concretely, against the home agentic software factory as it runs today (worker agent in a
+fail-closed container, independent resident reviewer model, objective test gates, external
+read-only auditor), two seats would take capabilities: the **worker** — a `Coder()` agent on a
+Docker-container workspace, with `Permissions` enforcing the write perimeter and
+`Require Verification` making "every checkmark cites its output" mechanical — and the
+**interactive ops lane** — Pax in front of a read-only-by-default ops agent, where sessions,
+resume, and the factory's own `AGENTS.md` rules come for free. What would *not* move: the
+objective gates stay pytest/sha256 in CI (code, not agent behavior — the gate is the judge, the
+verdict in a comment is prose); the egress allowlist stays a proxy (workspaces are isolation,
+not network policy); the resident reviewer stays a plain core agent with `output_type` — a judge
+needs no harness.
+
+### Pax: the interface layer (beta)
+
+Pax is the terminal TUI built on `Coder` — and, via `pax --agent my_module:agent`, a terminal for
+any Pydantic AI agent. Status: **beta, on the road to 1.0 alongside the Harness**. Install:
+`uv tool install pydantic-ai-pax`.
+
+- By default Pax runs commands and edits files **as you, with no sandbox and no approval step** —
+  trusted projects only, or `/sandbox`.
+- **Everything is a plugin, the coding agent included**: `/plugins` toggles `coder`, `ask_user`,
+  `repo_context`, `compaction`, `refinement`, `persistence`, `mcp`, `notifications`,
+  `observability`; add more from Git or by import path. Sandboxes and workspaces are plugins too.
+- **Any model, any account**: `/model` switches mid-conversation; ChatGPT and GitHub Copilot
+  logins need no API key; multiple accounts per provider; **fallback chains** (`chain:NAME`,
+  built on core `ModelFallback`) skip a failing model mid-run.
+- **Run it in a sandbox**: `/sandbox` moves the conversation into a local micro-VM or a hosted
+  sandbox, your branch and uncommitted changes carried over; `!` runs your own command inside it.
+- **Nothing gets lost**: sessions auto-save (`/resume`, `pax -c`); `Esc Esc` rewinds to an
+  earlier prompt (file changes are not undone); `/fork PROMPT` runs a background copy; `/compact`
+  frees the window; `/usage` and `/cost` show spend.
+- **It reads what you already write**: `AGENTS.md`/`CLAUDE.md` from the folder and its parents,
+  plus the nearest `.env` at startup (shell variables win; `PYTHON_DOTENV_DISABLED=1` skips it).
+- **From TUI to deployment**: prototype in the TUI, then deploy the same agent object — `pax -p`
+  for one headless prompt, `open_stock_agent(...)` for Pax's coding agent inside your Python, or
+  plain `agent.run` in a service. `pax --web` (alpha) drives sessions from a browser.
+
+That last bullet is the Pax thesis for Home Factory: the thing you chat with and the thing you
+ship are the same object — the TUI is a front end, not a fork.
+
+### Stability: read before pinning
+
+The Harness uses **0.x versioning to signal API stability, not maturity**: tested end-to-end and
+meant for production, but minor releases may rename parameters, change defaults, or restructure
+APIs. Each Harness release pairs with the Pydantic AI release of the same number (Harness
+`0.51.0` ships with Pydantic AI `2.51.0`) and pins that exact `pydantic-ai-slim` — so adding the
+Harness to this fork would replace the `2.71.0` pin. Try it in a scratch project first; for Home
+Factory, pin exact pairs and read the release notes on every minor upgrade. Pax, in beta, moves
+faster still.
+
+Kitchen: the course taught the brigade itself; the Harness is the rest of the building — cold
+room, locked doors, the reservation book, power that comes back after a blackout — and Pax is the
+front window you can point at any chef you wrote.
+
+## 12. Where the course uses each concept
 
 | Concept | Introduced | You will use it again in |
 | --- | --- | --- |
@@ -420,10 +620,11 @@ the factory.
 
 Modules 3 and 4 (as released) focus on batch Jobs, spot interruption, cost and run limits, then
 evaluation, fine-tuning and MLflow tracing — the PydanticAI teaching is concentrated in Module 2,
-which is exactly why this file exists. The framework stays pinned at repo level, so expect it to
-remain the agent layer of the factory.
+which is exactly why this file exists. Section 11 covers the one layer the course never touches —
+the Harness and Pax — kept here for the Home Factory reuse angle. The framework stays pinned at
+repo level, so expect it to remain the agent layer of the factory.
 
-## 12. Kitchen glossary
+## 13. Kitchen glossary
 
 | PydanticAI | Kitchen |
 | --- | --- |
@@ -440,8 +641,11 @@ remain the agent layer of the factory.
 | FallbackModel | The substitute chef for service continuity (never for critics) |
 | NamedCallback | The expediter calling out every order |
 | Judge agent | The critic who tastes before the dish leaves — always the same critic |
+| Harness | The rest of the building around the brigade: cold room, locked doors, reservation book, backup power |
+| Capability | A bolt-on station unit for `capabilities=[...]` — what you leave out is what the chef cannot do |
+| Pax | The front-of-house window; point it at any chef with `--agent` |
 
-## 13. Flash cards
+## 14. Flash cards
 
 Process-order mnemonic:
 
@@ -467,8 +671,15 @@ Q&A:
 7. What resets `deps` state? — A new `Card()` or a kernel restart; in-memory only.
 8. How does the judge's token cost appear in the parent run? — `usage=ctx.usage` on the
    delegate call folds it into the parent's usage.
+9. Core PydanticAI vs the Harness? — Core is the loop + typed tools + structured output (a light
+   harness); `pydantic-ai-harness` adds workspaces, file/shell tools, memory, subagents and
+   context management as 100+ composable capabilities.
+10. `Coder` vs Pax? — `Coder` is a capability you import into your Python; Pax is the terminal in
+    front of it. Each works without the other.
+11. Is a tool allowlist a security boundary? — No: it guards against accidents only. An agent
+    with `Shell` reaches everything its user can; untrusted agents belong in a sandbox workspace.
 
-## 14. Learn by rebuilding
+## 15. Learn by rebuilding
 
 1. Rebuild lessons 2.1 + 2.2 as a marimo notebook (`02-media-agent.py`) in this fork, with
    generation cells behind a `run_live` guard. Watch the trace: how much did the agent
@@ -479,8 +690,11 @@ Q&A:
    asserts and no LLM.
 4. Prototype the capstone judge: `Review` + validator + the four `judge-fixtures` images with
    reference verdicts — a miniature of the golden-set A/B.
+5. In a scratch project (the Harness would bump this fork's `pydantic-ai-slim` pin), rebuild the
+   read-only code reader from section 11 over this repo and ask it where `gate()` is enforced —
+   compare its answer with your own reading of `04-judge-loop`.
 
-## 15. Resources
+## 16. Resources
 
 - PydanticAI docs: https://pydantic.dev/docs/ai/
 - PydanticAI GitHub: https://github.com/pydantic/pydantic-ai
@@ -489,3 +703,6 @@ Q&A:
 - Course code: `code/gen.py`, `code/agent_utils.py`, `code/gpu_utils.py`, `code/job_gen.py`
 - Lesson notebooks: `code/03-gpu-tools.ipynb`, `code/04-judge-loop.ipynb`
 - Personal marimo ports: `code/02-media-agent.py`, `code/03-gpu-tools-marimo.py`, `code/04-judge-loop-marimo.py`
+- Pydantic AI Harness docs: https://pydantic.dev/docs/ai/harness/
+- Pax docs (beta): https://pydantic.dev/docs/ai/pax/
+- Pax & Harness beta announcement: https://pydantic.dev/articles/pax-harness-beta
