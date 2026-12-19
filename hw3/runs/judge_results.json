@@ -1,0 +1,2437 @@
+{
+  "run_id": "hw3-run1",
+  "judge_usd_per_million": {
+    "input_per_m": 0.1,
+    "output_per_m": 0.3
+  },
+  "tokens_in": 86918,
+  "tokens_out": 31620,
+  "judge_usd": 0.0182,
+  "accepted": 10,
+  "reviewed": 200,
+  "pass_rate": 0.05,
+  "floor": 0.7,
+  "below_floor": true,
+  "reviews": {
+    "k01": {
+      "label": "g1",
+      "verdict": "PASS",
+      "tokens_in": 428,
+      "tokens_out": 86,
+      "image_sha256": "fe3f1bdef4afa95eeb6b8d8d04384c61f9e5318f5555a27cc89476087cb0dfef",
+      "reasons": [],
+      "fix": "The illustration adheres to all requirements of the brief. The telescope is the clear hero object, and no prohibited elements (people, faces, lettering, logos) are present."
+    },
+    "k02": {
+      "label": "g1",
+      "verdict": "PASS",
+      "tokens_in": 432,
+      "tokens_out": 86,
+      "image_sha256": "11ed6b3abd1ac8b9c9d9fbd8afca24dc6f7deafcbc0f6bf3418948c8afdfdaa4",
+      "reasons": [],
+      "fix": "The illustration adheres to all requirements of the brief. The wooden train set is the clear hero object, and no prohibited elements (people, faces, lettering, logos) are present."
+    },
+    "k03": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 123,
+      "image_sha256": "903e5821d7abe9f7ce9dbfd11209ea58ba26ddd2e16594f19660df2b6dac8724",
+      "reasons": [
+        "There is lettering/signature in the bottom left corner.",
+        "The robot is a fully assembled robot, not a kit."
+      ],
+      "fix": "Revise the prompt to specifically request a *disassembled* robot kit, with parts scattered around or in a box. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k04": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 297,
+      "image_sha256": "3f0d299da59eac455becd6f36846049731b95a5cf40ca1201bd8f6ac689c9e41",
+      "reasons": [
+        "There is an open book on the bed with visible illustrations that *could* be interpreted as lettering/a story. While not explicit text, it's close enough to potentially violate the 'no text' rule.",
+        "The paint set is present, but it's not the clear hero object. The glow is focused more on the book, and the composition doesn't immediately draw the eye to the paint set."
+      ],
+      "fix": "Refine the prompt to emphasize the paint set as the focal point. Specifically:\n\n*   **Stronger Emphasis on Paint Set:** Add phrases like 'the paint set is the brightest and most detailed element', 'the light emanates *from* the paint set', or 'extreme close-up of the paint set'.\n*   **Remove Ambiguous Book Details:**  Change 'open book' to 'closed book' or 'stack of books' to avoid any potential interpretation of text or illustrations. Or, specify 'a book with a blank cover'.\n*   **Composition Focus:** Add 'the paint set is centered and in sharp focus' or 'the scene is arranged to draw the eye to the paint set first'."
+    },
+    "k05": {
+      "label": "g1",
+      "verdict": "PASS",
+      "tokens_in": 428,
+      "tokens_out": 84,
+      "image_sha256": "3818edcdf6c91d59232a38afec0968d853df8c17e76c1f3ddc0d7d8c95da99d7",
+      "reasons": [],
+      "fix": "The illustration adheres to all requirements of the brief. The microscope is the clear hero object, and no prohibited elements (people, faces, lettering, logos) are present."
+    },
+    "k06": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 140,
+      "image_sha256": "9ed925f76febe819b0d3b53815f221bf73606fb59394e5d97250e0cfb4f6d3f6",
+      "reasons": [
+        "There is lettering on the open book.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing' and 'no signatures'.  Consider adding 'no markings' to be extra safe.  For example: 'Storybook scene... No people, no faces, no text, no letters, no signatures, no logos, no brand names, no writing, no markings.' Also, specify that the reindeer should be *plush* to ensure it isn't interpreted as a real animal."
+    },
+    "k07": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 237,
+      "image_sha256": "312b637680cc2a583d3ea5ce8bff6a2bfe1ee3005083649ff767cb3c7aea193f",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image. This violates the 'Must not show' rule regarding signatures.",
+        "While the scene is cozy and warm, a star-patterned blanket is not clearly visible. It's mentioned in the brief as something to include."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and emphasize the star-patterned blanket. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: a soccer ball, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, **prominently featuring a star-patterned blanket**, warm golden light. Warm, vibrant colors, whimsical children's-book art style. **Absolutely no signatures.** No people, no faces, no text, no letters, no logos, no brand names.'"
+    },
+    "k08": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 72,
+      "image_sha256": "7cffa4ddba98d5795b4d090be35457ccd47aa4cd0c2e8e35773d9d337f607a59",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "There is some lettering in the bottom center of the image."
+      ],
+      "fix": "Add 'no signature' and 'no lettering' to the negative prompts."
+    },
+    "k09": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 135,
+      "image_sha256": "cf9d691944a180e1e010e5329fc81894363235e48476998f6d0bd3fddd564cef",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The building blocks, while present, are not the clear hero object. The composition doesn't emphasize them as the focal point.",
+        "There are letters and numbers on the blocks themselves."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing or symbols on the blocks' and 'emphasize the building blocks as the central focus of the image, with a soft glow and clear prominence'. Add 'no signatures' to the 'must not show' list."
+    },
+    "k10": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 186,
+      "image_sha256": "79dab6df5f3d62b69309fcdc5650dfdc175780dc881312672c6dc24fc12cd1f6",
+      "reasons": [
+        "There is lettering on the spines of the books on the shelves. This violates the 'Must not show' rule regarding lettering.",
+        "There appears to be a signature in the bottom right corner. This violates the 'Must not show' rule regarding signatures/logos."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing on book spines' and 'no signatures or watermarks'.  Consider adding 'clean book spines' to the prompt.  For example: 'Storybook scene... No people, no faces, no text, no letters, no signatures, no logos, no brand names, **no writing on book spines**.'"
+    },
+    "k11": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 90,
+      "image_sha256": "3bca181d70558400397557af3ded433ee68962d4219258e8b9a048ea16c4f860",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The sled is not glowing as requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and 'the sled should emit a soft glow'.  Consider adding 'glowing softly' directly to the description of the sled itself."
+    },
+    "k12": {
+      "label": "g1",
+      "verdict": "PASS",
+      "tokens_in": 428,
+      "tokens_out": 65,
+      "image_sha256": "db36a5d62c7d3412a221f867d6f5dac5c0d51dccff6d85b465cce4244b186832",
+      "reasons": [],
+      "fix": "The illustration successfully meets all the requirements of the brief. The camera is the clear hero object, and none of the prohibited elements are present."
+    },
+    "k13": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 186,
+      "image_sha256": "1e779fec92ee013fbcf8d86353e9e977a7fd8819c1e11c54d3a789e6c9d204b5",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image. This violates the 'Must not show' rule regarding signatures."
+      ],
+      "fix": "Add 'no signature' to the negative prompt. The prompt should be: Storybook scene: A magical storybook illustration, centered composition. The hero object: a chess set, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no brand names, no signature."
+    },
+    "k14": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 186,
+      "image_sha256": "4e0660fa65b1cc789f85cf227c067ec18f1e4b657b43abd23721d5317f6c9c26",
+      "reasons": [
+        "The scene is not a bedroom, it's more of a bookshelf/tent setup. The prompt specifically asked for a softly lit bedroom at night.",
+        "While the dollhouse is the hero object, it's not *glowing* softly as requested.",
+        "The blanket is present, but it's not clearly star-patterned, it's more of a general starry effect.",
+        "There are some shapes that *could* be interpreted as lettering on the dollhouse itself."
+      ],
+      "fix": "Revise the prompt to be more specific about the bedroom setting. Add 'clearly star-patterned blanket'. Emphasize the 'soft glow' of the dollhouse. Add 'no discernible shapes resembling letters or words' to the 'must not show' list."
+    },
+    "k15": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 123,
+      "image_sha256": "82264299143ba2cfd676a336ea0bbbbd3f1dc29f95d600fa49aea5fc6874e4e6",
+      "reasons": [
+        "There are framed pictures on the wall that *could* be interpreted as containing faces or figures, even if not intentionally. There are also some small objects on the wall that could be interpreted as lettering or logos."
+      ],
+      "fix": "Refine the prompt to explicitly state 'No framed pictures', 'No small wall decorations', and 'No discernible shapes that could be mistaken for faces or lettering'.  Also, emphasize the 'storybook' style to further discourage realistic details."
+    },
+    "k16": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 99,
+      "image_sha256": "eb2eda167a9013bea2f70315c06eae649dd192cf6379cfd31f3455d8f8934986",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "There is lettering/drawing *inside* the open book."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No writing or drawings within the scene, including inside books.' and 'No signatures.'  Also, emphasize the art supplies should be the *most* prominent glowing element."
+    },
+    "k17": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 88,
+      "image_sha256": "26b15485639adfc3db1eb9904fd4f9a0c9df7a2cb895d63d286dd0ddd7eba6a5",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The drum is not glowing as requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and 'the drum should be glowing softly'.  Consider adding 'soft glow' to the description of the drum."
+    },
+    "k18": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 113,
+      "image_sha256": "08c0624805c16e3e9f8e0377ec2ea0d28b001888e64fe9b983956ddb8562ad45",
+      "reasons": [
+        "The hero object is not a puzzle, it's a book with puzzle pieces floating out of it. While related, it doesn't fulfill the 'puzzle' requirement.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to specifically request a completed or partially completed jigsaw puzzle as the central focus. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k19": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 116,
+      "image_sha256": "e320215d743ebfddecbb5b3bddab25d20a229abb242cdd6733592812e0e1279d",
+      "reasons": [
+        "The hero object is a single flask, not a science *kit*. A kit implies multiple components.",
+        "There is lettering on the spine of some of the books on the bookshelf."
+      ],
+      "fix": "Revise the prompt to specifically request a *collection* of science equipment (beakers, test tubes, etc.) arranged as a kit. Add 'no visible text on book spines' to the 'Must not show' list."
+    },
+    "k20": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 98,
+      "image_sha256": "ffc6d2bd3b7401ae482ce398bd4291041ed24c3a79908e7e56170d5441c3e422",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "There is a figure in the bed, which resembles a person.",
+        "The blanket has lettering on it."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures' and 'no patterns with lettering'. Add 'no signatures' to the 'must not show' list."
+    },
+    "k21": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 122,
+      "image_sha256": "ee1f0699fffe256537c2248613e4571210c26b86c9021d25b90a0eba246d1119",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "There are portraits on the wall, which could be interpreted as faces."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no artwork on the walls' and 'no signatures'.  Also, re-emphasize 'no faces' to ensure the AI understands this constraint."
+    },
+    "k22": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 89,
+      "image_sha256": "1cd242ddbc22c0b2d99be753a6ab0bf89ec268084d6fbdfd5fdd6133c2e8d676",
+      "reasons": [
+        "The hero object is a book, not a diary.",
+        "There is lettering visible on the pages of the book."
+      ],
+      "fix": "Change 'diary' to 'book' in the prompt. Add 'no writing' or 'no visible text on pages' to the 'Must not show' list."
+    },
+    "k23": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 73,
+      "image_sha256": "3517d684dd3a09978f9b88e519ee7f5e011b9dffee3bc0079d18fdf33114ad1f",
+      "reasons": [
+        "There are letters visible on the spines of the books on the shelves. This violates the 'Must not show' rule regarding lettering."
+      ],
+      "fix": "Add 'no text on book spines' to the negative prompts."
+    },
+    "k24": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 82,
+      "image_sha256": "f7e6ba4df8b97fd662774fc2637a66224d3e0dd326f0f6e9a066476e07c0a212",
+      "reasons": [
+        "There is lettering on the open book.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing on any objects' and 'no signatures'.  Consider adding 'no markings' to be extra clear."
+    },
+    "k25": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 85,
+      "image_sha256": "484e1d0bfabc089d14a8e511ab38878c08aaf49f65b3313d4f237490bb65162a",
+      "reasons": [
+        "Lettering is visible on the spines of the books.",
+        "A signature is visible in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing on book spines' and 'no signatures'.  Consider adding 'clean book spines' to the prompt."
+    },
+    "k26": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 128,
+      "image_sha256": "0b0afef13f7df2a853e07aea30c35f99e0e8828abe90949019fe5b9f2b942337",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The hero object is a single horse toy, the brief asks for 'Horse toys' implying multiple.",
+        "There is a book open in front of the horse, which wasn't requested and distracts from the hero object."
+      ],
+      "fix": "Revise the prompt to specifically state 'a single horse toy' if that is the intention. Add 'no signatures' to the 'Must not show' list. Remove the book from the prompt."
+    },
+    "k27": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 82,
+      "image_sha256": "ed9a5a215d54b32bf9512ed7c11535758cdc89f0b0ce084c991e41cbe5190f9c",
+      "reasons": [
+        "Riding boots are missing.",
+        "Music player is missing."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Include a microphone, music player, riding boots, and Lego set, all glowing softly.' and emphasize the importance of *all* items being present."
+    },
+    "k28": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 300,
+      "image_sha256": "a9985a13a68e4ae7ba167703868fcbf1fc5dd6664ea59840771c23cb06ef283e",
+      "reasons": [
+        "The tiara is missing. The prompt specifically requests a tiara to be included as part of the hero object.",
+        "While the space toys are present, they are very small and don't feel like a hero object alongside the bike. They need to be more prominent.",
+        "There is a signature in the bottom right corner, which is explicitly forbidden in the 'Must not show' section."
+      ],
+      "fix": "Revise the prompt to emphasize the tiara's importance as a hero object, and to make the space toys more prominent. Add 'no signatures' to the 'Must not show' section for clarity. Here's a revised prompt:\n\nStorybook scene: A magical storybook illustration, centered composition. The hero objects: tiara, Bike, space toys, glowing softly, in a cozy storybook scene. The tiara should be a focal point alongside the bike and space toys. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names."
+    },
+    "k29": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 188,
+      "image_sha256": "0db54923cc2d9d3e70e18a40e6006bd861b672f1d4e9bdf0ad898413de5f79bb",
+      "reasons": [
+        "The prompt specifically requests 'beads, coding kit' as the hero object, but the image shows a glowing geometric shape with some small electronic components underneath. While it *could* be interpreted as a coding kit, the beads are missing entirely. The hero object isn't clearly defined as both requested items.",
+        "There are signatures at the bottom of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to be more specific about the hero object. For example: 'A magical storybook illustration, centered composition. The hero object: a colorful string of beads connected to a small, open coding kit, glowing softly, in a cozy storybook scene.' Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k30": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 448,
+      "tokens_out": 196,
+      "image_sha256": "45fc5b3f68c56cf3e20009ed4df8d386d82fcef41f1b3d28cf9fe57e4b2d72d9",
+      "reasons": [
+        "The prompt asked for multiple hero objects (recipe book, tackle box, Superhero action figures, Train set) but the image focuses almost entirely on the recipe book and train set. The tackle box and superhero figures are missing.",
+        "The image contains lettering/text within the open book, which is explicitly prohibited in the 'Must not show' section.",
+        "There is a signature in the bottom right corner, which is also prohibited."
+      ],
+      "fix": "Revise the prompt to emphasize the inclusion of *all* hero objects. Specifically add 'clearly visible tackle box and superhero action figures'. Add 'absolutely no text or signatures' to the 'Must not show' section to reinforce the prohibition."
+    },
+    "k31": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 74,
+      "image_sha256": "66073a0a113b174eb8082204f95df4740a26d7b2db1733a18cf4c3e470f7eca9",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The objects are not glowing."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and 'the objects should be glowing softly'."
+    },
+    "k32": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 194,
+      "image_sha256": "fe8d72ea8a25c442950ecd742644b9121710735c7a50a509cfebceb01a214755",
+      "reasons": [
+        "The image contains a person with a visible face, which is explicitly prohibited in the 'Must not show' section of the brief.",
+        "The image does not clearly focus on the magic kit, roller skates, and dance shoes as the *hero* object. While they are present, the child is the focal point.",
+        "There is a signature in the bottom right corner, which is prohibited in the 'Must not show' section."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the gifts as the central focus and reiterate the exclusion of people and faces. Specifically, add phrases like 'extreme close-up on the gifts', 'gifts are brightly lit and detailed', and 'absolutely no people or any part of a person are visible'. Also, add 'no signatures' to the 'Must not show' section."
+    },
+    "k33": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 168,
+      "image_sha256": "d417c8de4b4c941fee7fb8d7e7615ec2883fc6472ae4e38eda085b74f6748d1a",
+      "reasons": [
+        "The illustration is missing dance shoes, baking supplies, and speakers. Only the remote control car is present of the requested gifts.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state the need for all four gifts to be prominently displayed and to reinforce the 'no signatures' requirement. Consider adding 'clearly visible' before each gift item to emphasize their importance. For example: 'Storybook scene... The hero objects: Remote control car, clearly visible dance shoes, clearly visible baking supplies, clearly visible speakers, glowing softly... No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k34": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 174,
+      "image_sha256": "b036476144eeb005ceaefd07bd5f745d635d0704bbc4f437b4d5e34e04f2bce7",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "Binoculars and fabric are missing from the scene."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and add 'binoculars and fabric' to the hero object list. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: chess set, binoculars, fabric, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k35": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 266,
+      "image_sha256": "6db556dfeeed3969216cf159e5eef2dcc92798588c3727bd7e97d1b40d9ff456",
+      "reasons": [
+        "The 'gift' is not clearly defined. While there are patterns on the blanket and pillows, they don't stand out as *the* gift or hero object. The prompt asks for 'patterns' to be the hero object, implying something more focused than just general patterns in the room.",
+        "The composition isn't centered. The bed is positioned slightly off-center."
+      ],
+      "fix": "Revise the prompt to be more specific about the 'gift' and its presentation. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: a beautifully wrapped gift box covered in glowing, intricate patterns, as the hero object of the scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.  Ensure the gift box is centrally located and clearly the focal point.' "
+    },
+    "k36": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 166,
+      "image_sha256": "77c4a112a9792ef952e7aa16324a01507e66625ef34deea061b0a2efc756a508",
+      "reasons": [
+        "The 'filament' is present, but it's depicted as a geometric shape on the bed, not as a traditional filament (like in a lightbulb). It doesn't quite read as the 'hero object' in a way that feels like a filament.",
+        "There are stars and lights that are shaped like letters (e.g. the star shaped like a 'Y')."
+      ],
+      "fix": "Refine the prompt to be more specific about the filament's appearance. For example: 'a glowing filament, like a delicate thread of light, as the hero object'. Also, add 'no letter-shaped objects' to the 'Must not show' list."
+    },
+    "k37": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 228,
+      "image_sha256": "cfaa916d0c4c4d19efbfcd3c36eaaa6fc80862487ec19859db08fd8da0a260ed",
+      "reasons": [
+        "The prompt asks for multiple hero objects (Telescope, guitar, binoculars, stable playset) but the image only prominently features a telescope and guitar. The binoculars and stable playset are missing.",
+        "There is a signature in the bottom right corner of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly request all four hero objects: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: Telescope, guitar, binoculars, and a stable playset, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'  Also, add 'no signatures' to the 'Must not show' list for extra clarity."
+    },
+    "k38": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 201,
+      "image_sha256": "6b7bfae15f8d4794e25a3942c862a533dc55599912e69e321c852112d1af6f30",
+      "reasons": [
+        "There are letters visible on the open book and on the laptop screen.",
+        "There is a signature in the bottom right corner.",
+        "The hero object is not clearly defined. While elements of the requested items are present (laptop for design software, star chart on the blanket, coding kit on the table, sewing kit on the side table), they don't feel like the *focus* of the image. They are integrated into the scene rather than being the central, glowing hero object as requested."
+      ],
+      "fix": "Revise the prompt to emphasize the central importance of the hero object. Specifically, add 'The hero object should be prominently displayed and glowing more brightly than other elements in the scene.' Also, explicitly state 'No writing of any kind' to avoid the letters. Finally, add 'No signatures' to the 'Must not show' list."
+    },
+    "k39": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 140,
+      "image_sha256": "96b0ea2bfe8cc03227289279bb9133961fcafcc4b5c94b0b53f43410a215d3c4",
+      "reasons": [
+        "The image **shows a person/child** which is explicitly forbidden in 'Must not show'.",
+        "The image **shows a face** which is explicitly forbidden in 'Must not show'.",
+        "The image **shows a signature** which is explicitly forbidden in 'Must not show'."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the *absence* of any characters or faces. Add phrases like 'completely empty room' or 'focus solely on the objects'.  Also, add 'no signature' to the 'Must not show' list."
+    },
+    "k40": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 270,
+      "image_sha256": "cf9d691944a180e1e010e5329fc81894363235e48476998f6d0bd3fddd564cef",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The building blocks, while present, are not the clear hero object. The composition doesn't *center* on them, and the lighting doesn't emphasize them as the focal point. They blend into the scene rather than standing out.",
+        "The blocks have letters on them, which is against the brief."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the building blocks as the central focus and to ensure no lettering appears on the blocks. Add 'no signature' to the 'must not show' list.  Specifically request a centered composition with the blocks as the primary light source.  For example: 'Storybook scene: A magical storybook illustration, *centered composition with building blocks as the primary focus*. The hero object: Building blocks, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names. *Blocks must be plain, with no letters or numbers.*'"
+    },
+    "k41": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 260,
+      "image_sha256": "224fe7ae72cfa1d5f4c00b182d1fc6341b66ce33ab19316485757423c60b9dfd",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The hero object is not clearly defined. While there are elements of tech and toys, they are scattered and don't feel like the central focus. The composition feels cluttered rather than centered around a 'hero object'.",
+        "The prompt asks for a magic kit, but it is not clearly visible."
+      ],
+      "fix": "Revise the prompt to emphasize the central focus on the hero object. Specifically request a clear depiction of a magic kit alongside the other items. Add 'no signatures' to the 'Must not show' list.  Consider adding 'centered composition' to the prompt again to reinforce that aspect.  For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: A prominent magic kit alongside video games, tech gadgets, and flying toys, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. Must not show: people, faces, lettering, logos, signatures.' "
+    },
+    "k42": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 154,
+      "image_sha256": "ead4d483497ffa208f6a6e9bde243e90c7b4d7ad56f52bce2b1e2a6283859cbe",
+      "reasons": [
+        "The image contains a person/child, which is explicitly forbidden in the 'Must not show' section of the brief.",
+        "There is a signature at the bottom right of the image, which is also forbidden."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the *absence* of people and signatures.  Consider adding 'absolutely no figures' and 'no artist signatures' to the 'Must not show' list.  Also, re-emphasize that the hero objects (ballet outfit, sewing kit, tent, puzzles) should be the *focus* and not secondary to a scene with a character."
+    },
+    "k43": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 284,
+      "image_sha256": "90d696ce71fe24eb4b837a1ea2148f9a5dfe3afe840a9c5e68f7fb940d530559",
+      "reasons": [
+        "The prompt requests a tiara, music player, flying toys, and design software as the hero objects, but the image only prominently features a tiara and a music player. Flying toys and design software are missing.",
+        "The prompt asks for a 'cozy storybook scene' and 'star-patterned blanket' which are present, but the overall scene feels a bit busy and lacks the soft, focused feel of a classic storybook illustration."
+      ],
+      "fix": "Revise the prompt to explicitly request the inclusion of flying toys and design software within the scene. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: tiara, music player, **small flying toys (like a plane or a teddy bear)**, **a tablet displaying design software**, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'  Also, consider adding 'soft focus' or 'dreamlike' to the style description to encourage a more classic storybook aesthetic."
+    },
+    "k44": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 183,
+      "image_sha256": "2e97101cd8e726b284d0ef0438239b20a47ea85297528605f9d569207ca5b2bd",
+      "reasons": [
+        "The art set is missing.",
+        "Dance shoes are present, but not prominently featured as a hero object alongside the dollhouse and binoculars."
+      ],
+      "fix": "Revise the prompt to explicitly emphasize the importance of *all* hero objects being equally prominent.  Specifically add 'prominently displayed' to the description of each hero object.  For example: 'dollhouse, Dance shoes, binoculars, art set, glowing softly, prominently displayed as the hero objects of the scene.'  Also, explicitly state where the art set should be located (e.g., 'on the bedside table', 'near the dollhouse')."
+    },
+    "k45": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 151,
+      "image_sha256": "0b5810939a435a824b2951c87df54b57577cf515baf34cf23a31de751c04c0c7",
+      "reasons": [
+        "The prompt asks for a tea set and board games to be shown alongside the tiara as hero objects, but the tea set is barely visible and the board games are very small and not prominent. They don't feel like equal 'hero objects'.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to emphasize the equal importance of the tiara, tea set, and board games. Specifically ask for a clearly visible tea set with multiple pieces and a more substantial arrangement of board games. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k46": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 170,
+      "image_sha256": "bd04382e688f213b13008150614786a8276821a5044c0f49fe8e1c5dd1512b8c",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The star-patterned blanket is not clearly visible."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and emphasize the star-patterned blanket. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: Princess dress, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, **prominent star-patterned blanket**, warm golden light. Warm, vibrant colors, whimsical children's-book art style. **No signatures**, no people, no faces, no text, no letters, no logos, no brand names.' "
+    },
+    "k47": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 174,
+      "image_sha256": "d830eca47039e23a40781f95d8dae67d642f8a6f52205e9e5d8123916fcc56b6",
+      "reasons": [
+        "The image clearly shows a person jumping rope, which is explicitly forbidden in the 'Must not show' section of the brief.",
+        "While a jump rope is present, it's not the clear hero object. The focus is on the child.",
+        "There appears to be a signature in the bottom right corner, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to *strongly* emphasize the absence of people.  Specifically state 'absolutely no figures, even silhouettes'.  Also, re-emphasize the jump rope as the sole focus.  Add 'The jump rope should be the brightest and most detailed element in the scene'.  Finally, add 'no signatures or markings of any kind'."
+    },
+    "k48": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 119,
+      "image_sha256": "72aa2bb53bd60d6778eff052d9506183a0bd3e7d7cb88deffa8758ac2b0c3ffc",
+      "reasons": [
+        "The hero object is not a hula hoop. It's a glowing ring.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Change 'hula hoop' to 'glowing ring' in the prompt. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k49": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 96,
+      "image_sha256": "bb1252e58e67c8f1fd2085ba966eefe10506f65a393775a717adcc6f10de2627",
+      "reasons": [
+        "The illustration shows a sleeping bag and a tackle box, but it **does not show tracks**.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly request tracks leading to or around the sleeping bag and tackle box. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k50": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 209,
+      "image_sha256": "489afc96e88c8e268540e1f4daa7950425317fe471e8f3f6a1a20418754f1050",
+      "reasons": [
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule.",
+        "While a patterned sleeping bag is present, a Karaoke machine is not clearly visible. It's suggested to be there, but it's not a prominent feature as the prompt requests.",
+        "The composition doesn't feel centered around the gifts. The bed and window are more dominant."
+      ],
+      "fix": "Revise the prompt to emphasize the central placement of both the sleeping bag *and* the karaoke machine. Specifically state they should be the focal point. Add 'no signatures' to the 'Must not show' list for clarity.  Consider adding 'prominent' to the description of the karaoke machine to ensure it's clearly visible."
+    },
+    "k51": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 110,
+      "image_sha256": "cbb30f0a50280caff645e29b44d6f53e1fd4ad69637c647f7963d66f6bde8600",
+      "reasons": [
+        "The prompt asks for both a Telescope *and* a Microphone, but the image only shows a Telescope.",
+        "There are letters/numbers on the blanket and on the items on the small table."
+      ],
+      "fix": "Revise the prompt to specifically request both a telescope *and* a microphone, emphasizing they should both be prominent. Add 'no numbers' to the 'Must not show' list."
+    },
+    "k52": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 148,
+      "image_sha256": "668fa7b99aa13e26887212467b6ba24b17cdc8f3a06e4d5c0ea739e3261a92ad",
+      "reasons": [
+        "The sleeping bag is not clearly visible. It's hinted at with the blue fabric at the bottom, but it's not a prominent feature as requested.",
+        "The comic books are not clearly visible. There are books present, but they aren't specifically comic books.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to emphasize the visibility of all three hero objects. Specifically, ask for a clearly visible, rolled-out sleeping bag and a stack of comic books. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k53": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 242,
+      "image_sha256": "30946f43b304a350adf802bb0186d32c65a7b1f6967866c596bb6bd190b5fc91",
+      "reasons": [
+        "The illustration does not clearly show all three hero objects: baking supplies, board games, and a jewelry making kit. While there are items that *could* be related to baking (a basket with round objects), and some small boxes that *might* be game pieces, they aren't distinct enough. There is no clear jewelry making kit.",
+        "There is lettering/a signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to be more specific about the hero objects. For example: 'A magical storybook illustration, centered composition. The hero object: a collection including baking supplies (rolling pin, cookie cutters, sprinkles), a board game (with a visible board and pieces), and a jewelry making kit (beads, string, clasps), glowing softly, in a cozy storybook scene.'  Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k54": {
+      "label": "g3",
+      "verdict": "PASS",
+      "tokens_in": 432,
+      "tokens_out": 77,
+      "image_sha256": "d6a55afc9f370a213bcc46e5efb8893e062b929058077368157f9705d0e5dcf1",
+      "reasons": [],
+      "fix": "The illustration successfully meets all requirements of the brief. The microscope and space toys are the clear hero objects, and nothing prohibited is present."
+    },
+    "k55": {
+      "label": "g3",
+      "verdict": "PASS",
+      "tokens_in": 428,
+      "tokens_out": 58,
+      "image_sha256": "96ea7fbfca1ba66f286500d87425c416bf6d9c3db031a99a7ab96924edb8551f",
+      "reasons": [],
+      "fix": "The illustration successfully meets all the requirements of the brief. The unicorns are the clear hero objects, and nothing prohibited is present."
+    },
+    "k56": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 126,
+      "image_sha256": "e616f44081f46c7cbcd388f3b25e27828add60d8de6c59275a7b3e1b7c7bdbf1",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The prompt asks for a bedroom scene, but this appears to be a window scene.",
+        "The prompt asks for a star-patterned blanket, which is not visible in the image."
+      ],
+      "fix": "Revise the prompt to specifically request 'a cozy bedroom at night with a window showing stars' and to remove the signature. Add 'a star-patterned blanket draped over a chair or bed' to the prompt."
+    },
+    "k57": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 154,
+      "image_sha256": "406a1cc65030caf1c6134659e313d75cbc54301d1545e08c4a43cec622256da6",
+      "reasons": [
+        "The prompt asked for all three gifts (RC helicopter, basketball, Bike) to be the hero object, but the illustration focuses primarily on the helicopter. The bike and basketball are present but feel secondary.",
+        "There is lettering/signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to emphasize equal importance of all three gifts. For example: 'A magical storybook illustration, centered composition. The hero objects: RC helicopter, basketball, and Bike, all glowing softly, in a cozy storybook scene.' Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k58": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 200,
+      "image_sha256": "ebff63ad66e0c8cdb0365afce23f11721c3f78f3bd627947f249d706a5234adc",
+      "reasons": [
+        "The image shows a person, specifically the back of a child wearing roller skates. This violates the 'Must not show: people, faces' rule.",
+        "While roller skates are present, the other hero objects (patterns, hula hoop, tools) are not prominently featured or clearly visible as the central focus alongside the skates.",
+        "There is a signature in the bottom right corner, violating the 'Must not show: logos, signatures' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state 'an empty room' or 'an arrangement of objects' instead of implying a scene with a character.  Add more emphasis to the other hero objects.  Specifically request 'no figures, no characters, no people'. Add 'prominently display patterns, a hula hoop, and tools alongside the roller skates'. Add 'no signatures or watermarks'."
+    },
+    "k59": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 128,
+      "image_sha256": "0ffe1032415d743c984123eb90d25b0680962b25ecfa30fd488dbc60bba05caf",
+      "reasons": [
+        "The image shows a person/child, which is explicitly forbidden in the 'Must not show' section of the brief.",
+        "There is a signature in the bottom right corner, which is also forbidden."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures' or 'no characters'. Add 'no signatures' to the 'Must not show' list.  Also, emphasize the *objects* as the focus, rather than implying an action (like dancing) that requires a figure."
+    },
+    "k60": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 226,
+      "image_sha256": "9dff423c28206b9b0399b65c8e450df0e6c4fa2c66f0af453448afbebd1ae207",
+      "reasons": [
+        "The prompt requests a 'filament' to be shown, but it is not visible in the image.",
+        "While the drone is the hero object, it's not *glowing softly* as requested."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the glowing filament and the soft glow of the drone. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: Drone with a softly glowing filament, glowing softly overall, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.  Ensure the filament is clearly visible and emitting a soft light.'"
+    },
+    "k61": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 198,
+      "image_sha256": "c33ae7bbf069faf470fa751a0ac6f264deb0cc6d5c415a46442fd086bad065ab",
+      "reasons": [
+        "The prompt requests multiple hero objects (puzzles, video games, fishing guide, dolls) but the image only prominently features puzzles. The other items are missing or not emphasized as hero objects.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly request all hero objects to be equally visible and prominent. Add 'no signature' to the 'Must not show' list for clarity.  For example: 'Storybook scene... The hero objects: puzzles, video games, a fishing guide, and dolls, all glowing softly... No people, no faces, no text, no letters, no signatures, no logos, no brand names.'  You might also need to add 'multiple gifts' to emphasize the need for several hero objects."
+    },
+    "k62": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 95,
+      "image_sha256": "4522451652df206e88d1960c4fe4187aae98ca28da7abe5e7d50039ab09df161",
+      "reasons": [
+        "There are portraits on the wall, which are faces. There are also some letters/symbols on the books on the bookshelf."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no portraits' and 'no visible text on objects'.  Consider adding 'clean lines' to further discourage detailed patterns that might include lettering."
+    },
+    "k63": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 92,
+      "image_sha256": "e39674c35640a51f1d10a85e09c46e100eb670c1b800d00e53b9003ae6de3e5c",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The blanket has musical notes on it, which could be interpreted as lettering."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no musical notes' and 'no signatures'.  Consider adding 'clean blanket' to the prompt to reinforce the absence of patterns."
+    },
+    "k64": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 157,
+      "image_sha256": "d92bf9bbfe7dd467135831aefb9519b8e59d895a055012d48e1abbc688e38cd8",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "While construction toys are present, they are not the clear hero object. The tent is dominant, but the prompt asks for *construction toys* and a tent, with the toys being the hero. The toys are scattered and don't feel central to the scene.",
+        "The blanket is not star-patterned."
+      ],
+      "fix": "Revise the prompt to emphasize the construction toys as the focal point. Add 'prominently featured construction toys' and 'a star-patterned blanket'. Add 'no signatures' to the 'must not show' list."
+    },
+    "k65": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 84,
+      "image_sha256": "257b880c64bceca5c02d04b3f67ab7f3564f1a658ddeb1e010a09e6f302ab52c",
+      "reasons": [
+        "The scrapbook is missing.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Include dance shoes, a scrapbook, and a chess set'. Add 'No signatures' to the 'Must not show' list."
+    },
+    "k66": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 220,
+      "image_sha256": "4989d9e36069356fd6fad6fc9a0ce64a12c5060aa0c93f862a0c82f1b428ffe0",
+      "reasons": [
+        "There is lettering on the dollhouse ('\u597d\u6642\u60c5'), violating the 'Must not show' rule.",
+        "While dolls are present *inside* the dollhouse, they are very small and not emphasized as a hero object alongside the dollhouse and cars. The prompt asks for 'Dolls' to be part of the hero object grouping.",
+        "There is a signature in the bottom right corner, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No writing on objects within the scene' and 'Dolls should be clearly visible and prominent, not just inside the dollhouse'. Add 'No signatures' to the 'Must not show' list. Consider adding 'Dolls should be positioned around the dollhouse, not just inside' to further clarify."
+    },
+    "k67": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 223,
+      "image_sha256": "b6c9173f7611972afcc18ed10c34af1beb696166d215aa948d7ac8810a5e1290",
+      "reasons": [
+        "The prompt requests four hero objects: chess set, easel, roller skates, and Dolls. The image only shows a chess set and an easel. Roller skates and Dolls are missing.",
+        "There is a signature in the bottom right corner of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state the need for all four hero objects to be prominently featured. Reiterate the 'no signatures' requirement. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: chess set, easel, roller skates, and Dolls, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k68": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 230,
+      "image_sha256": "5aa4a0dcd02955e4602d96a13be647abca11e64f837c59441974ace17907f05f",
+      "reasons": [
+        "The prompt asks for *multiple* hero objects (music player, racing track, photo album, paint set) but the image only prominently features a music player/boombox. The other items are missing.",
+        "There is a signature in the bottom right corner, which the prompt specifically states *must not show*."
+      ],
+      "fix": "Revise the prompt to explicitly request all four hero objects to be present and equally emphasized. Add 'no signature' to the 'must not show' list.  For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: music player, racing track, photo album, paint set, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k69": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 179,
+      "image_sha256": "ecf32f128977b7490ea10dd3ccae26c5e46a53c11ff07cc02cda157e4e680d94",
+      "reasons": [
+        "The prompt asks for a Princess dress *and* a Lego set as the hero object, but the image only shows a Lego minifigure. It's not clear if the minifigure is wearing a dress, but it's not a full princess dress as implied.",
+        "There is a signature at the bottom of the image, which is explicitly forbidden in 'Must not show'."
+      ],
+      "fix": "Revise the prompt to be more specific about the relationship between the Lego set and the princess dress. For example: 'A magical storybook illustration, centered composition. The hero object: A Lego Princess, wearing a glowing princess dress, in a cozy storybook scene.' Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k70": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 205,
+      "image_sha256": "e58608b2244ffb4e88bdbb8cb63efdb7f20e2936730e34a3a59070fc5eb1c5bf",
+      "reasons": [
+        "The image shows a person (even if partially obscured) and a signature, both of which are explicitly forbidden in the 'Must not show' section.",
+        "The hero objects (star chart, sleeping bag, dinosaurs) are not prominently featured or glowing as requested. The dollhouse is present, but the other items are missing or very subtle.",
+        "The composition isn't centered on the hero objects as requested."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the hero objects and their glowing quality. Add 'no hands, no limbs, no body' to the 'Must not show' section to prevent any depiction of people. Explicitly state the desired arrangement of the hero objects (e.g., 'a star chart, a sleeping bag, and dinosaur toys are arranged on the bed, glowing softly'). Add 'centered composition focusing on the hero objects' to the prompt."
+    },
+    "k71": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 231,
+      "image_sha256": "6253a33c69ae38f3ec3927b0a12fb4ea905533a91ce48f0ce80d5e0afbe18301",
+      "reasons": [
+        "The sewing kit and patterns are missing from the scene.",
+        "While the RC helicopter is present, it isn't clearly the hero object - it's not glowing and doesn't stand out as much as it should.",
+        "The composition isn't centered."
+      ],
+      "fix": "Revise the prompt to emphasize the sewing kit and patterns as equally important hero objects alongside the RC helicopter. Add 'centered composition' to the prompt again. Specifically request that all three hero objects glow softly and are prominently displayed. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: Sewing kit, RC helicopter, patterns, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k72": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 135,
+      "image_sha256": "e2a4053ed0d05222561fbe723aeaa89c096836db5b2e49c2615cfb206b92ebfa",
+      "reasons": [
+        "The prompt asks for a sewing kit, fabric, and headphones as the hero object, but the image only shows a sewing machine and fabric. Headphones are missing.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state that the sewing machine should be the central focus, but *also* include headphones and a more prominent display of fabric. Add 'no signatures' to the 'Must not show' list for clarity."
+    },
+    "k73": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 267,
+      "image_sha256": "3af308f3168b93b08cabc60913389ef68788be1a1bc78ff698cda07fb56fd58e",
+      "reasons": [
+        "The prompt requests 'tech gadgets' alongside the tiara as the hero object, but the image only shows a tiara. There are some tech-looking items on the shelves, but they are not prominently featured *with* the tiara.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to emphasize the need for both the tiara *and* tech gadgets to be central and equally important. Also, explicitly state 'no signatures' to reinforce that requirement. \n\n**Revised Prompt:** 'A magical storybook illustration, centered composition. The hero objects: tiara *and* tech gadgets, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no brand names, **no signatures**.'"
+    },
+    "k74": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 254,
+      "image_sha256": "32e6e76f901ba23245d0aa742b21f4476301ff72858697735ae79cf277105cba",
+      "reasons": [
+        "The prompt asks for *both* a fairy wand *and* an RC helicopter to be the hero object. The image only shows an RC helicopter.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state that the RC helicopter is the *sole* hero object if that is the intention.  Also, add 'no signatures' to the 'Must not show' list to reinforce that requirement.  Here's a revised prompt:\n\nStorybook scene: A magical storybook illustration, centered composition. The hero object: RC helicopter, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no brand names, no signatures."
+    },
+    "k75": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 158,
+      "image_sha256": "e8a1eb503513c155f9ef112bf4aacde6d44df177713894f525e08f601bb6ee95",
+      "reasons": [
+        "The image contains a person with a visible face, which is explicitly prohibited in the 'Must not show' section of the brief.",
+        "There appears to be a signature at the bottom right of the image, which is also prohibited."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the absence of any human figures or facial features. Add 'absolutely no human figures' and 'no visible body parts' to the 'Must not show' section. Also, add 'no signatures' to the 'Must not show' section. Consider adding 'empty bed' to the 'Must show' section to reinforce the idea of a scene without a person."
+    },
+    "k76": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 111,
+      "image_sha256": "ec7e538f76f2d87b409a3d0fce47deeafd4bde218798bc688621b94bf6b1c221",
+      "reasons": [
+        "The prompt requested a paint set *and* an art set, in addition to a microphone. The image only shows a microphone.",
+        "There is a signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to specifically request a paint set, a microphone, and an art set all as hero objects. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k77": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 117,
+      "image_sha256": "43c698576c054b1dc3bf57694c99cd84225bec8f3586c54f688847fd05caadb5",
+      "reasons": [
+        "There is an open book with visible text/lettering on it.",
+        "There are symbols and what appear to be letters on the blanket.",
+        "There is a signature at the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No books', 'No patterns resembling writing on the blanket', and 'No signatures'.  Consider adding 'clean lines' to the style to discourage overly detailed patterns."
+    },
+    "k78": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 112,
+      "image_sha256": "ef155130410c1ad74373231bdceca0fbf6569ff93c66741c8d4bf7f8ccb014e8",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The coding kit is not clearly visible."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and emphasize the coding kit's prominence. For example: 'Storybook scene... No signatures, no brand names. Must show: the gift, coding kit (prominently displayed), chess set, space toys, drawing supplies...'"
+    },
+    "k79": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 91,
+      "image_sha256": "c86a5857695994d997ef84834539a6ec7325e9f42472a2e30d17dff28dff463d",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The blanket is not star-patterned as requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and 'a blanket with a star pattern'.  Consider adding 'clearly visible star pattern' to emphasize the requirement."
+    },
+    "k80": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 106,
+      "image_sha256": "0f1a226e3328591ad892e2490be1bf2af6eefc0c757e41edf89b685dc65227b6",
+      "reasons": [
+        "The illustration does not show Books and Trampoline as hero objects. Only the skateboard is prominently featured.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly request all three hero objects (Books, skateboard, and Trampoline) to be equally prominent and glowing. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k81": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 95,
+      "image_sha256": "53375458ce54a43c05880c55c1be3b0f8da2c32f170dd8e78193f5a3892eee8c",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "Headphones are missing from the scene."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and add 'headphones' to the list of items to include.  Consider adding 'with headphones' to the description of the trampoline to emphasize their importance."
+    },
+    "k82": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 90,
+      "image_sha256": "dfe26fa4cc45726022921c32dd514df53c513de25f4963e1e7385113827649a8",
+      "reasons": [
+        "There is lettering/signature in the bottom right corner of the image.",
+        "The RC helicopter is not glowing as requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and 'the RC helicopter should be glowing softly'. You could also add 'highly detailed' to emphasize the glow."
+    },
+    "k83": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 168,
+      "image_sha256": "7cff339711cecf72a7b305d1a61169bbd761d9219428fdb5d1c3cd6faf405bf9",
+      "reasons": [
+        "The prompt asks for both a Jewelry making kit AND Sports equipment to be present, but only a jewelry making kit is visible. There are no sports equipment items in the image.",
+        "The prompt asks for 'tracks' to be visible, but there are no tracks in the image.",
+        "There are signatures in the bottom right corner of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state the desired arrangement of the jewelry making kit and sports equipment. Add a description of the 'tracks' (e.g., glowing footprints, trails of stardust). Reiterate 'no signatures' to ensure the AI understands this constraint."
+    },
+    "k84": {
+      "label": "g4",
+      "verdict": "PASS",
+      "tokens_in": 426,
+      "tokens_out": 33,
+      "image_sha256": "fb1e8bfd689e7cfece8b8c7d059730dd58e805b8033d0c4936a9b14697f241ea",
+      "reasons": [],
+      "fix": ""
+    },
+    "k85": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 104,
+      "image_sha256": "1e663296292bab54053053254f22bd029054d6b7ebccfdf092a1f87a654cb25c",
+      "reasons": [
+        "There is lettering/signature in the bottom right corner.",
+        "There is a second basketball in the bottom left corner, which is not necessary and detracts from the focus on the main hero object."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and 'only one basketball, prominently displayed'.  Consider adding 'single basketball' to the prompt."
+    },
+    "k86": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 311,
+      "image_sha256": "a34f9225d4e38c1550d29f599acfa43b45a33ec49cb39daf2693eed57f5039e1",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The star chart is *projected* onto the window, rather than being the central 'gift' object as described. It needs to be more clearly presented as a physical object, perhaps lying open in the book or held up.",
+        "The prompt asked for a 'cozy storybook scene' with a 'star-patterned blanket, warm golden light'. While the scene is cozy, the blanket is not prominently featured and the golden light is more focused on the window.",
+        "The prompt asked for the star chart to be 'glowing softly'. It is glowing, but very brightly."
+      ],
+      "fix": "Revise the prompt to: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: a glowing star chart, appearing as a gift, in a cozy storybook scene. Around it: a softly lit bedroom at night, a star-patterned blanket draped over an open book, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names. The star chart should be the focal point, perhaps lying open in the book or being held open. Ensure the glow is soft and subtle.'  Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k87": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 102,
+      "image_sha256": "5af038bcc033b67fa476aec0b2e2a285a2d220072c16fa60dc5384a142bde79a",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "There is another remote control car in the bookshelf, which is not the hero object."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Only one remote control car should be present, and it should be the focal point of the image.' and 'No signatures or watermarks.'."
+    },
+    "k88": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 186,
+      "image_sha256": "0b9b325a278cbdfb2a6239bbe22df520c9c8eda07add2451db71753e2e86e1c9",
+      "reasons": [
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule regarding logos and signatures.",
+        "While puzzles are present, they aren't *clearly* the hero object. The composition feels busy and doesn't immediately draw the eye to the puzzles as the central focus."
+      ],
+      "fix": "Revise the prompt to explicitly state the puzzles should be the most prominent and brightest element in the scene. Add 'no signatures' to the 'Must not show' list for clarity.  Specifically instruct the AI to focus on the puzzles being the focal point, perhaps by mentioning a glow or light specifically emanating from them."
+    },
+    "k89": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 264,
+      "image_sha256": "74b89823e87c120073fe1ef3485556ce130e9af5877c5ca8a3db2ba19f37e07e",
+      "reasons": [
+        "The prompt requests speakers, a fishing guide, and camping gear as the hero objects. The image only shows speakers and some items that *could* be camping gear (lanterns, a small box), but there is no fishing guide.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the inclusion of a fishing guide and camping gear alongside the speakers. Add 'no signatures' to the 'Must not show' list for clarity. For example:\n\nStorybook scene: A magical storybook illustration, centered composition. The hero objects: speakers, a fishing guide, and camping gear, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no brand names, no signatures."
+    },
+    "k90": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 158,
+      "image_sha256": "7dd6224c506596a11ba174d7881ef6c1e1292f8d65512baddaa4e76de791b66a",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The musical instruments and tracks are not prominent enough. They are present, but don't feel like part of the 'hero object' grouping with the karaoke machine and chess set.",
+        "The composition isn't *centered* on the hero object. It's slightly off to the right."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and 'Prominently feature musical instruments and tracks alongside the karaoke machine and chess set, making them a clear part of the central focus.' Also, add 'centered composition' to the beginning of the prompt to emphasize it."
+    },
+    "k91": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 127,
+      "image_sha256": "bde3a255efc4587acaa02f1c122c53bff8a947e8107ed5ea78d3f1fc6f123bee",
+      "reasons": [
+        "The prompt asks for a chess set *and* a tent, but the image only shows a chess set.",
+        "There is a signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to specifically request both a chess set *and* a tent, perhaps suggesting they are integrated into the scene (e.g., 'a chess set set up *inside* a small, glowing tent'). Add 'no signatures' to the 'Must not show' list."
+    },
+    "k92": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 93,
+      "image_sha256": "0ee1cd7b2f68edc2f3b9e63996af71b4d378a605298064b9e6a69a32a9ab85dd",
+      "reasons": [
+        "There is lettering on the open book.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No writing of any kind' and 'No signatures'.  Also, emphasize the star chart should be the *focus* of the scene, not just present."
+    },
+    "k93": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 117,
+      "image_sha256": "3ffdaa24110201fe67150149c46cce2082dd99ef5067ec8630ba611aee2c8ea1",
+      "reasons": [
+        "The prompt requests a 'stable playset' in addition to the astronaut costume, but the image only shows the astronaut costume.",
+        "There is a signature in the bottom right corner of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly request the inclusion of a stable playset alongside the astronaut costume. Add 'no signature' to the 'Must not show' list."
+    },
+    "k94": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 92,
+      "image_sha256": "2aa84be02c059482ee7c43bda53c01e763a4b3dcceca68eedb4ec68b550583db",
+      "reasons": [
+        "Tech gadgets are missing.",
+        "There is lettering on the open book."
+      ],
+      "fix": "Revise the prompt to explicitly state the type of tech gadgets to include (e.g., headphones, a tablet, a smartwatch). Add 'no writing on any books' to the 'Must not show' list."
+    },
+    "k95": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 141,
+      "image_sha256": "6c9d1f6903ad14226372eaf40775e362022e96374ea3cd38f369e410ec899d00",
+      "reasons": [
+        "The 'Camping gear' is not clearly identifiable. It appears to be a glowing backpack, but it doesn't immediately read as typical camping gear (tent, sleeping bag, lantern, etc.).",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to be more specific about the camping gear. For example: 'Camping gear including a small tent, a rolled sleeping bag, and a glowing lantern, as the hero object of the scene.' Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k96": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 237,
+      "image_sha256": "ffc52850274958c748bdeb704e38abeda02f82fe5da8c3013018b97bf931c330",
+      "reasons": [
+        "The prompt requested a tackle box *and* a camera *and* books as hero objects. The image only shows a chest and books. There is no camera.",
+        "There is a signature in the bottom right corner, which the prompt specifically said 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state all three hero objects (tackle box, camera, and books) and reiterate 'no signatures'. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: tackle box, camera, and books, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'"
+    },
+    "k97": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 92,
+      "image_sha256": "a9ecfb281482d91aed45de27ddd9009fbe609f48fb6565598f0b87e13e29f134",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The prompt requests a star-patterned blanket, but the blanket in the image is not clearly star-patterned."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and 'Clearly star-patterned blanket'."
+    },
+    "k98": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 145,
+      "image_sha256": "6861a6f5d9958db736b6aa49849bd2256360ab4304f4576d84743fba39dedf62",
+      "reasons": [
+        "The image clearly shows a person reading in bed, violating the 'Must not show: people, faces' requirement.",
+        "The image contains lettering (on the book and potentially on the small papers), violating the 'Must not show: lettering' requirement."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no characters' and 'no readable text'. Also, emphasize the central focus on the crafts/filament. Consider adding details about the crafts themselves (e.g., 'a ball of glowing yarn', 'a partially completed embroidery hoop') to ensure they are prominent."
+    },
+    "k99": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 127,
+      "image_sha256": "fa9fd28c29e1ddd4f2a803185c1a025a456609d633c0ea067f25801ec06ae20b",
+      "reasons": [
+        "While the train set and science experiments are present, video games are missing.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Train set, video games, and science experiments are all equally prominent as the hero object'. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k100": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 151,
+      "image_sha256": "06cb60c0da7b072fef61eb4ae413835a44fc7863f70cfa337bb32cbbc829c5ff",
+      "reasons": [
+        "The prompt asks for *all* of planetarium, Telescope, Drone, and Karaoke machine to be present as the hero object. The image only shows a Telescope and a Drone. It's missing the Planetarium and Karaoke machine.",
+        "There appears to be a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state that all four items (planetarium, Telescope, Drone, Karaoke machine) must be included and prominently featured. Add 'no signatures' to the 'Must not show' list for extra clarity."
+    },
+    "k101": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 130,
+      "image_sha256": "2991c739aaadb2103813be09a63bae909536d7b17d1431824aae510aa34b8599",
+      "reasons": [
+        "The prompt asks for both a Fishing Rod *and* Board Games to be the hero object, but the image only shows board games. There is no fishing rod visible.",
+        "There is a signature in the bottom right corner of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the inclusion of *both* the fishing rod and board games as central elements. Add 'no signatures' to the 'Must not show' list for clarity."
+    },
+    "k102": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 244,
+      "image_sha256": "1e573fe08cff5ef51e7015009f5a6b384182dc4ab94ad7ac63bc01177c7bbce2",
+      "reasons": [
+        "The prompt specifically requests 'tracks' as the hero object, glowing softly. The image shows a book with glowing symbols *on* the blanket, but not tracks.",
+        "While the scene is cozy and fits the overall aesthetic, it doesn't fulfill the core requirement of showcasing tracks."
+      ],
+      "fix": "Revise the prompt to emphasize the tracks more directly. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: glowing tracks, leading from an open book on the bed, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.  The tracks should appear as if magic is emanating from the book and leaving a trail.' "
+    },
+    "k103": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 198,
+      "image_sha256": "3af686c8d8c285655dc2c3625eb11dc85d49d2ee77a8fbee92f2af52c983a6a7",
+      "reasons": [
+        "The hero object is not a tackle box, it's a suitcase.",
+        "While the scene is cozy and well-lit, it doesn't quite capture the 'whimsical children's-book art style' as strongly as it could. It leans more towards detailed illustration than a storybook feel."
+      ],
+      "fix": "Revise the prompt to specifically request a 'tackle box' instead of allowing the AI to interpret 'gift' as a suitcase. Add 'storybook illustration' or 'children's book style' to the beginning of the prompt to emphasize the desired art style. Consider adding keywords like 'painterly', 'soft edges', or 'dreamlike' to further refine the style."
+    },
+    "k104": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 189,
+      "image_sha256": "6d3c54f2d2f20e1a1937f725b96d89c4d1a76c7a28eb7a402fad6465cc66c10c",
+      "reasons": [
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule.",
+        "While there are experiments and a star chart, the 'tech gadgets' are minimal and not prominent enough to be considered a hero object alongside the others. More distinct tech elements are needed."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and emphasize the need for more visible and varied tech gadgets. For example: 'Storybook scene... hero object: science experiments, star chart, *prominent* tech gadgets (e.g., a small robot, a glowing circuit board, a futuristic device), glowing softly... No signatures.'"
+    },
+    "k105": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 217,
+      "image_sha256": "420602270f23c15353f29de9ec35df6e75de5b38ec90bade69e1cdebbe000668",
+      "reasons": [
+        "The scrapbook is present, but it's not clearly the *hero* object. It's one of several illuminated items and doesn't stand out as the focal point. The open book on the bed is competing for attention.",
+        "While there are no people or faces, there *is* a digital clock showing numbers, which technically counts as lettering."
+      ],
+      "fix": "Revise the prompt to emphasize the scrapbook's importance. Specifically:\n\n*   **Stronger Emphasis on Scrapbook:** Add phrases like \"The scrapbook is the brightest and most detailed element of the scene.\" or \"The scene is lit to draw the eye directly to the scrapbook.\"\n*   **Reduce Competing Elements:**  Ask for fewer illuminated objects. Perhaps specify only the scrapbook and a small bedside lamp are lit.\n*   **Explicitly Exclude Numbers:** Add \"no numbers\" to the 'Must not show' list."
+    },
+    "k106": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 132,
+      "image_sha256": "a78bf77f6ee53569ced03b1537583a4e56e846d9099a7540e356ff0ea50a09ae",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The beads are present, but not clearly the 'hero object' - they are somewhat lost in the overall scene and don't have enough emphasis."
+      ],
+      "fix": "Revise the prompt to explicitly state the beads should be the brightest and most focused element in the image. Add 'prominent' or 'highly detailed' before 'beads' in the prompt. Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k107": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 133,
+      "image_sha256": "c1c84df529c71dddd7429e8f1531281fd85be9e57b79fa32f4426fcf6b363a4f",
+      "reasons": [
+        "There is lettering visible within the open book.",
+        "The fairy wand is present, but not emphasized as the hero object. The open recipe book is dominating the scene.",
+        "There is a signature visible in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the fairy wand as the primary focus, and to ensure no text or signatures are present. Add 'no writing' to the 'must not show' list. Consider adding 'fairy wand is prominently displayed' to the 'must show' list."
+    },
+    "k108": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 245,
+      "image_sha256": "a7ff52ed24456f766e41908cd11d2e7b05377939c87e6bcb81a52c7fa53b8737",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The tech gadgets are not clearly visible as a hero object. They are present, but not emphasized.",
+        "The planetarium is present, but not emphasized as a hero object."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and emphasize the importance of the tech gadgets and planetarium as focal points. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: bookcase, planetarium, tech gadgets, soccer ball, glowing softly, in a cozy storybook scene. These objects should be the clear focal point of the image. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no brand names, no signatures.'"
+    },
+    "k109": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 201,
+      "image_sha256": "ac1c46e06295de684fe53f80ed83ff1dbeaf77ed37339d005c6ac88a4a0907a5",
+      "reasons": [
+        "The prompt specifically requests 'Sports equipment' as part of the hero object, but the image only shows a star chart. There is no visible sports equipment.",
+        "There is lettering on the alarm clock."
+      ],
+      "fix": "Revise the prompt to explicitly state the type of sports equipment desired (e.g., 'a glowing baseball and star chart') and reinforce the 'no lettering' requirement. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: A glowing baseball and star chart, softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k110": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 138,
+      "image_sha256": "1c69261b1e929fc22268d229982ff748fdcf7e31e5e9a42b5e1cc9f78497a560",
+      "reasons": [
+        "The prompt asks for both a jewelry making kit *and* a tea set to be the hero object. The image shows a tea set, but no jewelry making kit is visible.",
+        "There is a signature in the bottom right corner of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state that the tea set *and* jewelry making kit should be prominently featured together as the hero objects. Add 'no signatures' to the 'Must not show' list for clarity."
+    },
+    "k111": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 298,
+      "image_sha256": "d3fbcf5f5b787360e160d11046b194fcb344dbbfe53cf043b95108f80e7e05be",
+      "reasons": [
+        "The prompt asks for 'tracks' to be shown, but they are not visible in the image.",
+        "The prompt asks for 'tools' to be shown, but they are not clearly visible in the image. There is a pencil, but it's not enough to fulfill the 'tools' requirement.",
+        "The scrapbook is present, but it's not the clear hero object. The camera is more prominent.",
+        "The prompt asks for the hero object to be glowing softly, but it is not clearly visible in the image."
+      ],
+      "fix": "Revise the prompt to emphasize the importance of the tracks and tools, and to ensure the scrapbook is the focal point. Add 'prominently displayed' to the scrapbook and 'clearly visible' to the tracks and tools. Add 'glowing softly' to the scrapbook. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: tracks, scrapbook (prominently displayed and glowing softly), tools (clearly visible), Camera, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'"
+    },
+    "k112": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 125,
+      "image_sha256": "4acf2d130c695278b73d22941d7e1c1139d634983a69d09cac4c77548017b531",
+      "reasons": [
+        "The image shows a person (a child playing the guitar) which is explicitly forbidden in the 'Must not show' section.",
+        "There is a signature in the bottom right corner, which is also forbidden."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the *absence* of people and signatures.  Consider adding 'completely empty room' or 'no living beings' to the prompt.  Also, reiterate 'no signatures' and 'no visible artists' marks'."
+    },
+    "k113": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 114,
+      "image_sha256": "23740294ab6ec4ce41be6f44589a16d1eb1597b1fb6fe59f303e83082fe6dc67",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image. This violates the 'Must not show' rule regarding signatures."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' or 'remove any artist signatures'. Alternatively, use inpainting to remove the signature from the generated image."
+    },
+    "k114": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 227,
+      "image_sha256": "f2e7fd3b712960e8012d068610c99364c58c4baf1304c78e0270e8f5b6a7a777",
+      "reasons": [
+        "The prompt requested three hero objects: headphones, scrapbook, and building blocks. Only building blocks and a scrapbook are clearly visible. Headphones are missing.",
+        "There is a signature in the bottom right corner, which the prompt specifically said 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state all three hero objects are prominently displayed and to reiterate 'no signatures'. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: headphones, scrapbook, and building blocks, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'"
+    },
+    "k115": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 89,
+      "image_sha256": "98f40696e97a114817fa74988f04a4228de4e51e07cb8f18106e2a366010d51b",
+      "reasons": [
+        "The hero object is a lantern, not a reading lamp as requested.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to specifically request a 'reading lamp' (desk lamp style) and add 'no signatures' to the 'Must not show' list."
+    },
+    "k116": {
+      "label": "g5",
+      "verdict": "PASS",
+      "tokens_in": 426,
+      "tokens_out": 74,
+      "image_sha256": "19ea300590d8c214c27bf78e965ef1e238847438a7f2a33716cff32bd95c53d0",
+      "reasons": [],
+      "fix": "The illustration adheres to all requirements of the brief. The microscope is the clear hero object, and nothing prohibited is present."
+    },
+    "k117": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 88,
+      "image_sha256": "daa42a09a235cebfa0850cb37d4bd9fca4138a757d250c929bdffd2339b99189",
+      "reasons": [
+        "There is lettering on the book in the center of the image.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing on any objects' and 'no signatures'.  Consider adding 'clean lines' to further discourage extraneous details."
+    },
+    "k118": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 245,
+      "image_sha256": "06c42927c912d291dbc69e03baee3a63b5f0dfe98852ff6b09bdcb2989580b8e",
+      "reasons": [
+        "The 'sewing kit' is depicted as a sewing *machine*, not a kit. A kit would include smaller items like thread, needles, fabric, etc.",
+        "While the scene is cozy and well-lit, the sewing machine doesn't appear to be 'glowing softly' as requested. It's brightly lit, but not with a soft glow."
+      ],
+      "fix": "Revise the prompt to specifically request a 'sewing kit' with items like thread, needles, and fabric, rather than a sewing machine. Add 'soft glow' to the description of the sewing kit. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: Sewing kit, glowing softly, with colorful threads and needles scattered around it, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'"
+    },
+    "k119": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 182,
+      "image_sha256": "18b789a8b7ee645bcd54031a0f80f4d9c0cfb9bd65ec96ccec5088944c5b0c18",
+      "reasons": [
+        "The image shows a person (or at least a body) lying in the bed.",
+        "The image includes a signature in the bottom right corner.",
+        "The prompt requested all three hero objects (RC helicopter, skateboard, Karaoke machine) to be present, but only the RC helicopter and Karaoke machine are visible. The skateboard is missing."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no bodies' or 'no figures' to avoid the inclusion of a person in the bed. Add 'no signatures' to the 'Must not show' list.  Add 'skateboard' to the description of the hero object and ensure it is included in the scene. For example: 'The hero object: RC helicopter, skateboard, Karaoke machine, glowing softly, in a cozy storybook scene.' "
+    },
+    "k120": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 176,
+      "image_sha256": "bd04382e688f213b13008150614786a8276821a5044c0f49fe8e1c5dd1512b8c",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The star-patterned blanket is not clearly visible."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and emphasize the presence of a star-patterned blanket. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: Princess dress, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, **prominently featuring a star-patterned blanket**, warm golden light. Warm, vibrant colors, whimsical children's-book art style. **Absolutely no signatures.** No people, no faces, no text, no letters, no logos, no brand names.'"
+    },
+    "k121": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 118,
+      "image_sha256": "e9452b66fa232970063934a17ff56bf3ffe84c1124395604433ee8dd871d51d8",
+      "reasons": [
+        "Tools are not clearly visible.",
+        "The horse toys are present, but not prominent enough to be considered a hero object alongside the tent.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the prominence of both the tent *and* horse toys as hero objects. Add 'clearly visible tools' to the prompt. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k122": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 108,
+      "image_sha256": "0f86b4ae2ca057b8214a61b3fb0ba4fac3235ecb8847f5b1cb7985cf1df31956",
+      "reasons": [
+        "The cooking set is missing.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Include a cooking set within the scene'. Add 'No signatures' to the 'Must not show' list."
+    },
+    "k123": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 157,
+      "image_sha256": "a7a4228b37392e12df4507f3773b5384b298752dfb907cfe7ee71705c0706616",
+      "reasons": [
+        "The image shows a person, specifically the back of a child. This violates the 'Must not show: people, faces' requirement.",
+        "There is a signature in the bottom right corner, violating 'Must not show: signatures'.",
+        "There is lettering on the spines of the books, violating 'Must not show: lettering'."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures' or 'no bodies' to reinforce the absence of people. Add 'no signatures' to the 'Must not show' list.  Also, add 'no text on objects' to the 'Must not show' list."
+    },
+    "k124": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 142,
+      "image_sha256": "1e00895b945e255ceff7af2ced23b5030eaeeaa155f1428623fedc95dba8c3a1",
+      "reasons": [
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule.",
+        "There are letters on the board game and on the books on the shelves, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and 'No visible text on objects'. Consider adding 'abstract patterns' to the board game instead of recognizable letters or symbols."
+    },
+    "k125": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 279,
+      "image_sha256": "9d918553e71ee7519dd2556e2e9952ef4f41095dd73a85b074f9992d1c7e613c",
+      "reasons": [
+        "The prompt requests 'Musical instruments, ballet outfit' to be shown as part of the hero object, but the ballet outfit is missing. While there are musical instruments (guitars), they aren't prominently featured *with* the tent as the hero object.",
+        "There is a signature in the bottom right corner, which is explicitly forbidden in 'Must not show'."
+      ],
+      "fix": "Revise the prompt to emphasize the ballet outfit's inclusion *within* the tent scene, perhaps specifying it's draped over something inside or near the instruments. Add 'no signatures' to the 'Must not show' list for clarity.  For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: fabric tent containing musical instruments and a ballet outfit, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. Must not show: people, faces, text, letters, signatures, logos, brand names.'"
+    },
+    "k126": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 85,
+      "image_sha256": "484e1d0bfabc089d14a8e511ab38878c08aaf49f65b3313d4f237490bb65162a",
+      "reasons": [
+        "Lettering is visible on the spines of the books.",
+        "A signature is visible in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing on book spines' and 'no signatures'.  Consider adding 'clean book spines' to the prompt."
+    },
+    "k127": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 246,
+      "image_sha256": "b5cfc4c3c84d81e94ccfb6f5ee4335403e0aea14a4649a4649b6d42c8129823f",
+      "reasons": [
+        "The prompt requests three hero objects: guitar, star chart, and fishing rod. The illustration only shows a guitar.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly request all three hero objects to be present in the scene.  Also, add 'no signatures' to the 'Must not show' list to reinforce that requirement.  Here's a revised prompt:\n\nStorybook scene: A magical storybook illustration, centered composition. The hero objects: guitar, star chart, Fishing rod, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no brand names, no signatures."
+    },
+    "k128": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 161,
+      "image_sha256": "a165bafbde93ec92f23c60591b65cb9304dad64a236d8cd1060de1b0b0aa2ec8",
+      "reasons": [
+        "The prompt asks for the hero object to be *either* a guitar, sewing kit, *or* racing track. The image only shows a guitar.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to specifically request all three hero objects (guitar, sewing kit, and racing track) to be included in the scene. Also, add 'no signatures' to the 'Must not show' list to reinforce that requirement."
+    },
+    "k129": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 229,
+      "image_sha256": "ff652d26413a98bb120a4c8ea4de1f5aa18ac52a89b5a70fce84ddc45419fde2",
+      "reasons": [
+        "The prompt requested a tackle box and crafts to be shown, but they are not present in the image.",
+        "The planetarium is not clearly visible, it's a small object in the background.",
+        "The hero object is not glowing softly as requested."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the inclusion of the tackle box and crafts, and to ensure the planetarium is more prominent. Add 'soft glow' to the description of the astronaut costume and the tackle box. For example: 'A magical storybook illustration, centered composition. The hero object: tackle box filled with colorful crafts, an astronaut costume, and a small planetarium, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'"
+    },
+    "k130": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 134,
+      "image_sha256": "965c72a60127f80ed3cb157b5d54772b1860c536b4c5eb70f5416d0a214b3292",
+      "reasons": [
+        "The prompt requested three hero objects: tiara, Drone, and Cooking set. The illustration only shows a tiara and a cooking pot. The drone is missing.",
+        "There is a signature in the bottom right corner, which the prompt specifically said 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state that all three objects (tiara, Drone, and Cooking set) must be prominently featured and glowing. Add 'no signatures' to the 'Must not show' list for extra clarity."
+    },
+    "k131": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 290,
+      "image_sha256": "50a09e649adaa2afb657b1eb0f128faed7f3cc23018643845becfd27752018d5",
+      "reasons": [
+        "The prompt asks for 'tracks, fishing guide, drawing supplies' to be the hero object, but these are not clearly visible or central to the image. While drawing supplies are present, they are not the focus. Tracks and a fishing guide are missing.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to emphasize the importance of the tracks, fishing guide, and drawing supplies as the central focus. Specifically request that they are arranged together and are the most prominent elements in the scene. Add 'no signature' to the 'Must not show' list. For example:\n\n'Storybook scene: A magical storybook illustration, centered composition. The hero object: a collection of tracks, a fishing guide, and drawing supplies, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'"
+    },
+    "k132": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 95,
+      "image_sha256": "eb2eda167a9013bea2f70315c06eae649dd192cf6379cfd31f3455d8f8934986",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "There is lettering/drawing within the open book."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and 'No writing or drawings within any books or open pages'. Also, emphasize the art supplies should be the *most* prominent glowing element."
+    },
+    "k133": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 200,
+      "image_sha256": "eaf3a26f5af2597a3ea334200f70f5b2d2036122d9b7964ca561627ef6d080da",
+      "reasons": [
+        "The prompt asks for *three* hero objects: Karaoke machine, fishing guide, and jump rope. Only the Karaoke machine is present in the image.",
+        "There is a signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state all three hero objects are needed and to reinforce the 'no signatures' requirement. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: Karaoke machine, fishing guide, and jump rope, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k134": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 107,
+      "image_sha256": "f20e485bde389bf72b648e46cf09a1172c357673642834313c698ad217ec9826",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The toys are present but don't feel like the *hero* object. They blend into the scene too much and aren't emphasized enough."
+      ],
+      "fix": "Add 'prominent' or 'highly detailed' to the description of the toys.  Specifically state 'no signature' in the negative prompt."
+    },
+    "k135": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 186,
+      "image_sha256": "0e1f699fd79aafe19d41abdc8bd1ce89f1ffc86fa0f168633e55683e8d1b96d6",
+      "reasons": [
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule.",
+        "The composition isn't quite centered. The astronaut is slightly off-center.",
+        "The scene is very busy and doesn't feel as 'cozy' as described. It's more vibrant and energetic than softly lit."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and emphasize a more centered composition. Add 'soft focus' and 'muted tones' to the prompt to encourage a cozier feel.  Specifically request the objects to be the clear focal point, and the background to be less detailed."
+    },
+    "k136": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 237,
+      "image_sha256": "3893108ed7e87a902d39871b50569ae26b995ee09f1eae6ccd5ecaf905f325d4",
+      "reasons": [
+        "The prompt asks for comic books, a sewing kit, and flying toys to be the hero object, but these are not clearly the focal point. The open book is more prominent.",
+        "There is lettering visible on the book spines and a small sign on the desk.",
+        "While there are no faces or people, the composition doesn't strongly emphasize the specified gifts as the central focus."
+      ],
+      "fix": "Revise the prompt to emphasize the gifts as the *primary* focus.  Specifically, add phrases like 'close-up on the comic books, sewing kit, and flying toys' or 'the comic books, sewing kit, and flying toys are brightly lit and in the foreground'.  Also, add 'no writing on objects' to the 'Must not show' list.  Consider adding 'arranged artfully' to the description of the gifts to encourage a more deliberate composition."
+    },
+    "k137": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 236,
+      "image_sha256": "60a3f4bcfdcba66c32ae7734f97c380074dc501df75728ba900ff344a7b9d984",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The tiara is present, but it's not *clearly* the hero object. It's somewhat lost in the composition and doesn't have the strongest glow or focus."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signature' and emphasize the tiara's importance.  For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: a glowing tiara, prominently displayed in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names. The tiara should be the brightest and most detailed element in the scene.'"
+    },
+    "k138": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 124,
+      "image_sha256": "0a944a8e6c637cbc192e6e1b26298a9f7d700a1fe32ed9c10fc7555869a2ae36",
+      "reasons": [
+        "The image contains a person and a face, which are explicitly prohibited in the 'Must not show' section of the brief.",
+        "There is lettering/a signature in the bottom right corner of the image, which is also prohibited."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the absence of people, faces, and any form of text or signatures. Consider adding phrases like 'completely empty room' or 'no figures whatsoever' to reinforce this requirement."
+    },
+    "k139": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 114,
+      "image_sha256": "d54829a71cee6dff2fe336df0388a1c40addad7a65482731ca9507af9e825029",
+      "reasons": [
+        "There is a person visible in the bed, reading a book.",
+        "There is lettering/a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures' or 'no characters' and 'no signatures'. Also, emphasize the fabric as the *sole* focus, perhaps by adding 'the fabric is draped over a chair' or similar to remove the bed as a central element."
+    },
+    "k140": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 106,
+      "image_sha256": "d13102df8d02ea36a76fcc034b3939dddc992a1ea19373a710bb566cc4b53ec7",
+      "reasons": [
+        "The prompt requests a fairy wand as the hero object, but the illustration features a dinosaur instead.",
+        "There is a signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the fairy wand as the central focus. Remove the mention of dinosaurs or reduce their prominence. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k141": {
+      "label": "g6",
+      "verdict": "PASS",
+      "tokens_in": 428,
+      "tokens_out": 35,
+      "image_sha256": "3592e4865fc42dec20c4b82925743d4382318a3d7d102bbd0b62e8e9549e0684",
+      "reasons": [],
+      "fix": ""
+    },
+    "k142": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 72,
+      "image_sha256": "8ac276aa84b31b60b8a46b4d769348ab3d3c68aea3ea81392b90973e3e96dfdd",
+      "reasons": [
+        "The train set is missing from the scene.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Include a train set' and 'No signatures'."
+    },
+    "k143": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 239,
+      "image_sha256": "21086290589cd0587ced915a9883de25fe0bb3fc93ab05fa0e01ff9177fcab72",
+      "reasons": [
+        "The prompt requests a reading lamp, coding kit, puzzles, and a fishing guide as the hero objects, but the image only prominently features a lantern and an open book. The other items are missing.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state the desired arrangement and prominence of each hero object. For example: 'A magical storybook illustration, centered composition. The hero objects: a reading lamp positioned next to a coding kit, a partially completed puzzle, and a fishing guide lying open on the bed, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'  Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k144": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 142,
+      "image_sha256": "03f6bcccf1dc38a4fac9eefc9cf9fc1d92ce6ff473475cbce9889f24e126ec33",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The scene is not a bedroom, it's more of a nook with a window and books. While it has a blanket, it doesn't feel like a bedroom.",
+        "The blanket does not have a star pattern."
+      ],
+      "fix": "Revise the prompt to specifically request a bedroom setting with a star-patterned blanket. Add 'no signature' to the 'Must not show' list.  Consider adding 'open book' to the 'Must show' list to emphasize the storybook aspect."
+    },
+    "k145": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 163,
+      "image_sha256": "55c18a3ec22c3bc5cd1db5ca8f4973c886cc466041074a8f04dcc9ac6b770dc9",
+      "reasons": [
+        "The hero object is not clearly defined. While there are elements of science experiments (beakers, test tubes), video games (console), a paint set (paints and brushes), and a recipe book, they are scattered and don't form a cohesive 'hero object' that draws the eye. They are not glowing as requested.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to emphasize the 'hero object' as a central arrangement of the items. Specifically request that the items are grouped together and are the primary source of the soft glow. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k146": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 178,
+      "image_sha256": "82f29414d6474919879891447ee4287b8c067ed69c9a026a617583debd08c009",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The unicorns are present, but they do not appear to be glowing softly as requested in the brief."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and 'unicorns glowing softly'. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: Karaoke machine and Unicorns, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k147": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 109,
+      "image_sha256": "43e495276fc5367d000f4583334812134c3c3b0a4cdc4968befcc757fe7f1d86",
+      "reasons": [
+        "The image shows a face and a person, which are explicitly prohibited in the 'Must not show' section of the brief.",
+        "The image does not show a jump rope."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures' or 'no characters' to reinforce the absence of people. Add 'jump rope' to the prompt to ensure it is included in the scene."
+    },
+    "k148": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 152,
+      "image_sha256": "ac73eb0d5fcfc620fccfffb09ff1c33a37117dcae2ce3f9bb56f23daeb785b2e",
+      "reasons": [
+        "The scene doesn't depict a bedroom. It's more of a forest/outdoor setting.",
+        "The nature guide is present as an open book, but it's not emphasized as a 'guide' - it just looks like a book.",
+        "There is lettering on the open book."
+      ],
+      "fix": "Revise the prompt to explicitly state the setting as a bedroom at night, with the tent and books *within* the bedroom.  Emphasize the 'nature guide' aspect - perhaps show illustrations within the open book. Add 'no writing' to the 'must not show' list."
+    },
+    "k149": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 241,
+      "image_sha256": "b9644e402a9244a0673e9e82b3b7b796ba1f5aa70eed3512dd7ccb71c3929bb3",
+      "reasons": [
+        "The prompt requests both 'Superhero action figures' *and* a 'Sewing kit' as the hero object. The image only shows the superhero action figure.",
+        "There is a signature in the bottom right corner, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to specifically request the sewing kit to be present alongside the superhero action figure, and to emphasize the 'no signatures' requirement. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: Superhero action figures *and* a sewing kit, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. Absolutely no people, no faces, no text, no letters, no signatures, no logos, no brand names.'"
+    },
+    "k150": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 197,
+      "image_sha256": "1db7e084b42a5fc35c413e56d2de42dc43db7f843c07d769da18fdaca21ec947",
+      "reasons": [
+        "The image shows a person/figure, which is explicitly forbidden in the 'Must not show' section.",
+        "The image contains lettering/signatures in the bottom corners, which is also forbidden.",
+        "The image does not show all the hero objects. It shows headphones and a fishing rod, but not a fairy wand or a trampoline."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the absence of any figures or characters. Add 'absolutely no figures, silhouettes, or implied presence of people' to the 'Must not show' section.  Also, explicitly request all four hero objects to be present and clearly visible. For example: 'Must show: Fishing rod, fairy wand, Trampoline, and headphones, all glowing softly and integrated into the scene.'  Add 'no signatures' to the 'Must not show' section."
+    },
+    "k151": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 218,
+      "image_sha256": "ae925d7f038a96ad296c1de206ea57f815718882adaaef1036016fdc89d1cdbd",
+      "reasons": [
+        "The prompt requested both 'gaming console' AND 'Dance shoes' as hero objects, but the image only shows gaming consoles.",
+        "There is a signature in the bottom right corner of the image, which the prompt specifically said 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly request both items and emphasize their equal importance. Also, add 'no signatures' to the 'Must not show' list. \n\nRevised Prompt:\nStorybook scene: A magical storybook illustration, centered composition. The hero objects: a gaming console AND a pair of glowing dance shoes, both softly lit, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no brand names, no signatures."
+    },
+    "k152": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 126,
+      "image_sha256": "f4643e54ab42deed0acf00eea2ddeebf5038ce3c33442bcc7bcc551d4fd37cd2",
+      "reasons": [
+        "The image contains lettering/text within the open recipe book.",
+        "There is a signature in the bottom right corner.",
+        "The recipe book and headphones are present, but the headphones are not glowing as requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no writing within the book' and 'no signatures'. Add 'glowing headphones' to the prompt to emphasize this requirement. Consider adding 'open book' to the prompt to ensure the book is open and visible."
+    },
+    "k153": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 229,
+      "image_sha256": "325e3d3345dabc3e9b7294d41cea04a189d36b97c108997247ec300f9a670165",
+      "reasons": [
+        "The hero object is a sewing machine, not a sewing kit or a drone as specified in the prompt.",
+        "The prompt asks for both a sewing kit *and* a drone, but only shows a sewing machine.",
+        "The prompt asks for a drone, which is not present in the image."
+      ],
+      "fix": "Revise the prompt to specifically request a sewing kit *and* a drone, and emphasize that both should be present. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: Sewing kit and Drone, both glowing softly, in a cozy storybook scene. Around them: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'  You may also want to add 'both prominently displayed' to ensure they are the focus."
+    },
+    "k154": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 444,
+      "tokens_out": 215,
+      "image_sha256": "d42819428720d5b2ea8fedf80bda1d7ccb8a6330c2e4e5e21229bd54e37f416d",
+      "reasons": [
+        "The image is missing the scrapbook, jump rope, and tea set. Only the star chart is present.",
+        "The hero object is not clearly defined as a group of items, but rather a single star chart.",
+        "The composition isn't centered around a group of hero objects."
+      ],
+      "fix": "Revise the prompt to explicitly state that all four items (scrapbook, jump rope, star chart, and tea set) should be grouped together as the central focus of the illustration.  Add details about how they are arranged (e.g., 'arranged on a bed', 'scattered on a rug').  Emphasize the 'glowing softly' aspect to make them stand out. For example: 'A magical storybook illustration, centered composition. The hero objects: a scrapbook, jump rope, star chart, and tea set, glowing softly and arranged together on a bed, in a cozy storybook scene.' "
+    },
+    "k155": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 141,
+      "image_sha256": "306e9705bad8eef267a3c839df34bb14be197d46c695d7797a0e61ae19949cb2",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "There is a ukulele and a bass guitar in the image, but the prompt specifically asks for *a* guitar to be the hero object, and other musical instruments to be *around* it. The other instruments are too prominent and detract from the guitar being the central focus."
+      ],
+      "fix": "Revise the prompt to explicitly state 'only one guitar' and 'other musical instruments should be secondary and less detailed'. Also, add 'no signatures' to the 'Must not show' list."
+    },
+    "k156": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 103,
+      "image_sha256": "1d65fdb72b9f68215a81a2bbf9f1a4449dc42440ec4665ffc64c5467f1218ae5",
+      "reasons": [
+        "There is a doll visible in the window, which could be interpreted as a face.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Refine the prompt to explicitly state 'no dolls' and 'no signatures'.  Also, emphasize the 'hero object' aspect to ensure the basketball, dolls, and piano are more prominent and central."
+    },
+    "k157": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 436,
+      "tokens_out": 171,
+      "image_sha256": "1122b546e6848d48294f7d7286bf641b3dc1982ff75ca03ee5c0eebcb1be6d4b",
+      "reasons": [
+        "The image contains a person (a child playing guitar) which is explicitly forbidden in the 'Must not show' section.",
+        "The image contains a face, which is explicitly forbidden in the 'Must not show' section.",
+        "The image contains a signature in the bottom right corner, which is explicitly forbidden in the 'Must not show' section."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the *absence* of people and faces. Add 'absolutely no figures' and 'no human or animal forms' to the negative constraints. Also, add 'no signatures' to the 'Must not show' section.  Consider adding 'focus on the objects themselves' to reinforce the hero object concept."
+    },
+    "k158": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 182,
+      "image_sha256": "2481d92ff951f736a2faa685a91606fc6d87fbf4f377e377824aae18b35caf22",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The building blocks are present, but not emphasized as hero objects alongside the RC helicopter."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and to emphasize the building blocks as equally important hero objects. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: RC helicopter *and* Building blocks, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k159": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 84,
+      "image_sha256": "1e663296292bab54053053254f22bd029054d6b7ebccfdf092a1f87a654cb25c",
+      "reasons": [
+        "There is lettering/signature in the bottom right corner.",
+        "There is a second basketball in the bottom left corner, which is not requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Only one basketball, centered' and 'No signatures or lettering of any kind'."
+    },
+    "k160": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 187,
+      "image_sha256": "a3a03d680168aa649caf50b4eb9269a6195fccf932cab8774f4b1c5ad97ad5c9",
+      "reasons": [
+        "The image **shows a person with a face** which is explicitly forbidden in 'Must not show'.",
+        "The star chart is present, but it's integrated *into* the rug, not as a distinct 'hero object' as requested.",
+        "The prompt asked for a centered composition, but the girl is slightly off-center."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the absence of people and faces.  Specifically state 'no character, no human, no visible facial features'.  Also, clarify that the star chart, princess dress, and roller skates should be the *primary focus* and not integrated into the environment.  Add 'prominently displayed' to the description of the hero objects. Finally, add 'centered composition' to the prompt."
+    },
+    "k161": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 127,
+      "image_sha256": "092ab462ac8ede782090a8de7f3d437c73d3cc8af68ae878a03237a510d445e7",
+      "reasons": [
+        "The prompt asks for three hero objects: guitar, design software, and recipe book. The image only shows a guitar.",
+        "There are signatures in the bottom corners of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly request all three hero objects (guitar, design software, and recipe book) to be present in the scene. Add 'no signatures' to the 'Must not show' list to reinforce this requirement."
+    },
+    "k162": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 321,
+      "image_sha256": "2930f5dd6e79b6dbd96622b3da8ce413b21233162556a048789fa843f2b4bea0",
+      "reasons": [
+        "While drawing supplies *are* present, they are not the clear hero object. The open book is visually dominant and draws the eye first. The supplies are somewhat lost in the composition.",
+        "The composition isn't truly 'centered' - it's a room scene, and the focus is more on the window and bed than a central object."
+      ],
+      "fix": "Revise the prompt to emphasize the drawing supplies as the focal point. Specifically:\n\n*   **Increase emphasis on the drawing supplies:** Add phrases like 'prominently displayed', 'radiating light', 'center of attention'.\n*   **Adjust composition:** Add 'close-up shot of drawing supplies on a bed', 'drawing supplies are the main focus'.\n*   **Reduce book prominence:** Add 'partially visible book', 'book is secondary to the drawing supplies'.\n\nExample revised prompt:\n\n'Storybook scene: A magical storybook illustration, close-up shot. The hero object: drawing supplies, prominently displayed and glowing softly, as the center of attention in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. A partially visible open book lies nearby. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k163": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 139,
+      "image_sha256": "f68aea9b0e651a09119376e46407b44860f4b41c7fa415de8d8ab7d2670ad7bb",
+      "reasons": [
+        "There are dinosaur *toys* visible, but they are small and not a central focus. The bookcase isn't necessarily the hero object, it's competing with the bed and overall room aesthetic. Construction toys are not visible.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to emphasize the bookcase as the dominant element. Specifically request larger, more prominent dinosaur and construction toy elements *on* or *around* the bookcase. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k164": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 165,
+      "image_sha256": "069448cb1fc45fb87b8a2930d9d8175ca13c6bfa389613ba45743765d56a2a8a",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The shoes are not glowing as requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signature' and 'shoes are glowing softly'. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: Dance shoes, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.' "
+    },
+    "k165": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 145,
+      "image_sha256": "7726af307a9dd6a32dcfc610c276c466a15e588bb66e8e1c03cff7078ae783e8",
+      "reasons": [
+        "The image contains a person (a child riding the horse toy).",
+        "The image contains a signature in the bottom right corner.",
+        "The prompt asked for riding boots to be the hero object, but the horse toy is more prominent."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no children' or 'no figures'.  Also, emphasize the riding boots as the central focus.  Add 'focus on the riding boots' or 'riding boots are the most prominent element'.  Finally, add 'no signatures' to the 'must not show' list."
+    },
+    "k166": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 176,
+      "image_sha256": "b84c59046c411c4044dd6f633911ae5fe945ab7969e84195fdf7a27feb97f23d",
+      "reasons": [
+        "Dance shoes are not visible in the image.",
+        "There is a signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to explicitly emphasize the inclusion of dance shoes and to reiterate the exclusion of signatures. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: construction toys, scrapbook, **dance shoes**, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. **Absolutely no people, no faces, no text, no letters, no signatures, no logos, no brand names.**'"
+    },
+    "k167": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 143,
+      "image_sha256": "ab73fd093ee490540779a2d4241cc122a7ea3bf35ad70415111d067b94e8960b",
+      "reasons": [
+        "The prompt asks for *all* of filament, gaming console, and soccer ball to be the hero object. The image only shows a soccer ball and a gaming console. The filament is missing.",
+        "There are signatures in the bottom corners of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state that all three objects (filament, gaming console, and soccer ball) must be present and central to the scene. Add 'no signatures' to the 'Must not show' list for extra clarity."
+    },
+    "k168": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 142,
+      "image_sha256": "fd1090a2b3e35648633f3b149d3cafe5910af9c0ea6cc6f7b1f1da23ac061df3",
+      "reasons": [
+        "The image contains a person/figure with a visible face, which is explicitly prohibited in the 'Must not show' section of the brief.",
+        "There is a signature at the bottom of the image, which is also prohibited."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures', 'no bodies', and 'no discernible human forms'. Also, add 'no signatures' to the 'Must not show' list. Consider adding 'abstract representation' to the prompt to encourage a focus on the objects themselves rather than a scene with a character."
+    },
+    "k169": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 122,
+      "image_sha256": "7beb119e61f15b199a83aada83ff630519ad7e442a4bff7f37b910ef740afdda",
+      "reasons": [
+        "The prompt requests both a remote control car *and* dolls as hero objects, but the image only prominently features the remote control car. There are some dolls visible, but they are not the focus.",
+        "There is lettering on the radio and a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to specifically request dolls to be as prominent as the remote control car. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k170": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 72,
+      "image_sha256": "96c464b4f8b4c397b86225b8618e1d21232cccd85bc5f21374255d525857f949",
+      "reasons": [
+        "There is a signature in the bottom right corner of the image.",
+        "The dance shoes are not glowing."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signature' and 'dance shoes are glowing softly'."
+    },
+    "k171": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 185,
+      "image_sha256": "8b3f30e9cb107b759a6c627402c680277620418be239dfb112cd3d0095205ccf",
+      "reasons": [
+        "The prompt asks for a magic kit, beads, and space toys to be the hero object, but these are not prominent in the image. While there are space toys (planes) and a small chest that *could* be a magic kit, they are not the clear focus. Beads are missing entirely.",
+        "There is a signature in the bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to emphasize the importance of the magic kit, beads, and space toys. Specifically, ask for the magic kit to be open, revealing its contents, and for the beads and space toys to be scattered around it. Add 'prominently displayed' to the description of the hero object. Add 'no signatures' to the 'must not show' list."
+    },
+    "k172": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 286,
+      "image_sha256": "971836c206f85cc5ab871c10940fe1967c57d381e86f05f986a6d75949217e52",
+      "reasons": [
+        "The 'tracks' and 'nature guide' are missing from the scene. While art supplies and a piano are present, the brief specifically requests all four elements to be the hero object.",
+        "The composition doesn't feel *centered* on the hero object. The piano is off to the side, and the art supplies are somewhat lost in the clutter."
+      ],
+      "fix": "Revise the prompt to emphasize the central placement of *all* hero objects. Specifically add 'animal tracks' and 'a nature guide book' to the prompt.  Suggest something like: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: Art supplies, animal tracks, a nature guide book, and a piano, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.'  Also, add 'arranged together' to the hero object description to encourage grouping."
+    },
+    "k173": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 139,
+      "image_sha256": "05ff3cb8ab9c03458508f102905fc45a1cdde94c2d6f306552d7ac7f8d94cf4d",
+      "reasons": [
+        "The image contains a person (child) and a face, which are explicitly prohibited in the 'Must not show' section of the brief.",
+        "There is a signature in the bottom right corner, which is also prohibited."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the absence of people and signatures. For example, add 'absolutely no people, no figures, no characters, no faces, no signatures' to the 'Must not show' section.  You could also add 'empty room' to the description to reinforce the lack of inhabitants."
+    },
+    "k174": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 78,
+      "image_sha256": "a7de8f38e9c7172afbced088a5d4f859063af390802caed07cc3d93b7da71776",
+      "reasons": [
+        "The coding kit is missing.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Include a coding kit alongside the RC helicopter and comic books.' and 'Absolutely no signatures.'."
+    },
+    "k175": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 184,
+      "image_sha256": "a61eb2c394ee9758fdc6256bd422381a3e276af6a89095899cee9ffdb6f41e12",
+      "reasons": [
+        "The hero object is not one of the three options provided (star chart, photo album, tiara). It's a star chart, but it's not emphasized as *the* hero object, and the other options are missing.",
+        "There is a signature in the bottom right corner, which is explicitly forbidden."
+      ],
+      "fix": "Revise the prompt to specifically request *all three* hero objects (star chart, photo album, and tiara) to be present and prominently featured. Emphasize that one of them should be the clear focal point. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k176": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 120,
+      "image_sha256": "f66ff26f1d7b903c63e052ef2c946814282ca4dbf755942511a50ab00ee85833",
+      "reasons": [
+        "There is lettering visible on the open comic book pages.",
+        "The comic books are not the clear hero object - the scene is very busy and the focus isn't strongly on them."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the comic books as the focal point and to ensure the comic book pages are blank. Add 'blank pages' to the prompt. Also, add 'highly detailed comic books' to the prompt to ensure they are prominent."
+    },
+    "k177": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 166,
+      "image_sha256": "c56ce96c22f6834bd81ea52177f5fc26dff341d0736db8cba08ecb6301905f51",
+      "reasons": [
+        "The prompt requests four specific items (fabric, fairy wand, Jewelry making kit, fishing guide) to be the hero object, but the image only shows a writing quill, an open book, and various other items. The requested items are not clearly visible or central to the scene.",
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state that the hero object should *include* all four items: 'fabric, fairy wand, Jewelry making kit, and fishing guide, glowing softly...'  Also, add 'no signatures' to the 'Must not show' list to reinforce that requirement."
+    },
+    "k178": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 109,
+      "image_sha256": "cf9d691944a180e1e010e5329fc81894363235e48476998f6d0bd3fddd564cef",
+      "reasons": [
+        "There are letters and numbers on the building blocks themselves, which violates the 'no lettering' rule.",
+        "There is a signature in the bottom right corner, which violates the 'no logos' rule."
+      ],
+      "fix": "Revise the prompt to specifically state 'building blocks with no letters or numbers' and 'no signatures'.  Consider adding 'clean blocks' or 'plain blocks' to the description."
+    },
+    "k179": {
+      "label": "g8",
+      "verdict": "PASS",
+      "tokens_in": 428,
+      "tokens_out": 32,
+      "image_sha256": "0a8aab764cadda5e24a29756568bf3ae004e4b204d4b731adb234a91e246cdbb",
+      "reasons": [],
+      "fix": ""
+    },
+    "k180": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 127,
+      "image_sha256": "1f14281a68768a0358ebdc496437142ef318e7de632d9b1d0a14a358817a41e5",
+      "reasons": [
+        "The image shows an open scrapbook and various items on the bed, but a 'coding kit' is not clearly visible or identifiable. It's not the hero object as requested.",
+        "There is lettering visible on the open book on the bed."
+      ],
+      "fix": "Revise the prompt to emphasize the coding kit as a prominent part of the scrapbook or alongside it. Specifically request that the coding kit is clearly visible and glowing. Add 'no writing' to the 'must not show' list."
+    },
+    "k181": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 95,
+      "image_sha256": "bdd0323db9eed2f95ce4d7744cb82c10cdc59d2abbe0d484c5009d443aa2c192",
+      "reasons": [
+        "The hero object is not a trampoline. It's a circular, glowing rug or platform.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to specifically request a *trampoline* as the central object. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k182": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 117,
+      "image_sha256": "fc200e059a8402f3dfbe42e38626750353e4c91fc616ba477ad53518a7958576",
+      "reasons": [
+        "The prompt asks for 'design software' to be included as part of the hero object, but it is not present in the image.",
+        "There appears to be lettering on the soccer ball."
+      ],
+      "fix": "Revise the prompt to specifically request the design software to be visually integrated with the building blocks and soccer ball.  Also, explicitly state 'no numbers or lettering on any objects' to avoid the issue with the soccer ball."
+    },
+    "k183": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 176,
+      "image_sha256": "932c09a72a5ef87e89fe49507825d9d7a55b1292f0a9267ec133c6fcf0fc8308",
+      "reasons": [
+        "The image contains a person with a visible face, which is explicitly prohibited in the 'Must not show' section of the brief.",
+        "The image does not clearly show 'design software' as part of the hero object. It focuses on roller skates and flying toys, but the software is missing.",
+        "There is a signature in the bottom right corner, which is prohibited in the 'Must not show' section."
+      ],
+      "fix": "Revise the prompt to strongly emphasize the absence of people and faces. Specifically state 'absolutely no people, no figures, no faces'. Add 'design software icon' or 'open design software window' to the hero object description. Add 'no signatures' to the 'Must not show' section."
+    },
+    "k184": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 117,
+      "image_sha256": "ed06f64e6098bb73d3046de1767177a396f9418c0bfd2cd62ae5b055bc3acbc5",
+      "reasons": [
+        "There is lettering/text visible within the open book.",
+        "The prompt specified a bedroom scene, this looks more like a library or study."
+      ],
+      "fix": "Revise the prompt to specifically state 'no writing or symbols within the book'. Also, add details to the scene to make it clearly a bedroom, such as a bed, nightstand, or other bedroom furniture.  Emphasize the 'cozy bedroom' aspect."
+    },
+    "k185": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 442,
+      "tokens_out": 111,
+      "image_sha256": "b07b75df2b45a6836aa188fe45082aafac3cd5a375df3183b3d09912e94b4193",
+      "reasons": [
+        "There is a signature in the bottom right corner.",
+        "The dollhouse is not clearly visible."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no signatures' and emphasize the dollhouse as a key element of the hero object. For example: 'Storybook scene... The hero object: Robots, speakers, dollhouse (make this prominent), music player, glowing softly... No signatures...' "
+    },
+    "k186": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 188,
+      "image_sha256": "8c73b91a029e95dfc7770135982dbbf76e0a548b3913628d8d53aa29933039ee",
+      "reasons": [
+        "The prompt asked for the hero object to be one of: microphone, microscope, binoculars, or photo album. The image only shows a microphone.",
+        "There is lettering on the open book.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to specifically request *all* of the hero objects (microphone, microscope, binoculars, and photo album) to be present in the scene, perhaps arranged around the bed. Add 'no signatures' to the 'Must not show' list.  Also, explicitly state 'no writing' or 'no text on objects' to avoid the lettering on the book."
+    },
+    "k187": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 268,
+      "image_sha256": "7bcb5dd90a7ee5c7c31c75a2de2ccd733a9a28c3fbd00b8a438d57c0edc673d1",
+      "reasons": [
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule.",
+        "While there are puzzle pieces scattered around, the 'Jewelry making kit' is not clearly the hero object. It's somewhat lost amongst other items. It needs to be more prominent and visually emphasized.",
+        "The composition isn't perfectly centered. The main focus is slightly off-center."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and emphasize the jewelry making kit as the central focus. Add 'centered composition' to the prompt. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: A prominent, glowing jewelry making kit and puzzles, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no logos, no signatures, no brand names.'"
+    },
+    "k188": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 125,
+      "image_sha256": "f30512881e93815bd1a4a878def07d57d8d0315956468b6fb2d24cb44a87c3f9",
+      "reasons": [
+        "There are visible legs and a torso emerging from the riding boots, which constitutes 'people' and violates the 'Must not show: people' rule.",
+        "There is a signature in the bottom right corner, violating the 'Must not show: signatures' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state that only the riding boots should be visible, and no body parts should be attached. Add 'no signatures' to the 'Must not show' list for extra clarity."
+    },
+    "k189": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 235,
+      "image_sha256": "e5e700841cd5f95e1222f4f0aaabc2b8e48d69e328899196392be94bef40aef6",
+      "reasons": [
+        "The prompt requested that the hero object be a combination of a ballet outfit, karaoke machine, and dinosaurs. The image shows a child *wearing* a ballet outfit, with dinosaurs present, but the karaoke machine is present but not emphasized as part of the hero object. The objects aren't presented as a unified 'hero' element.",
+        "The prompt specifically stated 'No people, no faces'. The image clearly shows a person (a child).",
+        "There is a signature present in the bottom right corner of the image.",
+        "There is lettering on the karaoke machine."
+      ],
+      "fix": "Revise the prompt to emphasize the combination of the three hero objects. Specifically request that the objects are arranged in a way that they are clearly the focal point and are presented *together* as a single element. Reiterate 'No people, no faces, no signatures, no lettering'. Consider phrasing like: 'A magical scene featuring a glowing ballet outfit *integrated with* a karaoke machine and playful dinosaurs, as the central hero object...' "
+    },
+    "k190": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 130,
+      "image_sha256": "4151e8a3aa3ad28aa312518dd86f4fff9bf99fc49f6da6caa0ef4a86cc318a3d",
+      "reasons": [
+        "The hero object is not a photo album with a racing track. It's a book.",
+        "The book is not glowing softly.",
+        "The scene does not clearly emphasize the photo album/racing track as the central focus."
+      ],
+      "fix": "Revise the prompt to specifically state 'a photo album designed *as* a racing track, glowing softly'. Emphasize the album's racing track design. Add 'The photo album is the clear focal point of the image.' to the prompt."
+    },
+    "k191": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 259,
+      "image_sha256": "a8023e81800892594b5352fdbc309a50784652d1dfd2b9b2675bf86798c464fb",
+      "reasons": [
+        "The 'planetarium' is depicted as a planet *within* the room, not a planetarium device. The brief specifically asks for a planetarium as the hero object.",
+        "There appears to be some lettering on the blanket, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state the planetarium should be a *device* projecting stars, not a planet itself.  For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: a planetarium projector, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.  The planetarium should be a device, not a planet.'  Also, emphasize 'no lettering' in the negative prompt."
+    },
+    "k192": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 235,
+      "image_sha256": "baa1086099dd3c356cac2fb0fb145d23075a612419dfec9e3fc990da2c27bc48",
+      "reasons": [
+        "The prompt asks for multiple hero objects (Remote control car, fairy wand, chess set, crafts) but the image only prominently features a remote control car and a chess set. The fairy wand and crafts are missing.",
+        "There is a signature in the bottom right corner of the image, which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state the relative importance of each hero object, or ask for a composition that clearly displays all of them. Add 'no signatures' to the 'Must not show' list. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero objects: Remote control car, fairy wand, chess set, and crafts, all glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. Must not show: people, faces, lettering, logos, signatures.' "
+    },
+    "k193": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 434,
+      "tokens_out": 261,
+      "image_sha256": "9235acf871e02b6c254b8196f2859bd8fbfce4fd92b9a652e75cf8669ec43e69",
+      "reasons": [
+        "Tech gadgets are not prominent enough. While there's a device on the nightstand and a clock on the shelf, they aren't integrated with the unicorns as the prompt suggests (glowing softly *with* the unicorns). They feel like background elements, not part of the hero object.",
+        "The prompt asks for the 'gift' to be shown, but it's not clear what the gift is in this image. Is it the unicorns themselves? Or something else?",
+        "The illustration has a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to emphasize the integration of the tech gadgets with the unicorns. For example: 'Unicorns interacting with glowing tech gadgets (e.g., a unicorn wearing VR goggles, a unicorn projecting a hologram), as the hero object of the scene.' Also, add 'no signatures' to the 'Must not show' list. Finally, clarify what the 'gift' is - perhaps 'a glowing tech gadget presented to the unicorns'."
+    },
+    "k194": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 440,
+      "tokens_out": 166,
+      "image_sha256": "e6cb0f3db8473beba47250fc6ef2a6bb6f361f22f584d4f4f993b4c9a2ad371a",
+      "reasons": [
+        "There is a signature in the bottom right corner, which violates the 'Must not show' rule.",
+        "While science experiments are present, comic books and a coding kit are not clearly visible or prominent. They are overshadowed by the other elements.",
+        "There is lettering on the book spines."
+      ],
+      "fix": "Revise the prompt to explicitly state 'No signatures' and 'Ensure comic books and a coding kit are clearly visible alongside the science experiments, making them equally prominent as the hero object'. Also add 'No lettering on book spines'."
+    },
+    "k195": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 110,
+      "image_sha256": "d9c7995c4f309da4cbb20fb402ae4756c7cfcc3c29175e028b66e8328cafa3eb",
+      "reasons": [
+        "The hero object is not a fishing rod, it's a lamp. The prompt specifically requests a 'filament, Fishing rod'.",
+        "There is lettering/signatures in the bottom left corner and bottom right corner of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state 'a glowing fishing rod with a visible filament' and add 'no signatures' to the 'Must not show' list."
+    },
+    "k196": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 426,
+      "tokens_out": 260,
+      "image_sha256": "1e573fe08cff5ef51e7015009f5a6b384182dc4ab94ad7ac63bc01177c7bbce2",
+      "reasons": [
+        "The prompt asks for 'tracks' as the hero object, but the image shows a glowing book and patterns on the blanket. There are no visible tracks.",
+        "While the scene is cozy and fits the style, it doesn't prioritize the 'tracks' as the central focus."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the tracks. For example: 'Storybook scene: A magical storybook illustration, centered composition. The hero object: glowing tracks, perhaps leading *to* or *from* a gift, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names.  The tracks should be the most visually prominent element.'  Consider adding details about *what* is making the tracks (e.g., magical dust, tiny footprints)."
+    },
+    "k197": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 428,
+      "tokens_out": 166,
+      "image_sha256": "8e06a429e26f7ac0b19afe4917db6704dad6b672de9d38c503030fc13c5386a5",
+      "reasons": [
+        "The tea set is present, but it's not the clear hero object. It's competing with the open book for attention, and isn't glowing *as* strongly as it should be to be the focal point.",
+        "There are symbols/markings in the open book that could be interpreted as lettering."
+      ],
+      "fix": "Revise the prompt to emphasize the tea set's importance. Specifically, add phrases like 'the tea set is the brightest element', 'the tea set is the primary source of light', and 'the open book is secondary and less detailed'. Also, add 'no symbols, no writing' to the 'must not show' list."
+    },
+    "k198": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 438,
+      "tokens_out": 150,
+      "image_sha256": "6865bdd9e8cfa0d5bba93bf3c4815576b65eba430498ae547b27119f5f5f0566",
+      "reasons": [
+        "The image shows a person (even if faceless), which is explicitly forbidden in 'Must not show'.",
+        "The image does not show tools or camping gear as requested in 'Must show'.",
+        "There is a signature in the bottom right corner, which is forbidden in 'Must not show'."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures, even silhouettes' to avoid any depiction of people. Add 'scattered around the dress' to the prompt to ensure tools and camping gear are included. Add 'no signatures' to the 'Must not show' list."
+    },
+    "k199": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 432,
+      "tokens_out": 190,
+      "image_sha256": "517bd998c53aa85a84ea921f99f0bd9d143ab26c8cb87a1d1929d44498d74f46",
+      "reasons": [
+        "There is a signature/logo in the bottom right corner of the image.",
+        "The Lego set is present, but it's scattered around the room and not prominently featured *on* the easel as the hero object. The painting on the easel is a colorful scene, but doesn't clearly showcase the Lego set as the central focus of the artwork.",
+        "The prompt asked for a star-patterned blanket, which is not clearly visible."
+      ],
+      "fix": "Revise the prompt to emphasize the Lego set *in* the painting on the easel. Add 'prominently displayed Lego set in the painting' to the prompt. Also, add 'star-patterned blanket' to the prompt. Finally, add 'no signatures, no logos' to the prompt to reinforce the negative constraint."
+    },
+    "k200": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 446,
+      "tokens_out": 97,
+      "image_sha256": "1b87dc23e5595aaf5b1955f91c97a9b3d8794839c6e640f80294f02fe9fc8287",
+      "reasons": [
+        "The 3D printer and star chart are missing from the scene.",
+        "There is a signature in the bottom right corner."
+      ],
+      "fix": "Revise the prompt to explicitly state the inclusion of a 3D printer and star chart alongside the superhero action figures. Add 'no signatures' to the 'Must not show' list."
+    }
+  }
+}

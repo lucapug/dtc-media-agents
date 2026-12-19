@@ -1,0 +1,58 @@
+{
+  "run_id": "hw3-pilot1",
+  "pilot": true,
+  "spot_rate": 2.276,
+  "limits": {
+    "job_timeout": "20m",
+    "deadline_min": 120,
+    "budget_usd": 5.0,
+    "min_acceptance": 0.7
+  },
+  "first_submit": "2026-12-19T12:54:46.006320+00:00",
+  "outcome": "",
+  "job_ids": {
+    "pilot": "aijob-e00wv3t1cmz3bh67a8"
+  },
+  "groups": {
+    "pilot": {
+      "job_id": "aijob-e00wv3t1cmz3bh67a8",
+      "orders": [
+        {
+          "id": "k01",
+          "name": "Emma",
+          "age": "7",
+          "wishlist": "a telescope",
+          "wish": "Dear Emma, at 7 every story starts with a wish. I heard you wished for a telescope \u2014 this story was written just for you.",
+          "greeting": "Happy reading, Emma! The story of a telescope is waiting for you.",
+          "prompt": "A magical storybook illustration, centered composition. The hero object: a telescope, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names."
+        },
+        {
+          "id": "k02",
+          "name": "Lucas",
+          "age": "5",
+          "wishlist": "a wooden train set",
+          "wish": "Dear Lucas, at 5 every story starts with a wish. I heard you wished for a wooden train set \u2014 this story was written just for you.",
+          "greeting": "Happy reading, Lucas! The story of a wooden train set is waiting for you.",
+          "prompt": "A magical storybook illustration, centered composition. The hero object: a wooden train set, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names."
+        },
+        {
+          "id": "k03",
+          "name": "Noah",
+          "age": "9",
+          "wishlist": "a robot kit",
+          "wish": "Dear Noah, at 9 every story starts with a wish. I heard you wished for a robot kit \u2014 this story was written just for you.",
+          "greeting": "Happy reading, Noah! The story of a robot kit is waiting for you.",
+          "prompt": "A magical storybook illustration, centered composition. The hero object: a robot kit, glowing softly, in a cozy storybook scene. Around it: a softly lit bedroom at night, star-patterned blanket, warm golden light. Warm, vibrant colors, whimsical children's-book art style. No people, no faces, no text, no letters, no signatures, no logos, no brand names."
+        }
+      ],
+      "state": "COMPLETED",
+      "seconds": 388.592031,
+      "gpu_usd": 0.2457
+    }
+  },
+  "peak_parallel_jobs": 1,
+  "completed_before_interruption": [],
+  "resume_assigned": [],
+  "interrupted": false,
+  "last_outcome": "2026-12-19T13:06:30.161386+00:00"
+}

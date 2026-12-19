@@ -85,6 +85,14 @@ entry point, tests in `[tool.pytest.ini_options]`):
   **spot capacity must exist at launch** (H100/H200 usually yes, L40S historically no).
 - Billing is per-Job lifetime: startups, model loads and pauses all bill; savings
   math compares equal GPU-hours at both rates.
+- Spot prices float (H100 eu-north1: 0.85 in early Dec 2026 → 2.276 on Dec 19);
+  on-demand is stable (4.50 since Oct 2026). The public unauthenticated endpoint
+  `https://api.nebius.cloud/billing/v1alpha1/spot-price` gives current rates —
+  read it right before launch and feed the run's cost fields. Three mutually
+  exclusive pricing modes: `--follows-spot-price` (uncapped, what the course
+  uses), `--spot-pricing-policy-id` (capped spot maximum), `--on-demand`. A
+  launcher worth having in the toolkit: pick follower vs cap vs regular by
+  comparing today's spot rate to on-demand.
 - Judge calibration is part of the pipeline: an uncalibrated judge yields 0 PASS
   regardless of batch size (module 3's `initial_reviews`); JSON schema via
   `response_format`, temperature 0, PASS/RETRY-only verdicts with mandatory fix.
@@ -96,3 +104,12 @@ entry point, tests in `[tool.pytest.ini_options]`):
 - Keep marimo as the notebook layer for projects, or CLI-first with marimo as
   console? HW3's driver will tell.
 - Voice/video completion checks: design with the capstone step, then fold back in.
+- **Repair stage (triage)**: the judge's reasons classify defects — route
+  localized artifacts (corner signatures, watermarks) to a scripted retouch
+  (crop / region inpaint, deterministic, pinned) and semantic defects (missing
+  or wrong subject) to regeneration with an amended prompt; re-judge either way.
+  Regeneration fixes the ROOT CAUSE only when the defect is systematic (HW3 v1:
+  171/190 signatures → prompt v2 fixed the fleet); for sporadic defects and for
+  expensive assets (video clips regenerated from repaired keyframes) retouch
+  wins. Cost rule: retouch preserves the good pixels; regenerate re-rolls the
+  dice; both pay one re-judge.

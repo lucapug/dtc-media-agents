@@ -1,0 +1,2583 @@
+{
+  "run_id": "hw3-run3",
+  "judge_usd_per_million": {
+    "input_per_m": 0.1,
+    "output_per_m": 0.3
+  },
+  "tokens_in": 71059,
+  "tokens_out": 32606,
+  "judge_usd": 0.0169,
+  "accepted": 3,
+  "reviewed": 200,
+  "pass_rate": 0.015,
+  "floor": 0.7,
+  "below_floor": true,
+  "reviews": {
+    "k01": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 191,
+      "image_sha256": "b3906951d9b38e4f67e461b51f8b3161f85c14dfbf67612213e05f9fbc91d061",
+      "reasons": [
+        "While a telescope is present, it's not *clearly* the main subject. The room and window are equally prominent.",
+        "There are books with visible spines that *appear* to have lettering on them, potentially violating the 'Must not show: letters' rule."
+      ],
+      "fix": "Revise the prompt to emphasize the telescope as the dominant element.  Specifically, add phrases like 'close-up on the telescope', 'telescope in sharp focus', 'telescope filling most of the frame', and 'shallow depth of field to blur the background'. Also, add 'books with blank spines' or 'books with unreadable titles' to avoid any lettering."
+    },
+    "k02": {
+      "label": "g1",
+      "verdict": "PASS",
+      "tokens_in": 354,
+      "tokens_out": 34,
+      "image_sha256": "24c982c2cee3339daebbdd5339e2dbdfc3600156440d6baeb2d9ba6ce92988f4",
+      "reasons": [],
+      "fix": ""
+    },
+    "k03": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 151,
+      "image_sha256": "8a5e77f6d6ab1782cbda38d6db13d0bab51ab01897d8f2d6474a44b366cf287f",
+      "reasons": [
+        "There are letters visible on the spines of the books on the bookshelf. This violates the 'Must not show' rule regarding text.",
+        "There are letters visible on the posters on the wall. This violates the 'Must not show' rule regarding text."
+      ],
+      "fix": "Revise the prompt to specifically exclude any text or lettering on objects within the scene. For example, add 'no text on books, posters, or any other objects' to the negative prompt."
+    },
+    "k04": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 141,
+      "image_sha256": "1a8ddc3309d47db28113ccccdf88ac52043da3eab3ee57de2508fec55f0b82b0",
+      "reasons": [
+        "There are books on the shelves with visible lettering/text on the spines.",
+        "There are objects on the shelves that *could* be interpreted as logos or symbols, even if not explicitly logos.",
+        "The open book on the floor has visible paint splotches that *could* be interpreted as shapes resembling letters or numbers."
+      ],
+      "fix": "Revise the prompt to specifically state 'no visible text on any objects' and 'avoid any shapes that could be mistaken for letters or numbers'. Also, emphasize a more minimalist background to reduce the chance of unintended details."
+    },
+    "k05": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 150,
+      "image_sha256": "1a525374465fc7f2c93484232ab8f338a934b5ab4eacd86dfce151657e3e6ee1",
+      "reasons": [
+        "There is text on the microscope base ('Goodvision').",
+        "There is a gift present, but it is partially obscured and not clearly the main subject alongside the microscope.",
+        "There are books with spines that *appear* to have lettering, though it's not entirely clear if it's legible text."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no text on any objects' and 'the microscope and gift should be equally prominent and clearly visible'.  Also, specify a style that avoids any suggestion of lettering on book spines (e.g., 'abstract book covers')."
+    },
+    "k06": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 97,
+      "image_sha256": "e1ac08b2630247793faefe2cd35c55117316fa05b00dde06ee08d28f467532f6",
+      "reasons": [
+        "There are letters and numbers visible on the spines of the books on the bookshelf.",
+        "There is a small tag with text on the plush reindeer."
+      ],
+      "fix": "Revise the prompt to specifically exclude any text or lettering on objects within the image. For example, add 'no text on books' or 'no tags on the plush reindeer'."
+    },
+    "k07": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 105,
+      "image_sha256": "1d2240fe179a86cbaecfe482f3f9af994ca32ed76c4d21b50d6a5d1efc34521c",
+      "reasons": [
+        "There are letters and numbers visible on the spines of the books on the shelves.",
+        "There are images on the book covers that could be interpreted as logos or identifiable marks."
+      ],
+      "fix": "Revise the prompt to specifically exclude any readable text or identifiable imagery on objects within the scene. For example, add 'books with blank spines' or 'abstract patterns on book covers'."
+    },
+    "k08": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 120,
+      "image_sha256": "7aa0d746c2a206891c177a181c9b8a2a09d04ce774ff068cdef93b5ecfb2a73a",
+      "reasons": [
+        "The gift is not clearly present as the main subject of the image. While ice skates are visible, they are not the focal point. The image focuses on a child and a room.",
+        "There is text visible on the window."
+      ],
+      "fix": "Revise the prompt to emphasize the ice skates as the primary focus. Specifically request a close-up or a composition where the skates are prominently displayed. Add 'no text' to the negative prompt."
+    },
+    "k09": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 121,
+      "image_sha256": "5a6d951aad65071cc8dd96cd862e64b3857c11c98c9f9afc891fe0e3627822b3",
+      "reasons": [
+        "There are letters and numbers on some of the building blocks.",
+        "There are pictures on the walls that could be interpreted as logos or text."
+      ],
+      "fix": "Refine the prompt to specifically exclude any markings on the building blocks and to ensure the artwork is free of any imagery resembling text, logos, or letters on the walls. For example: 'Building blocks as the main subject, no markings on the blocks, no text or logos in the background'."
+    },
+    "k10": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 173,
+      "image_sha256": "8c01d7a8f0806aedee93245e982ad0908b8a97660bce7416d6836f1eb1fe71d7",
+      "reasons": [
+        "The prompt asks for 'the gift' to be the main subject, but the main subject is a storybook. While a storybook *could* be a gift, the prompt doesn't specify this. It's ambiguous. There is a small gift on the windowsill, but it is not the main focus.",
+        "There are visible letters and numbers on the spines of the books."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example: 'A beautifully wrapped gift box sitting open, revealing a storybook inside. The storybook should be the focal point of the image.' Also, add 'no writing on book spines' to the 'must not show' list."
+    },
+    "k11": {
+      "label": "g1",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 102,
+      "image_sha256": "9b7c823b4e36dc4946d1d6cade9227ec144779588487b8630ca61f6e0313090c",
+      "reasons": [
+        "There is a person/face visible in the image.",
+        "There are books with visible text on their spines."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people', 'no faces', and 'no text on objects'.  Consider adding 'abstracted' or 'unreadable' to the description of any books if they must be present."
+    },
+    "k12": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 100,
+      "image_sha256": "1249079d1309ac2987f129c82ff2b92c25030eb709b1b73fcafd879723ce970b",
+      "reasons": [
+        "There are symbols and what appear to be letters on the book under the camera.",
+        "There are symbols on the wall to the left of the image."
+      ],
+      "fix": "Refine the prompt to specifically exclude any symbols or lettering on objects within the scene. Add 'no symbols' and 'no lettering' to the 'Must not show' list."
+    },
+    "k13": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 132,
+      "image_sha256": "672f247616a709ae41afbcc9c16ab4202c94931829f035558fcc2fad6623cc83",
+      "reasons": [
+        "There are small, indistinct shapes in the upper left and right corners of the image that *could* be interpreted as stylized logos or decorative elements resembling them. While not definitive, it's a risk.",
+        "There are shapes in the window that could be interpreted as letters or numbers."
+      ],
+      "fix": "Refine the prompt to explicitly state 'no decorative elements that resemble logos' and 'clear, unobstructed view through the window'.  Also, add 'highly detailed chess set' to emphasize the main subject."
+    },
+    "k14": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 113,
+      "image_sha256": "69b5358c1f1a8a0d94bcb3d7b5fb29a2ccf265edf47789771174b9c1c218216f",
+      "reasons": [
+        "There are numbers on the wall near the window.",
+        "There are pictures on the wall that could be interpreted as containing letters or symbols.",
+        "There is a clock on the wall."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no numbers', 'no pictures', and 'no clocks'. Also, emphasize the dollhouse as the *sole* focus of the image to minimize the inclusion of other details."
+    },
+    "k15": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 134,
+      "image_sha256": "85e2223fe6282840218607f3773d83292c64262fb68d7921eb7019999848d12d",
+      "reasons": [
+        "There are multiple framed pictures on the wall that appear to contain images, potentially resembling letters or symbols. This violates the 'Must not show' rule regarding letters, numbers, text, and logos.",
+        "There are books on the bookshelf with visible spines that could contain text, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to specifically exclude any framed images or detailed book spines. Add phrases like 'abstract wall decorations' and 'books with unreadable spines' to guide the image generation."
+    },
+    "k16": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 230,
+      "image_sha256": "62215d6c2679502b93043c5ff2760da94d7319a8f974cdfe95ed00a660a634c4",
+      "reasons": [
+        "While art supplies are present, they aren't the *main* subject. The room and bed are more prominent.",
+        "There are small, unidentifiable shapes on the wall that *could* be interpreted as letters or symbols, though it's ambiguous."
+      ],
+      "fix": "Revise the prompt to emphasize the art supplies as the central focus.  Specifically request a close-up or a composition where the art supplies are the largest and most detailed elements. Add 'no symbols' to the 'must not show' list to be more explicit.  For example: 'A beautifully lit still life of a gift of art supplies, including paints, brushes, pencils, and a sketchbook. The art supplies are the main subject of the image. Must not show: signatures, watermarks, people, faces, logos, letters, numbers, text, symbols.'"
+    },
+    "k17": {
+      "label": "g1-resume",
+      "verdict": "PASS",
+      "tokens_in": 352,
+      "tokens_out": 34,
+      "image_sha256": "d0d25a68c95fe069e8ac19c8b2d8306821e9372f2e60ce1bf7954c5917f6abb7",
+      "reasons": [],
+      "fix": ""
+    },
+    "k18": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 122,
+      "image_sha256": "4ecdf00cd6801d424f64d50cc9f2aa9de69c4761792eea2500c30172e7af84b2",
+      "reasons": [
+        "There are books with visible spines that appear to have lettering on them.",
+        "There is a clock on the bookshelf with numbers on it.",
+        "There is a book on the table with lettering on the spine."
+      ],
+      "fix": "Revise the prompt to specifically state 'no lettering on books or clocks' and 'the puzzle should be the sole focus of the image, minimizing distracting background elements.'  Consider adding 'simple, solid color books' to the prompt."
+    },
+    "k19": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 139,
+      "image_sha256": "2a8bce3d625555d02e1cd21389416e9d07e50fff55774ba101658354ed57a38b",
+      "reasons": [
+        "The science kit is not clearly present as the main subject. It's a small element in the background, not the focus of the image.",
+        "There are letters/numbers on the trunk in the foreground."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the science kit as the central focus.  Add phrases like 'close-up shot', 'highly detailed science kit', 'dominant subject', and 'in the foreground'.  Also, add 'no writing' or 'no text' to the 'must not show' list."
+    },
+    "k20": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 176,
+      "image_sha256": "bbdc2af3edddfe2539962a655173eb503f4294ce964cb1cec36e2898d1b24d42",
+      "reasons": [
+        "The gift, a toy kitchen, is not clearly present as the main subject of the image. While there are some toy items on the rug, they are small and do not dominate the scene. The image focuses on the room itself, not the gift.",
+        "There are multiple framed images on the wall that appear to contain lettering/symbols, potentially violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the toy kitchen as the central focus.  Increase its size and prominence.  Add phrases like 'close-up', 'detailed toy kitchen', 'main focus', 'dominant subject'.  Also, add 'no framed art' or 'plain walls' to avoid the lettering issue."
+    },
+    "k21": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 141,
+      "image_sha256": "6492c87ebd00004e651d19847844a3c93ebf6342777f4fa5514ab3b278110241",
+      "reasons": [
+        "There are multiple instances of what appear to be framed pictures on the wall, which could be interpreted as containing text or lettering.",
+        "There are small flags hanging from the ceiling that may contain lettering or symbols.",
+        "There are books on the bookshelf, and books often have titles and author names on their spines."
+      ],
+      "fix": "Refine the prompt to specifically exclude any framed artwork or decorative items that could contain text. Add 'no books' to the prompt. Emphasize a focus on the kite as the *sole* focal point of the image."
+    },
+    "k22": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 174,
+      "image_sha256": "e520541a410bc2a30f1f106d2b42ce54f88f40fbc8cd03a230b625bdd6bb4ed6",
+      "reasons": [
+        "The main subject is a book, not a diary. While a diary *could* be a book, the image doesn't emphasize it as a diary specifically. The book is open and looks like a novel or journal, not a diary.",
+        "There appears to be text on the spines of the books on the shelves.",
+        "There are letters/numbers on the book on the bed."
+      ],
+      "fix": "Revise the prompt to specifically request a *diary* as the central focus, emphasizing its diary-like qualities (e.g., smaller size, lock, more personal appearance). Add 'no text on book spines' and 'no text on the diary pages' to the 'must not show' list."
+    },
+    "k23": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 93,
+      "image_sha256": "266c218fb973566ea607224b387f9a27d934acd3bf4cd916099a83740ba2f468",
+      "reasons": [
+        "There are books with visible spines that appear to have lettering on them.",
+        "There are objects on the shelves that appear to have lettering/images on them."
+      ],
+      "fix": "Revise the prompt to specifically state 'no lettering on any objects' or 'blurred/indistinct details on book spines and objects on shelves'."
+    },
+    "k24": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 114,
+      "image_sha256": "37d3deace2503234d24bfa9ce17502817185e9310319b82391b520c1c29e2035",
+      "reasons": [
+        "There are some illegible markings on the open book, which could be interpreted as letters or text.",
+        "The image has a painterly style that includes what appears to be a signature or artist's mark in the top left corner."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no markings on any surfaces' and 'no signatures or artist marks'. Also, specify a cleaner, less painterly style if possible."
+    },
+    "k25": {
+      "label": "g1-resume",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 129,
+      "image_sha256": "b3f377612566e233612e544f3d9107bd6f25d3774313026f624751beffb12504",
+      "reasons": [
+        "The gift is not clearly visible. While there are stacks of books, a specific 'gift' isn't highlighted or obvious.",
+        "There are objects on the windowsill that *could* be interpreted as letters or small notes, though ambiguous."
+      ],
+      "fix": "Revise the prompt to specifically request a clearly defined 'gift' (e.g., a wrapped present, a special book) prominently displayed. Add 'no writing' to the 'must not show' list to be more explicit."
+    },
+    "k26": {
+      "label": "g2",
+      "verdict": "PASS",
+      "tokens_in": 352,
+      "tokens_out": 37,
+      "image_sha256": "5f52ee431591a94e283bcf999faeaba32abb17e1009a3c8fefc203fc74fdcc8f",
+      "reasons": [],
+      "fix": ""
+    },
+    "k27": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 142,
+      "image_sha256": "2ec0ad0e3dd563a72828f2cae965315607f2a8c0e2ffcd6a04da48bd06196c86",
+      "reasons": [
+        "The riding boots are missing.",
+        "The gift is not clearly defined - it's unclear what the 'gift' is supposed to be beyond the various items present.",
+        "There are images on the wall that resemble posters/artwork with potentially visible elements (though not clear text)."
+      ],
+      "fix": "Revise the prompt to specifically request 'riding boots' and to define the 'gift' more clearly (e.g., 'a brightly wrapped gift box'). Add 'no posters, artwork, or wall decorations' to the 'Must not show' list."
+    },
+    "k28": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 107,
+      "image_sha256": "720963f69fd39a38278ed6f2c3c04cdb647b47453a7f63afc99c8ffbb11ae7ed",
+      "reasons": [
+        "The tiara and the gift are not clearly visible. They are present but very small and not a main focus.",
+        "There appears to be writing on the window."
+      ],
+      "fix": "Revise the prompt to emphasize the tiara and gift as prominent elements. Specifically request they be larger and more noticeable. Add 'No writing or text' to the 'Must not show' list."
+    },
+    "k29": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 185,
+      "image_sha256": "4d00b836f900c2e996752c269c7e7f05377c5eb001b98da499eca08f8d49a545",
+      "reasons": [
+        "The image shows books with visible spines that appear to have text on them.",
+        "The image shows an open book with visible text on the pages.",
+        "The gift, beads, and coding kit are not clearly present as the main subject of the image. They are small and lost in the clutter.",
+        "There are objects hanging that appear to have letters or symbols on them."
+      ],
+      "fix": "Revise the prompt to specifically request a close-up shot focusing on the gift, beads, and coding kit. Emphasize that all text, including on book spines and pages, must be absent. Add 'no text' and 'no writing' to the 'Must not show' list.  Also, specify that the scene should be uncluttered to highlight the main subjects."
+    },
+    "k30": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 362,
+      "tokens_out": 264,
+      "image_sha256": "f413bedc4cc8224695d1449f2e53ece5275363d38792623319c47c9a500b9631",
+      "reasons": [
+        "The image contains text within the open book, violating the 'Must not show' rule.",
+        "While a recipe book is *present*, it's not the main subject. The open book dominates the image.",
+        "People and faces are visible in the image, violating the 'Must not show' rule.",
+        "The gift is not clearly visible as a main subject.",
+        "The tackle box is not visible.",
+        "The train set is present but not clearly visible as a main subject.",
+        "Superhero action figures are present but not clearly visible as a main subject."
+      ],
+      "fix": "Revise the prompt to emphasize the requested items as the *main* focus of the image. Specifically, request that the open book is smaller and the other items are more prominent. Add a negative prompt to explicitly exclude text, people, faces, and any other unwanted elements.  For example:\n\n'A cozy room filled with a gift, a recipe book, a tackle box, Superhero action figures, and a Train set, all clearly visible as the main subjects. Warm lighting, detailed illustration. --no text, people, faces, signatures, watermarks, logos'"
+    },
+    "k31": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 110,
+      "image_sha256": "4bc51a881a9b80f70c132d2dd69ae1b16b4cb92786d538c95940d9f91b5043e0",
+      "reasons": [
+        "The skateboard is missing.",
+        "There are books with visible spines that appear to have text on them.",
+        "There is a book with visible text on the top shelf."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no text on any objects' and 'include a skateboard'. Also, emphasize the main subjects (gift, easel, skateboard, guitar) should be the focal point."
+    },
+    "k32": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 140,
+      "image_sha256": "8e01ba1427071b9fbd767c29a5740c53bcae689ca8ebc1d037ebc25a3ccd8c32",
+      "reasons": [
+        "The image shows a person (child) and a face, which are explicitly prohibited in the 'Must not show' section.",
+        "The image only shows roller skates, it is missing the Magic kit and Dance shoes.",
+        "There are letters and numbers on the books on the bookshelf."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, no faces' and to include all three gifts: 'Magic kit, roller skates, and dance shoes'. Also, specify 'no text on objects' to avoid letters and numbers on the books."
+    },
+    "k33": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 137,
+      "image_sha256": "71588429d1b5a61864fb9261bf97d38aae6b41e722c2cf42699fa6b28fdbe5ee",
+      "reasons": [
+        "Dance shoes are missing.",
+        "Baking supplies are not clearly present.",
+        "Speakers are present but not clearly as a main subject.",
+        "There are letters and numbers on the books and the stereo."
+      ],
+      "fix": "Revise the prompt to specifically request 'dance shoes' and 'prominent baking supplies (e.g., a mixing bowl, rolling pin, cookies)'. Emphasize that the speakers should be a focal point alongside the car. Add 'no letters, no numbers' to the 'must not show' list."
+    },
+    "k34": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 202,
+      "image_sha256": "75fad32956bddcbee170ea34b65277304eceb81990843d91841a523a59804095",
+      "reasons": [
+        "The gift and binoculars are missing.",
+        "There are objects that could be interpreted as letters/numbers on the books.",
+        "The chess set is present, but not clearly the main subject of the image, it's lost in the scene.",
+        "Fabric is present as curtains, but not as a prominent element of the gift."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the gift and binoculars as central elements. Add details about the gift (e.g., 'a beautifully wrapped gift box').  Specify the gift should be next to the chess set.  Add 'binoculars resting on a table' or similar.  Reiterate 'no text, numbers, or letters' and emphasize the chess set as the *primary* focus of the image.  Consider adding 'a gift box with fabric ribbon' to ensure fabric is part of the gift."
+    },
+    "k35": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 272,
+      "image_sha256": "8ad1515b3c665a1e4b708ec873da6dd033519967f520f617d44569cd350df2d0",
+      "reasons": [
+        "The 'gift' is not clearly present as the main subject. The image focuses on the room and window, with the gift being a relatively small element.",
+        "There are books with visible spines that *could* be interpreted as containing lettering, potentially violating the 'Must not show: letters' rule.",
+        "The image does not clearly show patterns as the main subject. While there are patterns on the gift, they are not the dominant visual element."
+      ],
+      "fix": "Revise the prompt to emphasize the gift and patterns. Specifically:\n\n*   **Focus on the gift:**  'Close-up of a beautifully wrapped gift with intricate patterns, brightly lit, magical atmosphere.'\n*   **Emphasize patterns:** 'The gift is covered in vibrant, detailed patterns. The patterns are the main focus of the image.'\n*   **Remove ambiguity:** 'No books or bookshelves visible.'\n*   **Reinforce negative constraints:** 'No text, letters, numbers, signatures, watermarks, people, faces, or logos.'"
+    },
+    "k36": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 172,
+      "image_sha256": "1a10e82bd3a7698f5946e20675694e10e7ff4d7d1af398c5b75764acdcae3814",
+      "reasons": [
+        "The image shows a cozy bedroom scene, but neither a 'gift' nor 'filament' is present. The prompt specifically requires these to be the main subject of the image.",
+        "There are books with visible spines that appear to have lettering on them, which violates the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly focus on a gift and filament. For example: 'A brightly lit image of a beautifully wrapped gift with a glowing filament inside, set against a dark background. Focus on the gift and filament as the main subject. No people, text, watermarks, or logos.'  Also, specify a simpler background to avoid the generation of books with lettering."
+    },
+    "k37": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 142,
+      "image_sha256": "2d23d609f49f037ccb0cae0cf4d1ba4c315ed40f486870d556c2dd5890c80765",
+      "reasons": [
+        "The stable playset and binoculars are missing from the image.",
+        "The gifts are not clearly present as the main subject of the image, the telescope is the main focus."
+      ],
+      "fix": "Revise the prompt to explicitly state the gifts (telescope, guitar, binoculars, stable playset) should be the *primary* focus and arranged to be the most visually prominent elements. Specifically add 'binoculars' and 'stable playset' to the prompt.  Consider adding 'arranged as gifts' or 'gift arrangement' to emphasize the purpose of the items."
+    },
+    "k38": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 137,
+      "image_sha256": "a1a03bf6b6231be3dc631303905250954aa7f2eb86551dddd3346859c41f9495",
+      "reasons": [
+        "The sewing kit is missing.",
+        "The star chart is missing.",
+        "There are letters on the bed and on the books.",
+        "There are numbers on the laptop screen.",
+        "The gift is not clearly present as the main subject of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state the need for a sewing kit and a star chart. Add 'no letters' and 'no numbers' to the 'must not show' list. Emphasize that the gift should be the focal point of the image."
+    },
+    "k39": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 228,
+      "image_sha256": "9fcf2a978e83d3f0f335bdfe6e57260173f47c3d4d3444defd8633dc9e87076c",
+      "reasons": [
+        "The image contains a person and a face, which are explicitly prohibited in the 'Must not show' section.",
+        "While a ballet outfit is present, the other requested items (gift, crafts, video games, sports equipment) are not clearly present as main subjects. They are small and scattered, not emphasized.",
+        "There is text present in the image ('IE')."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, no faces, no text'. Also, emphasize the need for the gift, crafts, video games, and sports equipment to be prominent and clearly visible, perhaps by suggesting they are arranged around the main subject or are larger in scale. For example: 'A vibrant illustration of a child's bedroom filled with a gift, various crafts, a ballet outfit, video games, and sports equipment. The items should be the main focus of the image. No people, no faces, no text, no signatures, no watermarks, no logos.' "
+    },
+    "k40": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 150,
+      "image_sha256": "5a6d951aad65071cc8dd96cd862e64b3857c11c98c9f9afc891fe0e3627822b3",
+      "reasons": [
+        "There are letters and numbers on some of the building blocks.",
+        "There are pictures on the walls that could be interpreted as logos or text."
+      ],
+      "fix": "Revise the prompt to specifically exclude any markings on the building blocks and to ensure the walls are plain or have abstract patterns without recognizable imagery.  For example: 'Building blocks, a tall tower of colorful building blocks, no text or numbers on the blocks, plain walls, warm lighting, cozy room.'"
+    },
+    "k41": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 215,
+      "image_sha256": "89b9814f6951bc9b7014de4c46e6b121faf1dafbbaf561f278799bc3dcbc0d88",
+      "reasons": [
+        "The image shows a cluttered room, but the specific gifts requested (Magic kit, Video games, tech gadgets, flying toys) are not clearly present as the *main subject*. They are scattered amongst many other items and don't stand out.",
+        "There are visible letters and numbers on the items on the shelves and on the bed.",
+        "The image shows a room, not the gifts themselves as the main focus."
+      ],
+      "fix": "Revise the prompt to specifically request a focused composition on the gifts.  For example: 'A vibrant illustration showcasing a Magic kit, Video games, tech gadgets, and flying toys as the main subject. The gifts should be prominently displayed, perhaps arranged on a table or floor.  Avoid any background clutter. No people, faces, signatures, watermarks, letters, numbers, text, or logos.'  Also, explicitly state 'no letters or numbers' in the prompt."
+    },
+    "k42": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 128,
+      "image_sha256": "098dfdada1a2044a31966458ac22b7a2f1dee670527224293623e36c7c3c5a4b",
+      "reasons": [
+        "The image shows a person/face.",
+        "The image does not show a tent or a sewing kit.",
+        "The gift is not clearly present as the main subject of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, no faces'. Add 'a tent' and 'a sewing kit' to the 'must show' list. Emphasize that the gift, ballet outfit, puzzles, tent and sewing kit should be the main focus of the image."
+    },
+    "k43": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 302,
+      "image_sha256": "aed343d924eec6ebffb86cdd075ba6542dd8ab1f19b240d22d2066c9d7789352",
+      "reasons": [
+        "The 'gift' is not clearly visible as a main subject. It's implied by the open book with a jewel, but it's not a distinct gift item.",
+        "The 'music player' is present, but it's a keyboard, not a typical 'music player' like headphones or a portable device.",
+        "The 'design software' is not shown. There's a computer, but no indication of design software being used or displayed.",
+        "There are stars that could be interpreted as numbers."
+      ],
+      "fix": "Revise the prompt to be more specific. For example:\n\n'A brightly lit child's bedroom. The main focus is a beautifully wrapped gift box on the bed. A sparkling tiara floats above an open storybook. A modern music player with headphones sits on the nightstand. Several flying toys (a small airplane and a stuffed animal) are visible near the window. A computer screen displays a design software interface with colorful graphics. The room is decorated with whimsical elements. No people, faces, text, signatures, watermarks, or logos.'\n\nAlso, explicitly state 'no numbers' in the 'must not show' section."
+    },
+    "k44": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 258,
+      "image_sha256": "e2be4e0e4f51b9c10d0a11aa5fa65a4273110fbc4a3eb4d3b48ca95efdebf762",
+      "reasons": [
+        "The image shows a person (a child's back and legs), which is explicitly forbidden in the 'Must not show' section.",
+        "The image shows letters and numbers on the open book on the floor.",
+        "The image shows a banner with shapes that could be interpreted as letters or symbols.",
+        "The 'gift' is not clearly defined or present as a main subject. It's a cluttered room with many items, and no single item stands out as 'the gift'.",
+        "The dollhouse is present but small and not a main subject.",
+        "The art set is present but small and not a main subject."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures, no people, no body parts'. Add 'no banners, no symbols'. Emphasize the need for a clear focal point: 'a brightly lit gift, a large dollhouse, dance shoes, and an art set are the main subjects, arranged to draw the eye'.  Specify the gift type (e.g., 'a large, wrapped present').  Request a simpler background to avoid clutter and ensure the main subjects are prominent."
+    },
+    "k45": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 193,
+      "image_sha256": "2ddddbf1dfbfcd899cd5d17a39a0c348c70551c853ad10be58b1fc8b9244fce6",
+      "reasons": [
+        "The 'gift' is not clearly defined or prominent as a main subject. It's vague what constitutes the gift.",
+        "The tea set is present, but not clearly present as a main subject.",
+        "Board games are present, but not clearly present as a main subject."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift (e.g., 'a beautifully wrapped present'). Emphasize the importance of the gift, tea set, and board games being *central* to the image, not just background elements.  Add 'prominently displayed' before each of the 'must show' items. For example: 'Must show: the prominently displayed gift, prominently displayed tiara, prominently displayed tea set, prominently displayed Board games, clearly present as the main subject of the image.' "
+    },
+    "k46": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 175,
+      "image_sha256": "c316ecf4e15d19be001ce9adda82c6f5289936c669edb6bb6db5a233f2339887",
+      "reasons": [
+        "The gift is not shown.",
+        "While a princess dress is present, it's not the clear main subject - the lighting and room are equally prominent.",
+        "There are letters/numbers on the spines of the books."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the gift as a central element and to de-emphasize the background. Add 'no text' to the 'must not show' list. For example: 'A beautifully illustrated image of a golden princess dress and a brightly wrapped gift, the main focus of the image. The dress is illuminated by warm light. Detailed background of a cozy bedroom. No signatures, watermarks, letters, numbers, text, people, faces, or logos.' "
+    },
+    "k47": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 165,
+      "image_sha256": "f89a9db8c0f25ade95e859bec1b3faf45f321c3f45c30a5fb01de281ff2770bd",
+      "reasons": [
+        "The image shows a person, specifically a child jumping with the rope. The brief specifically states 'Must not show: people, faces'.",
+        "There are pictures on the wall that appear to have images that could be interpreted as logos or contain lettering.",
+        "The gift is not clearly present as the main subject of the image. The jump rope and the child are the main focus."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, children, or figures' and to emphasize the gift as the central focus. Add 'no artwork on walls' to avoid potential logo/lettering issues.  Consider adding details to the gift to make it more prominent."
+    },
+    "k48": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 94,
+      "image_sha256": "c4a5557c1f296dac73d20e46ee36a7715709f89a30156ce94dfad37a3d857b66",
+      "reasons": [
+        "The image shows a person/face.",
+        "The image shows letters/numbers/text."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people', 'no faces', 'no text', 'no letters', and 'no numbers'. Also, emphasize the hula hoop as the *only* subject."
+    },
+    "k49": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 231,
+      "image_sha256": "bcb05e028eb22e037e6e0f62b7c12aec83ac491b716da096241a7e7bbba87e8f",
+      "reasons": [
+        "The image does not show a tackle box or tracks.",
+        "The 'gift' is ambiguous - it's unclear what the small object on the windowsill is meant to be.",
+        "The sleeping bag is present, but it's not the main subject of the image. It's overshadowed by the room and window.",
+        "The image is very detailed and stylized, which makes it harder to focus on the required elements."
+      ],
+      "fix": "Revise the prompt to be more specific and emphasize the required elements. For example:\n\n'A cozy interior scene. The main focus is a rolled-up orange sleeping bag on a rug. Next to it is a vintage tackle box. A small, wrapped gift sits on a windowsill with a view of snowy trees. Animal tracks are visible in the snow outside the window. Illustration, warm lighting, detailed.'\n\nAlso, consider adding 'main subject' or 'prominent' to the descriptions of the required items to reinforce their importance."
+    },
+    "k50": {
+      "label": "g2",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 161,
+      "image_sha256": "40ed741922a211ab5067cc5b26a4af87edcc7687f1535b7b59ce480c4e155f1d",
+      "reasons": [
+        "The 'gift' is not clearly defined or visible. It's unclear what the gift *is* within the scene.",
+        "While there are patterns, they aren't the main focus of the image as requested.",
+        "There are numbers on the Karaoke machine.",
+        "There is text on the Karaoke machine."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example, 'a brightly wrapped present'. Emphasize the importance of patterns in the prompt, such as 'prominent, colorful patterns on the sleeping bag and surrounding decor'. Add 'no numbers' and 'no text' to the 'must not show' list."
+    },
+    "k51": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 150,
+      "image_sha256": "169e9e36428f424a20e86f7b2cd46ded5d34a519fc58c09a48f4e0e4dddd62bb",
+      "reasons": [
+        "The prompt requests a microphone, which is not present in the image.",
+        "The prompt requests 'the gift' to be present, but it is unclear what constitutes 'the gift' in this context. It could be interpreted as the telescope, but it's ambiguous.",
+        "There are pictures on the wall that could be interpreted as containing letters or numbers."
+      ],
+      "fix": "Revise the prompt to explicitly state the desired gift (e.g., 'a wrapped present'). Add 'a microphone' to the prompt. Add 'no artwork on walls' to the 'must not show' section."
+    },
+    "k52": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 87,
+      "image_sha256": "46dddf3b282074b5e6120c71f3d75fb5e6d76b55acd76e70943ded36db275b5f",
+      "reasons": [
+        "The sleeping bag and comic books are missing.",
+        "There are visible letters and numbers on the spines of the books."
+      ],
+      "fix": "Revise the prompt to explicitly state 'include a sleeping bag and comic books' and 'books should not have readable titles or text on their spines'."
+    },
+    "k53": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 166,
+      "image_sha256": "500b3133a55d60de17f836e80cd65a082ae0cb9a6c9aaf60f2bf3dbf8a2c3106",
+      "reasons": [
+        "The image does not clearly show a 'gift' as the main subject. It shows a room with various craft supplies, but nothing specifically presented *as* a gift.",
+        "Board games are not visible.",
+        "Jewelry making kit is present, but not clearly present as the main subject.",
+        "There are what appear to be letters on the open book."
+      ],
+      "fix": "Revise the prompt to specifically request a gift prominently displayed, such as a wrapped present on the window seat. Add 'board games' to the prompt. Emphasize that the gift should be the focal point of the image. Add 'ensure no letters or writing are visible in the image'."
+    },
+    "k54": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 198,
+      "image_sha256": "4981605ae532a4452442b1f2b003aa49d9a8e466607d888ab3773e90634d2bc4",
+      "reasons": [
+        "There is text visible on the window curtain ('MOP-1').",
+        "The 'gift' is not clearly defined or present as a main subject. It's unclear what the gift is supposed to be.",
+        "While space toys are present, they are not as prominent as the microscope and don't feel like a main subject alongside it."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no text' and to emphasize the gift as a key element. For example: 'A brightly lit room with a microscope as the central focus, alongside a clearly visible gift (e.g., a space-themed model kit) and various space toys. No text, signatures, watermarks, letters, numbers, people, faces, or logos.'  Also, specify the type of gift to ensure it's clearly depicted."
+    },
+    "k55": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 173,
+      "image_sha256": "266d6fa51daded955d9ff409ba402efa0d1db912d43bf5704582d0ed90e7ae6a",
+      "reasons": [
+        "The prompt asks for 'the gift' to be shown, but it's not clear what the gift is in the image. The unicorn *could* be the gift, but that's ambiguous. There are pictures on the wall, which could be interpreted as text/letters depending on the content.",
+        "While there are no obvious signatures or watermarks, the books on the shelf *could* have titles that contain letters/text."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example, 'a unicorn toy as a gift on a bed'. Also, add 'no books' or 'no readable text' to the 'must not show' list to avoid ambiguity."
+    },
+    "k56": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 163,
+      "image_sha256": "1a7b7544f3cf9671f5fb99e7eb9ddb253662f015810f764bbdf194eb62a5b0ca",
+      "reasons": [
+        "The 'gift' is not clearly shown. While there's a book open, it doesn't read as a gift. It needs to be more obviously a present (e.g., wrapped, with a ribbon).",
+        "There are visible letters/numbers on the spines of the books on the shelves."
+      ],
+      "fix": "Revise the prompt to specifically request a wrapped gift (e.g., 'a brightly wrapped gift box') and to ensure the books on the shelves have blank spines or are otherwise devoid of text.  Also, emphasize the dinosaur as the *main* subject, perhaps by adding 'close-up' or 'focused on the dinosaur'."
+    },
+    "k57": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 148,
+      "image_sha256": "78f4618837b18512c05a9e9ab99b9c80d60c8a0f0fca0c388282d9711b568cd3",
+      "reasons": [
+        "The 'gift' is not clearly defined or present as a main subject. It's unclear what the gift is supposed to be.",
+        "There are framed pictures on the wall which could be interpreted as containing elements that resemble letters or numbers.",
+        "There is a number '10' on the RC helicopter."
+      ],
+      "fix": "Revise the prompt to specifically define the 'gift' (e.g., 'a brightly wrapped present').  Add 'no framed art' to the 'must not show' list. Add 'no numbers' to the 'must not show' list."
+    },
+    "k58": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 230,
+      "image_sha256": "7c544894ff9cd69a45988147b8101e003a6d835dd20181345115883fbfcdad3a",
+      "reasons": [
+        "The prompt asks for 'the gift' to be clearly present as the main subject, but the image focuses on a child roller skating. While there *is* a hula hoop and a gift box visible, they are not the main focus.",
+        "The prompt asks for 'tools' to be clearly present, but they are not visible in the image.",
+        "The image shows a person (back of a child) and a face (back of a child's head), which the prompt specifically states 'Must not show'."
+      ],
+      "fix": "Revise the prompt to emphasize the gift and tools as the central elements. For example: 'A brightly lit illustration featuring a new pair of roller skates and a toolbox as the main subject, surrounded by patterns and a hula hoop. The scene is a child's bedroom. No people, faces, signatures, watermarks, letters, numbers, text, or logos.'  Also, explicitly state that no part of a person should be visible."
+    },
+    "k59": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 85,
+      "image_sha256": "4a34ae476c1823e2f5c6ebc1dbfe555833062a177533cc61537c5c1806949021",
+      "reasons": [
+        "The gift and hula hoop are missing.",
+        "A face is visible."
+      ],
+      "fix": "Revise the prompt to explicitly include 'a gift' and 'a hula hoop' in the scene. Add 'no faces' to the 'must not show' list."
+    },
+    "k60": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 201,
+      "image_sha256": "042c78ac638613b6304a31a046bc68630841f242c6105e22c638bd28c4c9038a",
+      "reasons": [
+        "The 'gift' and 'filament' are missing from the image. The drone is present, but it's not the only main subject as requested.",
+        "There are books with visible spines that *look* like they could contain lettering, though it's not definitively readable. It's a risk."
+      ],
+      "fix": "Revise the prompt to explicitly include the gift and filament, and specify their placement in the scene. For example: 'A drone hovering over a bed in a cozy room. A brightly wrapped gift sits on the bed, and a spool of 3D printer filament is nearby. Bookshelves line the walls. Warm lighting. No people, faces, text, logos, signatures, or watermarks.'  Also, consider adding 'plain book spines' or 'books with blank spines' to avoid any potential lettering."
+    },
+    "k61": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 142,
+      "image_sha256": "fdd84ead7eda15b176a2f74fe9d23f640fd4d9d778939a2ccb89390015205527",
+      "reasons": [
+        "The 'fishing guide' and 'dolls' are missing from the image.",
+        "There are letters/numbers on the book in the bed.",
+        "There is a face on the stuffed animal in the bed."
+      ],
+      "fix": "Revise the prompt to explicitly state the need for a fishing guide and dolls to be present. Add 'no letters, no numbers, no faces' to the 'must not show' list.  Consider adding 'a fishing guide lying on the floor' and 'dolls on the shelves' to the prompt to ensure inclusion."
+    },
+    "k62": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 135,
+      "image_sha256": "48b73871d6d8e4f542dc6c65fbdd1831c1b62230c0ed919e66f1052c583ffbdf",
+      "reasons": [
+        "The image shows a person (back of a child) and a face (back of the child's head).",
+        "There are letters and numbers on the paper on the bed.",
+        "There are letters and numbers on the artwork on the wall."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people', 'no faces', and 'no text/letters/numbers on any surfaces'.  Consider adding 'abstract background' to further discourage the AI from adding details that could be interpreted as text."
+    },
+    "k63": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 190,
+      "image_sha256": "f003c03caacc60885b5ca8e7fab987be4f0a2c31e211d158c7736d80a3b6ee3e",
+      "reasons": [
+        "There are musical notes floating near the window, which could be interpreted as 'text'.",
+        "There are books with spines that *could* be interpreted as having lettering, though it's not clear.",
+        "There is a gift present, but it is not the main subject of the image. The musical instruments are present, but not clearly the main subject. The image feels more like a cozy room *with* instruments, rather than being *about* the instruments."
+      ],
+      "fix": "Revise the prompt to emphasize the instruments as the primary focus. Specifically request a close-up or a composition where the instruments dominate the frame. Add 'no books' to the 'must not show' list. Explicitly state 'no musical notes' to the 'must not show' list."
+    },
+    "k64": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 113,
+      "image_sha256": "42de722272e3762528a937ae608523a82e2dde7a5b8e36187d78e509a5b2a51f",
+      "reasons": [
+        "There is a book with visible pages, which could be interpreted as 'letters' or 'text' despite being an illustration.",
+        "There are some items on the bookshelf that could be interpreted as logos or symbols."
+      ],
+      "fix": "Refine the prompt to specifically exclude books with visible text or illustrations on their pages. Also, specify that all items on the bookshelf should be generic and avoid any recognizable branding or logos."
+    },
+    "k65": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 142,
+      "image_sha256": "c0cbca0c8e35f30cca5d58d30300c26244f0b2e800a351c144841a21bb588810",
+      "reasons": [
+        "The scrapbook is missing.",
+        "The gifts are not clearly the main subject of the image, the room is too detailed and distracting.",
+        "There are visible details on the spines of the books that could be interpreted as letters/text."
+      ],
+      "fix": "Revise the prompt to emphasize the gifts as the primary focus. Specifically request a close-up or a composition where the gifts are larger and more prominent. Add 'scrapbook' to the prompt.  Also, add 'no text on book spines' to the 'must not show' list."
+    },
+    "k66": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 139,
+      "image_sha256": "bb6370a636fe9d8755ee6cba8aeffa18490463381486ecdcc371e19ba88df06a",
+      "reasons": [
+        "The image shows letters and numbers on posters and book spines.",
+        "The image shows faces on the dolls in the bed.",
+        "The image does not clearly present the gift, dollhouse, and dolls as the *main* subject. The room is the focus, and the items are secondary."
+      ],
+      "fix": "Revise the prompt to emphasize the gift, dollhouse, and dolls as the primary focus. Specifically request that all text (letters, numbers) be absent from the image. Also, specify that the dolls should not have visible faces."
+    },
+    "k67": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 211,
+      "image_sha256": "446bc0118249ac347978db5d5daa950582b2c648259301f86a8047fced8d424b",
+      "reasons": [
+        "The dolls are not clearly present as the main subject of the image. They are small and somewhat hidden amongst other objects.",
+        "There are numbers on the easel.",
+        "The gift is not clearly defined. It's unclear what the 'gift' is supposed to be."
+      ],
+      "fix": "Revise the prompt to emphasize the dolls as the primary focus. Specifically request that the dolls are large, prominent, and central to the composition. Add 'no numbers' to the 'must not show' list. Clarify what the gift is (e.g., 'a wrapped present'). For example: 'A brightly lit children's room with a large collection of dolls as the main subject. Also include a chess set, an easel with a painting, roller skates, and a wrapped gift. No signatures, watermarks, letters, numbers, text, people, faces, or logos.' "
+    },
+    "k68": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 118,
+      "image_sha256": "144bc51d11352ac981d839daea4b5e0f4b1ddd118ae5e2113c4a58fafc7ac427",
+      "reasons": [
+        "The gift, racing track, and paint set are missing.",
+        "There appears to be some text on the spines of the books."
+      ],
+      "fix": "Revise the prompt to explicitly include 'a gift (wrapped box)', 'a racing track (toy or model)', and 'a paint set (with paints and brushes)' as prominent elements in the scene. Add 'no text on book spines' to the 'must not show' list."
+    },
+    "k69": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 115,
+      "image_sha256": "cd364b9a020997edba6831f34f45b60adf90dd863e69f56fdb4758a3870a7cdc",
+      "reasons": [
+        "The image shows a Lego minifigure, but not a Lego *set*. A set implies multiple pieces built into something. Also, there is no princess dress visible.",
+        "The image shows a face."
+      ],
+      "fix": "Revise the prompt to specifically request a built Lego set (e.g., 'a completed Lego castle') and a princess dress. Add 'no faces' to the 'must not show' list."
+    },
+    "k70": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 229,
+      "image_sha256": "87562253a6557f4fb833ffc7902cd4f9b769c5c434890d3411fb9d991bd6f3dc",
+      "reasons": [
+        "The gift is not clearly present as the main subject of the image. It's obscured and doesn't stand out.",
+        "Dinosaurs are present, but very small and not clearly present as the main subject.",
+        "There is a face visible in the sleeping child.",
+        "There are letters and numbers visible on the star chart."
+      ],
+      "fix": "Revise the prompt to emphasize the gift and dinosaurs as the primary focus. Specifically request that the child's face is not visible. Request a star chart without any numbers or letters.  For example: 'A cozy child's bedroom at night, illuminated by a warm glow. The main focus is a large, detailed star chart on the wall, with a prominent gift (specify gift type) and several toy dinosaurs scattered around. A child is sleeping under a blanket, but their face is obscured. A dollhouse and sleeping bag are also visible. No people, faces, signatures, watermarks, letters, numbers, or logos.' "
+    },
+    "k71": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 97,
+      "image_sha256": "b4db7a18a137526861ff563a9e905be12de5cfcbc0b9418f18acaf6a989b4958",
+      "reasons": [
+        "The sewing kit is missing.",
+        "The patterns are not clearly visible as a main subject.",
+        "There are letters and numbers on the spines of the books."
+      ],
+      "fix": "Revise the prompt to explicitly request a sewing kit and clearly visible patterns. Add 'no letters, no numbers' to the 'must not show' list."
+    },
+    "k72": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 187,
+      "image_sha256": "a172e26b2b19e69b552b277117be87d43242320c06c3fdf6f262e2e56d39f137",
+      "reasons": [
+        "The image shows a sewing machine, which is a part of a sewing kit, but doesn't clearly show a complete sewing kit with all its components (needles, thread, scissors, etc.).",
+        "Headphones are missing.",
+        "Fabric is present, but not clearly emphasized as a main subject.",
+        "There are some markings on the bag that could be interpreted as letters or symbols."
+      ],
+      "fix": "Revise the prompt to specifically request a complete sewing kit (with needles, thread, scissors, etc.) alongside the sewing machine, headphones, and fabric. Emphasize that the sewing kit, fabric, and headphones should be clearly visible and equally prominent as the sewing machine. Add 'no letters, no numbers, no symbols' to the 'must not show' list."
+    },
+    "k73": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 232,
+      "image_sha256": "d59190a893cd2ff4b3950e2dec66094fb39126c230d73e538545b397bce6b81b",
+      "reasons": [
+        "The prompt asks for 'tech gadgets' which are not present in the image. The image focuses on a tiara and books, with some small devices on the shelves, but these are not prominent or clearly 'tech gadgets'.",
+        "The prompt asks for 'the gift' which is not clearly defined or present. The tiara could be interpreted as a gift, but it's not explicitly shown *as* a gift.",
+        "There are some symbols on the books that could be interpreted as letters or numbers, though they are small."
+      ],
+      "fix": "Revise the prompt to be more specific about the tech gadgets and the gift. For example: 'A beautifully lit room with a tiara resting on an open book, surrounded by tech gadgets like a tablet, headphones, and a smartwatch. The tiara is presented as a gift, perhaps with a ribbon. Ensure no text, people, or logos are visible.'  Also, specify that the symbols on the books should not be present."
+    },
+    "k74": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 95,
+      "image_sha256": "f9794333e2a62884f80f3f8d5349dfae79d217c24f2017e49d8790c29178ffe1",
+      "reasons": [
+        "The gift and fairy wand are missing.",
+        "There are letters on the spines of the books."
+      ],
+      "fix": "Revise the prompt to explicitly include 'a gift' and 'a fairy wand' as prominent elements. Add 'no letters' or 'no text on books' to the 'must not show' list."
+    },
+    "k75": {
+      "label": "g3",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 233,
+      "image_sha256": "cb8a0434b10ea5afc1307016086de506627737a3b4b81ddd71061f16c0401b34",
+      "reasons": [
+        "There is a person present in the image, specifically a child.",
+        "There are numbers on the bedspread.",
+        "There are pictures on the wall that could be considered art with potential signatures or markings.",
+        "The 'gift' and 'fishing guide' are not clearly present. While there's a fishing rod, it's not the main focus and there's no visible gift or guide."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people', 'no numbers', 'no artwork on walls', and to emphasize the fishing rod and gift as the central focus. Add details about the gift and fishing guide to ensure they are included. For example: 'A beautifully illustrated image of a fishing rod and a wrapped gift, with a fishing guide book nearby. The scene is a cozy room with a large window. No people, faces, signatures, watermarks, letters, numbers, text, or logos.'  Consider adding 'close-up shot' to emphasize the fishing rod and gift."
+    },
+    "k76": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 252,
+      "image_sha256": "e53a7fa69fd355576f1a340c2d4eb3144fd8c21d0329f2eec35a6d31c226d53a",
+      "reasons": [
+        "The prompt asks for a 'gift', 'paint set', and 'art set' to be clearly present as the main subject. While there's a microphone and some art supplies visible, the 'gift' is not apparent, and the 'paint set' and 'art set' are not prominent enough to be considered main subjects. The image focuses heavily on the microphone and the room itself, rather than the requested items.",
+        "There are shapes on the wall that could be interpreted as letters or numbers, though they are abstract."
+      ],
+      "fix": "Revise the prompt to emphasize the gift, paint set, and art set as the *primary* focus of the image. Be more specific about the type of gift and art set. For example: 'A brightly lit illustration of a wrapped gift box, a full paint set with tubes and brushes, and a comprehensive art set with colored pencils and drawing tools, all prominently displayed. A vintage microphone is also present, but secondary to the gift and art supplies.' Also, add 'no shapes resembling letters or numbers' to the 'Must not show' list."
+    },
+    "k77": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 205,
+      "image_sha256": "cfc589f4ec6d59f0c28a492dcf32e2fa7a59eb9fdb0e1df992a11e5c2f57ab10",
+      "reasons": [
+        "The image contains letters and numbers on the papers and screens, violating the 'Must not show' rule.",
+        "While tech gadgets are present, the 'coding kit' isn't clearly the main subject. It's lost within a very cluttered scene.",
+        "The image is very busy and doesn't focus on the gift/coding kit as the main subject."
+      ],
+      "fix": "Revise the prompt to specifically request a focused shot of a coding kit/tech gift, and explicitly state 'no text, numbers, or legible writing of any kind'.  Also, add 'simple background' or 'minimal clutter' to help focus attention on the gift.  For example: 'A brightly lit image of a coding kit, including a Raspberry Pi, wires, and a breadboard, presented as a gift. Simple background, no text, numbers, or logos.' "
+    },
+    "k78": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 118,
+      "image_sha256": "9ecdcc081862771b1ea29379700d7e29cb3fe9444d0caf514a7a1def410f7ff2",
+      "reasons": [
+        "The coding kit is missing.",
+        "The space toys are not clearly present as the main subject.",
+        "The drawing supplies are not clearly present as the main subject."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the inclusion of a coding kit, more prominent space toys, and more visible drawing supplies. Consider adding details like a robot, a circuit board, a rocket, crayons, or a sketchbook to ensure these elements are clearly depicted."
+    },
+    "k79": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 133,
+      "image_sha256": "11112ac309b9eff4338d56dd9f5579eff94bd70116d78233c529367ffb3cde92",
+      "reasons": [
+        "There are books with visible spines that appear to have lettering on them.",
+        "There are framed pictures on the wall that appear to have images and potentially text.",
+        "There is a small object on the bookshelf that appears to have lettering on it."
+      ],
+      "fix": "Refine the prompt to specifically exclude any visible text or lettering on objects within the image. Add 'no text', 'no lettering', 'no writing' to the 'Must not show' list. Also, specify that the books should have blank spines."
+    },
+    "k80": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 144,
+      "image_sha256": "5e2e4e3e98f864ae43fbbd899d6d05a09642c6a6b7b419ab3924570fce63dbc4",
+      "reasons": [
+        "The image shows a person (a child) and a face, which are explicitly prohibited in the 'Must not show' section.",
+        "The image does not show a trampoline.",
+        "There is text on the wall behind the child.",
+        "The gift is not clearly present as the main subject of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, no faces, no text'. Add 'a trampoline' to the prompt. Emphasize that the gift (books, skateboard, and trampoline) should be the central focus of the image."
+    },
+    "k81": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 181,
+      "image_sha256": "0f247ecf1dfe5be959b25f64a740b90701fcf8046591bf3b39148464ca7fb4ce",
+      "reasons": [
+        "The image contains a person (a child) with a visible face, which is explicitly prohibited in the 'Must not show' section.",
+        "The 'gift' is not clearly present as a main subject. It's implied by the scene, but not a distinct, focused element.",
+        "There are letters and numbers on the books and posters in the background."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no characters, no people, no faces'.  Add 'a clearly visible wrapped gift' to the 'Must show' list. Add 'no writing, no text on any objects' to the 'Must not show' list.  Consider adding 'focus on the trampoline, headphones, and speakers' to emphasize their importance."
+    },
+    "k82": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 104,
+      "image_sha256": "9d65d880f00bdf20cf2f78add97265f9c6e504626f95f8ddba90a814ebb69863",
+      "reasons": [
+        "There are pictures on the wall, which appear to contain letters and numbers.",
+        "There are books on the shelves with visible text on the spines."
+      ],
+      "fix": "Revise the prompt to specifically exclude any artwork on the walls and to ensure book spines are blurred or illegible. Add 'blurred book spines' and 'no artwork on walls' to the negative prompt."
+    },
+    "k83": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 188,
+      "image_sha256": "f1a0a3cdf75d01c3eed1c9a104a617abb4a148ce63bd19bf54f4860973f76f6a",
+      "reasons": [
+        "The image does not show sports equipment or tracks.",
+        "The gift is not clearly present as the main subject of the image. It's a cluttered scene with many items, and the 'gift' aspect isn't emphasized.",
+        "There are books with visible spines that appear to have lettering on them."
+      ],
+      "fix": "Revise the prompt to specifically request 'sports equipment' (e.g., a basketball, soccer ball, or baseball glove) and 'tracks' (e.g., running tracks, toy train tracks) to be included in the scene. Emphasize that the jewelry making kit should be the focal point, perhaps by having it prominently displayed on the desk or in the foreground. Add 'no lettering on books' to the 'must not show' list."
+    },
+    "k84": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 156,
+      "image_sha256": "c5f6b30d14cc415e3af5b86253a2335e7e14de27d98c28dcc7ec9d33c7129ad9",
+      "reasons": [
+        "The brief asks for 'the gift' to be present, but it is not clear what the gift is in this image. It only shows an easel.",
+        "There are paintings on the wall that appear to have figures in them, which could be interpreted as 'faces' and therefore violate the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly include a gift alongside the easel. For example: 'An easel with a wrapped gift placed in front of it, as the main subject of the image.' Also, specify that the paintings on the wall should be abstract or landscapes to avoid any potential faces."
+    },
+    "k85": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 213,
+      "image_sha256": "e2dd309eb584f8bdeeb6da4c460c1f7ddf2de3f5c7039743a9293a353fcd1837",
+      "reasons": [
+        "There are multiple pictures on the wall, which could be interpreted as art with potential text or signatures.",
+        "There is a basketball court painted on the floor, which is not part of the brief.",
+        "The 'gift' is not clearly present. The prompt asks for 'the gift' to be the main subject, but it's unclear what the gift is in this image. Is it the basketball? If so, it needs to be more prominent.",
+        "There are objects on the bookshelves that could be interpreted as logos or have text on them."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example, 'a brightly wrapped gift box with a basketball inside, prominently displayed in a warmly lit room'. Also, add 'no artwork on walls' and 'no markings on objects' to the 'must not show' list. Remove the basketball court from the prompt."
+    },
+    "k86": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 182,
+      "image_sha256": "0e7869d0a345896f21b321e5e3eddb752f37b4c06cfbef9dd3f562fe2264e8d7",
+      "reasons": [
+        "The gift is not clearly present. While there's a glowing object near the bed, it's not distinct enough to be considered 'the gift' as the main subject alongside the star chart.",
+        "There are symbols and markings on the pictures on the wall that could be interpreted as letters or numbers."
+      ],
+      "fix": "Revise the prompt to explicitly state the gift's appearance (e.g., 'a glowing orb', 'a wrapped present', 'a small telescope'). Also, add 'no symbols' or 'no markings' to the 'must not show' list to avoid ambiguity with the wall art."
+    },
+    "k87": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 106,
+      "image_sha256": "b8308e07ca18af6b754b5ac27307989a8a36d5136c08f0d70186279c7ec5ef06",
+      "reasons": [
+        "There are letters and numbers visible on the books on the shelves and on the open book on the desk.",
+        "There are logos visible on the books on the shelves."
+      ],
+      "fix": "Revise the prompt to specifically exclude any text or logos from appearing on objects within the image. For example, add 'no text on books' or 'no logos' to the negative prompt."
+    },
+    "k88": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 148,
+      "image_sha256": "d54077f1cb47c70f6b90e7aaef11d047259decf51226cd584160366eb62ba871",
+      "reasons": [
+        "The 'gift' is not clearly defined or present as a main subject. While there's a package on the bed, it's not emphasized as a gift. The puzzles are present, but not the *main* subject. The room and window are dominating the image.",
+        "There are numbers on the puzzle pieces."
+      ],
+      "fix": "Revise the prompt to emphasize the gift and puzzles as the primary focus. Specifically, ask for a close-up shot of a gift being opened with puzzles scattered around it. Add 'no numbers' to the 'must not show' list."
+    },
+    "k89": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 151,
+      "image_sha256": "7b485e22be1d9e91876a2370dbe7bbe19031f3d2a8504c78c2971375bcf427bd",
+      "reasons": [
+        "The image does not show a gift, fishing guide, or camping gear. It primarily focuses on audio equipment and a cozy room interior.",
+        "There are numbers on the radio.",
+        "The image is not focused on the main subject as requested."
+      ],
+      "fix": "Revise the prompt to specifically request a scene depicting a gift (perhaps a box or wrapped item), a fishing guide (book or rolled map), and camping gear (tent, backpack, lantern) as the central focus. Emphasize these items should be the main subject. Add 'no numbers' to the 'must not show' list."
+    },
+    "k90": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 196,
+      "image_sha256": "585fcaaeb8ec66874955d30ff02d9dfb17aabbe9672c30698883d1a87b80de00",
+      "reasons": [
+        "The image shows what appears to be text on the Karaoke machine.",
+        "Tracks are not clearly visible.",
+        "Musical instruments are present, but not as the main subject of the image. The Karaoke machine is the main subject, but other instruments should be more prominent.",
+        "The gift is not clearly defined. It's unclear what the 'gift' is supposed to be beyond the karaoke machine."
+      ],
+      "fix": "Revise the prompt to specifically request a variety of musical instruments alongside the karaoke machine, emphasizing their importance in the scene. Clarify what the 'gift' is (e.g., 'a room full of gifts including a karaoke machine, musical instruments, and a chess set'). Add 'no text' to the 'must not show' list. Request 'music tracks' or 'vinyl records' to be visible."
+    },
+    "k91": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 139,
+      "image_sha256": "76ddde698ab824256c93b6819d800be8d17d05b1155574f1acf3c7bb99d2f897",
+      "reasons": [
+        "The tent is not visible in the image.",
+        "There are books with letters on the spines."
+      ],
+      "fix": "Revise the prompt to explicitly include a tent in the scene and to specify that all text on objects (like book spines) should be absent. For example: 'A cozy interior scene featuring a chess set as the main subject, a gift box, and a small, colorful tent. The scene is lit by a window. No text, signatures, watermarks, people, faces, or logos should be present.' "
+    },
+    "k92": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 123,
+      "image_sha256": "e4f27ed206e0e4cb0955c0492dd5d59322c607852bc032cee8ba1e1e11358dca",
+      "reasons": [
+        "Dinosaurs are not clearly present as the main subject of the image. They are very small and almost hidden.",
+        "The gift is present, but not clearly defined as a focal point.",
+        "There are numbers on the star chart."
+      ],
+      "fix": "Revise the prompt to emphasize the dinosaurs as the main subject. Specifically request that they be large and prominent. Also, request that the star chart be free of numbers. Add 'large' to the gift description."
+    },
+    "k93": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 105,
+      "image_sha256": "bd177e7b7c2a7d16051c3dee9de8756eae81684e086eff35e6223ec4df5875e4",
+      "reasons": [
+        "The gift is not visible.",
+        "The playset is not visible.",
+        "There are images on the wall that could be interpreted as letters or numbers."
+      ],
+      "fix": "Revise the prompt to explicitly include a gift and a stable playset in the scene. Add 'no letters, no numbers, no images on the walls' to the 'Must not show' section."
+    },
+    "k94": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 168,
+      "image_sha256": "a92058c391f2ae494bbd2672dd1d9632c86dbdd4171ae34229a5ed52f638a88b",
+      "reasons": [
+        "The prompt asks for 'tech gadgets' which are not clearly visible. While there's a phone and what looks like a game console, it's not enough to fulfill the 'tech gadgets' requirement. The 'gift' is also not clearly defined or present as a main subject. It's implied by the scattered items, but not explicitly shown.",
+        "There is text on the book spines."
+      ],
+      "fix": "Revise the prompt to be more specific about the tech gadgets (e.g., 'a laptop, a smartphone, headphones') and the gift (e.g., 'a wrapped present'). Add 'no text' to the 'must not show' list."
+    },
+    "k95": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 225,
+      "image_sha256": "4eef11d303205ac0948e47a97bfd933fd2a4fe875ce28e4c1c83737720a68e9b",
+      "reasons": [
+        "The image shows a gift, but it's not clearly the main subject. The focus is more on the cozy room interior. Camping gear is present, but it's minimal (a rolled sleeping bag and a hatchet) and doesn't dominate the scene.",
+        "The image is very detailed and stylized, which is fine, but it doesn't prioritize the camping gear as the central focus as requested."
+      ],
+      "fix": "Revise the prompt to emphasize the camping gear as the primary subject.  Specifically, ask for a close-up or medium shot focusing on the gift and camping gear, and reduce the emphasis on the room's interior.  For example: 'A beautifully illustrated gift of camping gear, including a tent, backpack, and lantern, prominently displayed. Warm lighting, cozy atmosphere, but the camping gear should be the main focus. No people, text, or logos.'  You could also add 'detailed camping gear' to the prompt."
+    },
+    "k96": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 139,
+      "image_sha256": "eeba55117521e8f83f1ff21413b024ace09e87724faf47b4efd0f7f35546962c",
+      "reasons": [
+        "The gift is not a tackle box, it's a suitcase. The camera is missing. While books are present, they aren't the main subject, the suitcase is.",
+        "There are objects on the windowsill that could be mistaken for letters or numbers."
+      ],
+      "fix": "Revise the prompt to specifically request a tackle box as the gift, a camera clearly visible in the scene, and emphasize that the tackle box and camera should be the primary focus. Add 'no letters, no numbers' to the 'must not show' list."
+    },
+    "k97": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 225,
+      "image_sha256": "bf2e9b90b5a08c5005b01c1c8778c779cf38af5befbdcc24cd2d73a2130cd666",
+      "reasons": [
+        "The 'gift' is not clearly defined. While there are drawing supplies, it's not clear *what* the gift is. Is it the telescope? Is it the drawing supplies? It needs to be more explicit.",
+        "There appears to be writing/scribbles in the open book on the floor, which violates 'Must not show: letters, numbers, text'.",
+        "The paintings on the wall appear to have images that could be interpreted as letters or symbols, potentially violating 'Must not show: letters, numbers, text'."
+      ],
+      "fix": "Revise the prompt to explicitly state what the gift *is*. For example: 'A beautifully illustrated image of a telescope as a gift, alongside drawing supplies, clearly present as the main subject of the image.'  Add 'no writing, no scribbles' to the 'Must not show' list.  Also, specify 'no images resembling letters or symbols' to the 'Must not show' list."
+    },
+    "k98": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 150,
+      "image_sha256": "ab7de59609aae94ca618bfdeae6a48338324f964adc698ab4dec831904d1bcb6",
+      "reasons": [
+        "The image does not show the gift, crafts, or filament as the main subject. It depicts a cozy room with a chest, but these elements are not present or emphasized.",
+        "There are numbers on the chest."
+      ],
+      "fix": "Revise the prompt to specifically request a scene featuring a gift, crafts, and filament as the central focus. For example: 'A brightly lit workshop scene. The main focus is a beautifully wrapped gift surrounded by handmade crafts and spools of colorful filament. Warm lighting, detailed textures.' Also, add 'no numbers' to the 'must not show' list."
+    },
+    "k99": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 216,
+      "image_sha256": "65dc8ae95d069fb064d483734a63a189b3a190c08ba95812b29c578df45086ea",
+      "reasons": [
+        "The image contains objects that could be interpreted as letters or numbers on the spines of the books.",
+        "While video games are present, they are not clearly present as a main subject of the image. The train set is the dominant focus.",
+        "Science experiments are not clearly visible. There are some items that *could* be science experiment related, but they are not distinct or prominent enough."
+      ],
+      "fix": "Refine the prompt to specifically request that book spines are blank or without discernible characters. Emphasize the importance of video games and science experiments being equally prominent with the train set. For example: 'A cozy room filled with gifts: a detailed train set, a collection of modern video games, and various science experiment kits. The scene should be brightly lit and inviting. Book spines should be blank or without any visible text. No people, faces, signatures, watermarks, letters, numbers, text, or logos.' "
+    },
+    "k100": {
+      "label": "g4",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 142,
+      "image_sha256": "b691b7eb537802716d91db7e618669094878a956d08e2ce2a332ec77f0b117c3",
+      "reasons": [
+        "The Karaoke machine is missing.",
+        "The gift is not clearly present as a main subject. It's a small object on the nightstand and doesn't stand out.",
+        "There are some elements that look like letters/symbols on the items in the room."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the Karaoke machine and the gift as prominent elements. Add 'detailed' or 'prominent' before 'gift' and 'Karaoke machine'. Also, add 'no symbols, no writing' to the 'must not show' list."
+    },
+    "k101": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 226,
+      "image_sha256": "affeaf3515f7e84c614c3844d6967e4c0c8ebf455fdaefdb603bc16e271bbd28",
+      "reasons": [
+        "The 'gift' is not clearly defined or present as a main subject. It's unclear what the gift *is*. While there are objects, none stand out as a specific gift.",
+        "Board games are present, but not clearly as the main subject. They are small and blended into the scene.",
+        "There are multiple instances of what appear to be letters/numbers on the bedspread and on the boxes on the floor.",
+        "There are images on the walls that could be interpreted as logos or illustrations with elements resembling letters."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example, 'a brightly wrapped present' or 'a new toy car'. Emphasize the importance of the gift and board games being the *main* focus of the image. Add 'no illustrations, no patterns' to the 'must not show' list.  Specifically state 'no writing' to avoid the numbers/letters on the bedspread and boxes."
+    },
+    "k102": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 127,
+      "image_sha256": "87d420decabe72cabda0ada2ac4c0a4ab37da098a1699eb800d9cb1c2dcd58bb",
+      "reasons": [
+        "The image does not show a gift or tracks as the main subject. It depicts a cozy room with a bed and window, but lacks the specified elements.",
+        "There is text visible on the papers hanging on the wall and on the window sill."
+      ],
+      "fix": "Revise the prompt to explicitly request a gift and tracks as the central focus of the image. Add 'no text' to the 'must not show' list to reinforce the exclusion of letters, numbers, and words."
+    },
+    "k103": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 131,
+      "image_sha256": "3d3e0539cea5e12cd160f32b30ccb2a6de6096db6a6aefb74eed80cba64933c1",
+      "reasons": [
+        "The image shows what appears to be a chest, not a tackle box.",
+        "There are images on the spines of the books, which could be interpreted as letters or logos."
+      ],
+      "fix": "Revise the prompt to specifically request a 'tackle box' and to emphasize a lack of any imagery on the books. For example: 'A tackle box, the main subject of the image, illuminated in a cozy room with bookshelves. Bookshelves should have solid colored spines, no images or text.' "
+    },
+    "k104": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 265,
+      "image_sha256": "3c43e437924cfd4d6c2f9a3071bb451e2c3b8c25a0ab5806060f181ce682ea11",
+      "reasons": [
+        "The 'gift' is not clearly present as the main subject. It's a small object on the open book, not the focus.",
+        "While there are science experiments, they are somewhat lost in the overall scene and don't feel central.",
+        "The star chart is present in the window, but it's not prominent or clearly defined.",
+        "There are symbols on the open book that could be interpreted as letters or numbers.",
+        "The image feels more like a room *containing* these elements rather than the elements *being* the subject."
+      ],
+      "fix": "Revise the prompt to emphasize the gift as the central focus. Specifically request a close-up or a composition where the gift is the most prominent element.  Strengthen the request for clearly defined science experiments and a more visible star chart. Add 'no symbols' to the 'must not show' list.  For example: 'A brightly lit illustration of a gift surrounded by science experiments, a detailed star chart, and various tech gadgets. The gift is the main subject, prominently displayed. No people, faces, signatures, watermarks, letters, numbers, text, logos, or symbols.' "
+    },
+    "k105": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 226,
+      "image_sha256": "ebf50efb95bafacf4b40e735c22dbbf6423119de25fa9d66d3594e0ec4c706d2",
+      "reasons": [
+        "The prompt asks for a gift and a scrapbook to be the main subject, but they are not clearly visible or the focus of the image. The image shows a cozy room with books and a window, but the scrapbook and gift are not prominent.",
+        "There are objects on the windowsill that *could* be interpreted as a gift, but it's not clear and doesn't fulfill the 'clearly present' requirement.",
+        "There are objects on the shelves that *could* be interpreted as a scrapbook, but it's not clear and doesn't fulfill the 'clearly present' requirement."
+      ],
+      "fix": "Revise the prompt to be more specific about the scrapbook and gift. For example: 'A close-up illustration of a beautifully decorated scrapbook lying open on a bed, with a small, wrapped gift beside it. The scrapbook and gift are the main focus of the image. Cozy room background, warm lighting.' Also, reiterate the 'must not show' list."
+    },
+    "k106": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 145,
+      "image_sha256": "d54975436b8f87beafef1ffa3c4036f3170f1fadfe5d271f9493b17cd76a9992",
+      "reasons": [
+        "The image shows numbers on the bedspread, violating the 'Must not show' rule.",
+        "The main subject is not clearly the gift and beads. The image is a room scene, and the beads are scattered and not the focal point.",
+        "The gift is not clearly visible."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the gift and beads as the central focus. Add phrases like 'close-up shot', 'focus on the gift and beads', 'isolated on a neutral background'. Explicitly state 'no numbers or text' to reinforce the negative constraint."
+    },
+    "k107": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 137,
+      "image_sha256": "644fea73a91574392358f5a625427ce3a65e9930d18e580bb4bc94583f6993c2",
+      "reasons": [
+        "The image shows text within the open books, violating the 'Must not show' rule.",
+        "The image does not show a gift or a fairy wand, violating the 'Must show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no text or writing in any form' and add 'a beautifully wrapped gift and a sparkling fairy wand' to the 'Must show' list. Consider adding 'focus on the gift, recipe book, and fairy wand as the central elements of the composition' to emphasize their importance."
+    },
+    "k108": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 191,
+      "image_sha256": "b8e87a7dd0f485ef1a93485f6806238afedeb0f34b0394131d015c6de4cead6e",
+      "reasons": [
+        "The 'gift' is not clearly defined or present as a main subject. It's unclear what the gift is, it's just a book on the floor.",
+        "Tech gadgets are not clearly visible. While there are some small objects on the shelves, they aren't prominent or easily identifiable as 'tech gadgets'.",
+        "There are some objects on the shelves that *look* like they could be letters or numbers, though it's not definitive."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example, 'a brightly wrapped gift box'.  Also, explicitly request more visible tech gadgets, such as 'a telescope, a robot, and a VR headset'. Add 'no writing' to the 'must not show' list to be extra clear."
+    },
+    "k109": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 134,
+      "image_sha256": "4f5a430119fe8f12bb4ad7550f7e1f4a0fad0b6fff9bbd8755f82fbecd0890db",
+      "reasons": [
+        "The gift is not clearly present as the main subject of the image.",
+        "Sports equipment is not visible.",
+        "A star chart is not visible."
+      ],
+      "fix": "Revise the prompt to specifically request a prominent gift (e.g., a telescope) as the central focus, include specific sports equipment (e.g., a basketball, a baseball glove), and a clearly visible star chart.  Emphasize that these elements should be the main subject.  Also, reiterate the 'must not show' list."
+    },
+    "k110": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 168,
+      "image_sha256": "a72648e84b4715ecb2931f302d5db9b985408e437faf523ad551ac5acd19c012",
+      "reasons": [
+        "The jewelry making kit is not clearly visible as a main subject. It's present, but very small and blended with other items.",
+        "The tea set is present, but not clearly the main subject. It's competing with other elements for attention.",
+        "There appears to be some writing in an open book on the table, which violates the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to emphasize the jewelry making kit and tea set as the *primary* focus. Specifically request that the jewelry making kit be prominently displayed and that the tea set is a central element. Add 'no writing' to the 'Must not show' list to be more explicit."
+    },
+    "k111": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 224,
+      "image_sha256": "cfcb61361e9d363085692b65446b82da8ae3e5bb74974e913caea2be252dfbdb",
+      "reasons": [
+        "The prompt asks for 'tracks' which are not present in the image.",
+        "The prompt asks for 'tools' which are not clearly visible in the image.",
+        "The prompt asks for 'the gift' which is not present in the image.",
+        "There are multiple instances of what appear to be letters/symbols on the framed pictures on the wall."
+      ],
+      "fix": "Revise the prompt to be more specific about the desired scene and the placement of the required elements. For example: 'A cozy bedroom scene. The main focus is a vintage camera and a scrapbook lying on a bed. A small, wrapped gift is visible on the bedside table. Include footprints leading to the bed. Scattered tools (like a screwdriver and wrench) are near the bed. No people, faces, text, signatures, watermarks, or logos.'  Consider adding details about the style (e.g., 'illustration', 'painting', 'photorealistic') to guide the image generation."
+    },
+    "k112": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 126,
+      "image_sha256": "afde045558eb0ccfca1fa42456317a8c32ca16f478f4bf8622ebc85221427dde",
+      "reasons": [
+        "The image shows a person (legs and body) which is against the 'Must not show' rule.",
+        "The image does not show a star chart or a gift.",
+        "There are letters and numbers on the books on the bookshelf, which is against the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people', 'include a clearly visible star chart', 'include a gift', and 'no letters or numbers on any objects'."
+    },
+    "k113": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 141,
+      "image_sha256": "3f68d7eb9576b422c7ac9ea5edbc56b381ccb9cd5e2b69fab85b0f3ed8b8a176",
+      "reasons": [
+        "There is a signature/watermark visible in the image.",
+        "While science experiments are present, they aren't the *main* subject. The room itself is the focus, with the experiments being part of the setting rather than the central point.",
+        "There is text on the open book on the floor."
+      ],
+      "fix": "Revise the prompt to emphasize the science experiments as the primary focus. Specifically request a close-up or a composition where the experiments are dominant. Add 'no signature, no watermark, no text' to the negative prompt."
+    },
+    "k114": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 130,
+      "image_sha256": "6ea20548777fa50cde903238fce62b1f1e562822aa99a714a60cd47e2fef4ad2",
+      "reasons": [
+        "The scrapbook is not clearly visible as a main subject.",
+        "The gift is not clearly visible as a main subject."
+      ],
+      "fix": "Revise the prompt to emphasize the scrapbook and gift as central elements. For example, 'A cozy children's room with a prominent open scrapbook and a brightly wrapped gift box, along with headphones and building blocks. Focus on these four items as the main subjects.' Also, add 'close-up' or 'detailed view' to ensure they are clearly visible."
+    },
+    "k115": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 123,
+      "image_sha256": "0601bb8499a6fb3bedcf90d800fbdeb99a08f8c75a9004f06ff4923448896c1b",
+      "reasons": [
+        "There are letters and numbers visible on the books and on the open book on the bed.",
+        "The image contains a logo on the book on the bottom left.",
+        "The image does not show a gift."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no text on books' and 'no logos'. Add 'a gift' to the 'must show' list and specify what kind of gift (e.g., 'a wrapped gift on the bed')."
+    },
+    "k116": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 155,
+      "image_sha256": "288f48515d8d77698c01407d1ac40a9e00e7e7b9db3de1c58ecc18a2e1eb20b6",
+      "reasons": [
+        "The brief asks for 'the gift' to be present, but it is not clear what the gift is in this image. It could be argued the microscope *is* the gift, but that's ambiguous. There is text on the microscope itself ('amscope') which violates the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to explicitly state what the gift is in addition to the microscope. For example: 'a child's bedroom with a microscope as a gift, sitting on a table near a window'. Also, add 'no text' to the 'Must not show' list."
+    },
+    "k117": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 176,
+      "image_sha256": "9826484bb3437a09015fa5c489c59d1720e475a7c9b158faa8fa64b3da8ae445",
+      "reasons": [
+        "There are pictures on the walls, which could be interpreted as art with potential for signatures or text.",
+        "There are books on the shelves, which could have text on the spines.",
+        "There are objects on the walls that could be logos or contain text.",
+        "The image is a bit busy and the model cars, while present, aren't *clearly* the main subject - they blend into the room."
+      ],
+      "fix": "Refine the prompt to emphasize the model cars as the sole focus. Specifically request a simple background, and explicitly state 'no artwork on walls', 'no books', 'no objects with text or logos'.  Also, ask for a close-up or medium shot focusing on the cars."
+    },
+    "k118": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 144,
+      "image_sha256": "810ad0332229aa06b382d9fce3de323dba3479dceee75fb225b51edd8fb141c0",
+      "reasons": [
+        "There is text on the fabric covering the sewing machine.",
+        "While a sewing machine is present, it's not the *main* subject. The room and window are equally prominent.",
+        "There are letters and numbers on the fabric."
+      ],
+      "fix": "Revise the prompt to emphasize the sewing kit as the sole focus. Specifically, add phrases like 'close-up shot', 'highly detailed sewing machine', 'isolated on a neutral background', and 'no other objects should compete for attention'. Also, explicitly state 'no text or markings on any fabric or objects'."
+    },
+    "k119": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 147,
+      "image_sha256": "ade6efb33609e194b1388157cb8e39624f5d7975f0c910a6916533eb031ee831",
+      "reasons": [
+        "The skateboard and karaoke machine are missing.",
+        "There are images on the wall that resemble letters/artwork with text.",
+        "There is a book visible with text on the cover."
+      ],
+      "fix": "Revise the prompt to explicitly state 'Include a skateboard and a karaoke machine prominently in the scene'. Add 'No artwork or images with any resemblance to letters or text on the walls'. Add 'No books or objects with visible text'.  Also, emphasize the gifts should be the *main* subject, perhaps by adding 'focus on the gifts' or 'gifts are the central focus'."
+    },
+    "k120": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 118,
+      "image_sha256": "c316ecf4e15d19be001ce9adda82c6f5289936c669edb6bb6db5a233f2339887",
+      "reasons": [
+        "The gift is not shown.",
+        "While a princess dress is present, it's not necessarily the *main* subject - the lighting and room are very prominent.",
+        "There are letters/numbers on the spines of the books."
+      ],
+      "fix": "Revise the prompt to specifically request a gift prominently displayed *with* the princess dress. Emphasize the dress as the central focus. Add 'no text' to the negative prompt."
+    },
+    "k121": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 216,
+      "image_sha256": "825d12e2589c0a2dfafb607cf1a4553852651288e5dfe12b714fc72529ad829e",
+      "reasons": [
+        "The 'gift' is not clearly defined. It's shown as an open book with tools around it, but it's not immediately obvious *what* the gift is. It needs to be more prominent or clearly identifiable as a present.",
+        "Tools are present, but not clearly present as a main subject. They are part of the 'gift' but don't stand out on their own.",
+        "While horse toys are present, they aren't as prominent as the tent. They should be more central to the composition."
+      ],
+      "fix": "Revise the prompt to emphasize the gift as a specific item (e.g., 'a beautifully wrapped gift box with tools spilling out').  Also, add 'prominent horse toys' and 'prominent tools' to the prompt to ensure they are more visually important. Consider adding 'the gift, tent, and horse toys should be the focal points of the image'."
+    },
+    "k122": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 87,
+      "image_sha256": "7350e046e9f7f387df9211489eea85e94be5210bc2581abed7f2a61692babea3",
+      "reasons": [
+        "The gift and cooking set are missing.",
+        "There are books with visible lettering on the spines."
+      ],
+      "fix": "Revise the prompt to explicitly request the inclusion of a gift and a cooking set. Add 'no text on book spines' to the 'must not show' list."
+    },
+    "k123": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 99,
+      "image_sha256": "0339b4a54764e621660926e58018408f192db769bcbb15a138872178409d4c30",
+      "reasons": [
+        "The image contains a person with a visible face.",
+        "The image does not show video games as a main subject."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people' and 'include video games prominently displayed as gifts'.  Consider adding details like game consoles, game boxes, or controllers to ensure video games are clearly visible."
+    },
+    "k124": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 145,
+      "image_sha256": "f133df0a82d5b56e87c7a0ce9ec80d4b6962ec6843d6d2f6f1887f720133e008",
+      "reasons": [
+        "The microscope is missing.",
+        "There are books with text on the spines.",
+        "There are objects with what appear to be letters/numbers on them on the shelves and desk.",
+        "There are objects that look like logos on the shelves and desk."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no text on any objects' and 'no logos'. Add 'microscope' to the 'must show' list.  Consider adding 'detailed, complex scene' to encourage the AI to focus on the requested objects and less on filling the space with potentially problematic details."
+    },
+    "k125": {
+      "label": "g5",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 152,
+      "image_sha256": "6ec2fbe03e02ea5adf8bf7482149a61378d0fad8d270a0efe9f9fce5bfcd360c",
+      "reasons": [
+        "There is a face visible in the image.",
+        "There are letters and numbers visible on the book spines and on the wall.",
+        "The gift is not clearly present as the main subject of the image.",
+        "The musical instruments are not clearly present as the main subject of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no faces', 'no text on objects', and emphasize the gift and musical instruments as the primary focus. Consider adding 'close-up' or 'prominent' to the descriptions of the gift and instruments.  Also, specify a style that avoids detailed book spines."
+    },
+    "k126": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 125,
+      "image_sha256": "b3f377612566e233612e544f3d9107bd6f25d3774313026f624751beffb12504",
+      "reasons": [
+        "The gift is not clearly visible. While there are stacks of books, a specific 'gift' isn't highlighted or obvious.",
+        "There are objects that could be interpreted as logos or stylized symbols on the ceiling (the planet and the moon)."
+      ],
+      "fix": "Revise the prompt to specifically request a clearly defined gift (e.g., 'a beautifully wrapped gift box on the bed'). Add 'no stylized symbols' to the 'must not show' list."
+    },
+    "k127": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 194,
+      "image_sha256": "d664704b3e95fa3a0edc3f9e8cc4093bd802119e3e35ea60e5822b1eddbf1de3",
+      "reasons": [
+        "The image is missing the fishing rod and the gift. The star chart is present, but not clearly visible as a main subject.",
+        "There are some items on the bookshelf that look like they could be interpreted as logos or text."
+      ],
+      "fix": "Revise the prompt to explicitly request a fishing rod and a gift to be prominently displayed alongside the guitar and star chart. Add 'no logos, no text' to the negative prompt.  Specify that the star chart should be a focal point, perhaps leaning against something or being held up.  For example: 'A cozy bedroom scene with a guitar, a fishing rod, a gift, and a prominent star chart as the main subjects. Warm lighting, whimsical style. No people, faces, signatures, watermarks, letters, numbers, text, or logos.' "
+    },
+    "k128": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 98,
+      "image_sha256": "11fcf3ed727c6dabfe4b28c6297b03744f9ec8f37c3685bd7f67058d0e5a6d7b",
+      "reasons": [
+        "The sewing kit and racing track are missing.",
+        "There are books with visible spines that appear to have lettering on them."
+      ],
+      "fix": "Revise the prompt to explicitly include 'sewing kit' and 'racing track' as prominent elements. Add 'books with blank spines' or 'books with unreadable titles' to avoid lettering."
+    },
+    "k129": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 251,
+      "image_sha256": "59fd3b920a5fe07df8e5a6675e8f623dcc0a487a2c976dc00fb6909121e08be9",
+      "reasons": [
+        "The planetarium is not clearly present as a main subject. It's implied by the space theme, but not explicitly shown.",
+        "Crafts are not clearly visible. While there are some hanging decorations, they aren't distinctly 'crafts'.",
+        "The gift is not clearly visible. It's implied to be *in* the tackle box, but not a distinct gift.",
+        "There are framed pictures on the wall that could be interpreted as containing letters or numbers, even if not directly readable."
+      ],
+      "fix": "Revise the prompt to be more specific. For example: 'A brightly lit child's bedroom. The main focus is an astronaut costume standing on top of an open tackle box filled with a brightly wrapped gift. The room is decorated with handmade crafts (paper mache planets, painted rockets). A small, tabletop planetarium is visible on a desk. The room has a space theme with planets on the walls and curtains. No people, faces, signatures, watermarks, letters, numbers, text, or logos.'  Emphasize the *visibility* of each element."
+    },
+    "k130": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 245,
+      "image_sha256": "80c9b6e04dda235b65065b6b41b9d852107903816f1a35e07d3b43f6f28ccf2f",
+      "reasons": [
+        "The 'gift' is ambiguous and could be interpreted as the bowl of fruit. It's not clearly a *gift* as in a present.",
+        "The 'Cooking set' and 'Drone' are missing entirely.",
+        "The tiara is present, but not clearly the main subject.",
+        "The image is very busy and cluttered, making it hard to focus on the required elements."
+      ],
+      "fix": "Revise the prompt to be more specific.  For example:\n\n'A warmly lit room with a beautifully wrapped gift box prominently displayed in the center. Above the gift floats a golden tiara. To the side, a small drone is hovering. A miniature cooking set (pot, pan, utensils) is arranged near the gift. The scene should be cozy and magical, but avoid any people, faces, text, logos, signatures, or watermarks. Focus on the gift, tiara, drone, and cooking set as the main subjects.'\n\nConsider adding 'photorealistic' or 'illustration' to the prompt to guide the style."
+    },
+    "k131": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 162,
+      "image_sha256": "65e094ffad154e2b061140c2ffb1f77cfb4ae9a6eb3f980bcd800eb2ebb4a6ed",
+      "reasons": [
+        "The gift is not clearly present as the main subject of the image. It's blended into the scene and not emphasized.",
+        "Tracks are missing.",
+        "A fishing guide is missing.",
+        "While drawing supplies are present, they are not clearly present as the main subject of the image.",
+        "There appears to be text on the wall above the window."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the gift as the focal point. Add 'animal tracks on the floor' and 'a fishing guide on the bed or desk'. Reiterate 'no text' to avoid the writing on the wall.  Consider adding a more prominent display of drawing supplies."
+    },
+    "k132": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 193,
+      "image_sha256": "62215d6c2679502b93043c5ff2760da94d7319a8f974cdfe95ed00a660a634c4",
+      "reasons": [
+        "The prompt asks for 'the gift' to be the main subject, but the image shows a room full of art supplies and books. There is no clear 'gift' present.",
+        "While art supplies are present, they aren't *clearly* the main subject - the room itself is.",
+        "There are some shapes on the wall that *could* be interpreted as letters or symbols, though it's ambiguous."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example: 'A beautifully wrapped gift of art supplies, including paintbrushes, paints, and a sketchbook, is the main focus of the image. The gift is sitting on a bed surrounded by other art supplies.' Also, add 'no shapes resembling letters or symbols' to the 'must not show' list."
+    },
+    "k133": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 98,
+      "image_sha256": "f99a822064c46bc959b0047129d60761ba1cba7fe79754c486c359dbb4a6d30a",
+      "reasons": [
+        "The image shows a Karaoke machine, but does not show a gift, fishing guide, or jump rope.",
+        "The image contains numbers on the karaoke machine."
+      ],
+      "fix": "Revise the prompt to specifically request a gift, fishing guide, and jump rope alongside the karaoke machine. Add 'no numbers' to the 'must not show' list."
+    },
+    "k134": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 292,
+      "image_sha256": "b0f78782fad53b71409db25a4187d8a11e0dbf8195cdda3fdb4995bcc4aa4dce",
+      "reasons": [
+        "The 'gift' is not clearly defined or prominent as the main subject. It's mixed in with other toys and doesn't stand out.",
+        "While there are train sets, space toys, horse toys, and puzzles, they aren't *clearly* present as the main subject. The image is very busy and they blend in.",
+        "There appears to be some sort of symbol/design on the headboard above the bed that could be interpreted as a logo or design element that is not allowed."
+      ],
+      "fix": "Revise the prompt to emphasize the 'gift' as the focal point. Specifically request a single, prominent gift (e.g., a large, wrapped present) and ask for the other toys to be arranged around it, supporting it as the main subject.  Also, specify 'no decorative elements on furniture' to avoid potential logo-like designs.  Consider adding 'high detail' to ensure the toys are clearly visible.  For example: 'A cozy child's bedroom at night, lit by a window. The main subject is a large, brightly wrapped gift. Around the gift are a train set, space toys, puzzles, and horse toys. No people, faces, signatures, watermarks, letters, numbers, text, or logos. High detail.' "
+    },
+    "k135": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 180,
+      "image_sha256": "f0db61b9a05fb8d1903f032976e103ff9ef5f12eae496bc846bd7f6eb078a66a",
+      "reasons": [
+        "The gift is not clearly visible. While there are objects around the astronaut, none are distinctly presented *as* a gift.",
+        "The gaming console and skateboard are missing.",
+        "There are multiple pictures on the wall that could be interpreted as containing letters or numbers.",
+        "The image has a stylized, illustrative quality that leans towards a signature/artistic style, potentially violating the 'no signatures' rule."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift (e.g., 'a brightly wrapped present'). Explicitly request the inclusion of a gaming console and a skateboard. Add 'no artwork on walls' to the 'must not show' list. Add 'no artistic signature' to the 'must not show' list."
+    },
+    "k136": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 255,
+      "image_sha256": "d577460a0a644623ece0d8f45e65ab0aff299eccd06edfaf8d047bdf8d18e056",
+      "reasons": [
+        "The prompt asks for 'the gift' to be clearly present as the main subject, but it's not clear *what* the gift is. There's a lot of stuff, but no single item stands out as a gift.",
+        "Comic books are present, but not clearly as a main subject.",
+        "Sewing kit and flying toys are not visible in the image.",
+        "There are symbols and potentially letters/numbers on some of the items on the walls and desk."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example, 'a brightly wrapped present'. Also, explicitly request the inclusion of a sewing kit and flying toys. Add 'no symbols' to the 'must not show' list.  Here's a revised prompt:\n\n'A cozy, cluttered bedroom scene. The main subject is a brightly wrapped gift. Also clearly show comic books, a sewing kit, and flying toys. The room is filled with books and other childhood treasures. Must not show: signatures, watermarks, letters, numbers, text, people, faces, logos, symbols.'"
+    },
+    "k137": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 111,
+      "image_sha256": "dbaef1d56b1bb6d9e998aafcb3eb119be7dbff6dcef931705335d0ca030b7284",
+      "reasons": [
+        "There are symbols on some of the books on the shelves, which could be interpreted as letters or symbols.",
+        "The image contains a globe with what appears to be continents, which could be considered a form of map/text."
+      ],
+      "fix": "Refine the prompt to specifically exclude any symbols or text on objects within the scene, especially on the books. Add 'no maps' to the negative prompt."
+    },
+    "k138": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 191,
+      "image_sha256": "812331b1811084d6d11a983b31e27fed67b458c78b1c68a63dbaf635f8ffd225",
+      "reasons": [
+        "The image shows a person (back of a child) and a face, which are explicitly prohibited in the 'Must not show' section.",
+        "While a gaming console is present, it's not clearly the main subject. The roller skates and the child are more prominent.",
+        "There are letters and numbers on the spines of the books and on the picture frames on the wall."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, no faces, no visible text on objects'. Also, emphasize the gaming console as the primary focus, perhaps by specifying its size and placement. For example: 'A brightly lit room with a gaming console as the central focus. Roller skates are nearby. The scene should be vibrant and detailed, but contain no people, faces, or visible text.' "
+    },
+    "k139": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 163,
+      "image_sha256": "16651725a5ddeb221950c0153898f0f35dcea48471bae5ba79237feed70e1c5d",
+      "reasons": [
+        "The prompt asks for 'the gift' to be the main subject, but there is no clear gift visible in the image. There is a pillow on the bed, but it doesn't read as a gift.",
+        "While fabric is present (curtains, bedding), it isn't the main focus.",
+        "There are symbols on the wall that could be interpreted as letters or numbers."
+      ],
+      "fix": "Revise the prompt to specifically request a gift, such as 'a beautifully wrapped present on the bed', and emphasize that the gift should be the central focus of the image. Add 'no symbols' to the 'must not show' list."
+    },
+    "k140": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 183,
+      "image_sha256": "52a5240122d6bf91e5ddc1571726ca7bac4a4aef4cbf45d8ed14e8390a9be3d1",
+      "reasons": [
+        "The prompt asks for a fairy wand, which is not present in the image.",
+        "The prompt asks for 'the gift' which is not clearly defined, but the open book could be interpreted as such, however it is not emphasized as a gift.",
+        "There are letters and numbers on the spines of the books on the shelves."
+      ],
+      "fix": "Revise the prompt to explicitly include a fairy wand and emphasize the gift aspect. Add 'no text on book spines' to the 'must not show' list. For example: 'Illustration of dinosaurs with a fairy wand and a brightly wrapped gift. The dinosaurs should be the main subject. Must not show: signatures, watermarks, people, faces, logos, text, numbers, letters on book spines.' "
+    },
+    "k141": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 143,
+      "image_sha256": "5079d52358e5cda5275151e6c4270a8c977b674a99597fd66cb685ac3a4a8438",
+      "reasons": [
+        "The main subject, a dollhouse, is present but not clearly the *main* subject. It's small and blends into the room. There is text and letters visible on the walls and ceiling.",
+        "There are multiple instances of text and letters on the walls and ceiling, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to emphasize the dollhouse as the primary focus. Specifically request a close-up or a composition where the dollhouse dominates the scene. Add 'no text, no letters' to the negative prompt."
+    },
+    "k142": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 141,
+      "image_sha256": "f5dca730eec690c32ff218a7f881d65617ba66c757585348ebe33ecff53a704b",
+      "reasons": [
+        "The train set is not clearly visible. It's hinted at with a single train car, but not a complete set.",
+        "The gift is not clearly visible. It's not clear what the gift is, it's just a wrapped present.",
+        "There are numbers on the books."
+      ],
+      "fix": "Revise the prompt to specifically request a *complete* train set, and a clearly identifiable gift (e.g., a toy robot, a board game). Add 'no numbers' to the 'must not show' list."
+    },
+    "k143": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 182,
+      "image_sha256": "19df4857ab3d769f7264ee39ff0a6388fcb4bbc9781bc3134d353588a2cd18fa",
+      "reasons": [
+        "The 'gift' is not clearly visible. It's too vague what constitutes the gift.",
+        "The 'coding kit' is not clearly visible.",
+        "The 'fishing guide' is not clearly visible.",
+        "There are numbers present on the window and on the book.",
+        "There are letters present on the book."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift (e.g., 'a model airplane'), coding kit (e.g., 'a Raspberry Pi kit with wires and components'), and fishing guide (e.g., 'a book titled 'Fly Fishing for Beginners' with a picture of a fish on the cover'). Add 'no numbers' and 'no letters' to the 'Must not show' list."
+    },
+    "k144": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 184,
+      "image_sha256": "0acf88337a032fdf936661b6606e3e905c9c2d60fad04fb81c060a854f3de147",
+      "reasons": [
+        "There are multiple objects on the shelves that appear to be decorative items with symbols that could be interpreted as letters or logos.",
+        "The books on the shelves have spines that *could* be interpreted as having lettering, even if illegible."
+      ],
+      "fix": "Refine the prompt to specifically request a scene with *only* books with blank or unreadable spines.  Also, emphasize the need for the decorative items on the shelves to be abstract shapes and avoid any recognizable symbols or patterns.  For example: 'A cozy room with bookshelves filled with books with blank spines. A pair of binoculars is prominently displayed on an open book in front of a window. The room is warmly lit. Decorative items on the shelves should be abstract shapes, no recognizable symbols or lettering.' "
+    },
+    "k145": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 194,
+      "image_sha256": "d1e097887317d47af02446964004de2fd81dff5fdeb3949505c6eb63d9d7d880",
+      "reasons": [
+        "The image shows a person (back of a child) and a face (side of the child's face), which are explicitly prohibited in the 'Must not show' section.",
+        "The gift is not clearly present as the main subject of the image. It's a cluttered room with many elements, and no single gift stands out.",
+        "While video games (controller) are present, science experiments, paint set, and recipe book are not clearly visible or prominent enough."
+      ],
+      "fix": "Revise the prompt to emphasize the gifts as the central focus. Specifically request the inclusion of a science experiment set, a paint set, and a recipe book, making them clearly visible.  Also, explicitly state 'no people' or 'no human figures' to avoid the inclusion of any part of a person."
+    },
+    "k146": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 153,
+      "image_sha256": "a3aefab2276c29470b4896fd15a0d3c39856ddb187e228c09f993f1d3484152f",
+      "reasons": [
+        "There is text on the karaoke machine screen.",
+        "There are books on the shelves that appear to have lettering on the spines.",
+        "While unicorns are present, the karaoke machine is not clearly the main subject. It's competing with the unicorn and the overall room scene for attention."
+      ],
+      "fix": "Revise the prompt to emphasize the karaoke machine as the central focus. Specifically request that the karaoke machine screen is blank or displays only abstract patterns. Also, request that the books on the shelves are plain and do not have any visible text on the spines. Add 'focus on the karaoke machine' to the prompt."
+    },
+    "k147": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 111,
+      "image_sha256": "a34e84eed71d6325614b951cff69e4c5e51d339ffa2846ba32a1aa07b6493eed",
+      "reasons": [
+        "The gift and jump rope are missing.",
+        "The subject is a child, and while the face isn't visible, the presence of a child is against the brief."
+      ],
+      "fix": "Revise the prompt to explicitly include the gift and jump rope. Add 'no children' or 'no people' to the 'must not show' list to ensure the subject is an object and not a person."
+    },
+    "k148": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 211,
+      "image_sha256": "13d1413ca2065a05c36d4136e7b36091012a577bdeddfb0e7ac602f014238df3",
+      "reasons": [
+        "There is text visible in the open book.",
+        "The 'gift' and 'nature guide' are not clearly defined. It's unclear if the open book *is* the nature guide, or if it's just a book. The gift is not present at all.",
+        "While books are present, they are not clearly differentiated as a 'nature guide' - they just look like generic books."
+      ],
+      "fix": "Revise the prompt to be more specific. For example: 'A brightly lit illustration of a small orange tent as the main subject, set in a lush forest. Next to the tent is an open nature guide book with detailed illustrations of plants. A small, wrapped gift sits beside the book. Stack of red books. No people, faces, text, signatures, watermarks, logos, or numbers.'  Emphasize the nature guide aspect and the inclusion of a gift."
+    },
+    "k149": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 134,
+      "image_sha256": "7831998de27adfb880bd9230ec843951f41698a6824a575d92d3dc0645c317de",
+      "reasons": [
+        "The image does not show a sewing kit.",
+        "The gift is not clearly present as the main subject of the image. The superhero action figure is the main focus.",
+        "The image shows a symbol on the wall which could be considered a logo."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the sewing kit and gift as the primary focus. Add 'a sewing kit prominently displayed' and 'a wrapped gift' to the prompt. Also, add 'no symbols' to the 'must not show' list."
+    },
+    "k150": {
+      "label": "g6",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 140,
+      "image_sha256": "f03e99b04b3f1b93f546c54202073ee7f0aa07a84f32b04476b72960c4548bd7",
+      "reasons": [
+        "The gift is not clearly defined or visible. It's unclear what the 'gift' is supposed to be.",
+        "The fairy wand is not visible.",
+        "The headphones are not visible.",
+        "There are letters and numbers on the spines of the books."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example, 'a brightly wrapped present'. Explicitly request the inclusion of a fairy wand and headphones. Add 'no letters, no numbers, no text on books' to the 'must not show' list."
+    },
+    "k151": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 150,
+      "image_sha256": "d6ba1676ba6baa5473d9bf12e078e0761c7042ca4f09ba3564eeee875cdce878",
+      "reasons": [
+        "The 'gift' is not clearly defined. It's unclear what the gift *is* beyond the gaming console. The prompt asks for 'the gift' to be a main subject, implying a specific present.",
+        "Dance shoes are missing entirely.",
+        "There is a clock with numbers visible."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example: 'A brightly wrapped gift box, a gaming console, and a pair of brightly colored dance shoes are the main subjects of the image.'  Add 'no clocks' to the 'Must not show' list."
+    },
+    "k152": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 157,
+      "image_sha256": "86b6555a8ca883ca03392f41d22f917ed26ea73563b11533c881b8259c78ac9a",
+      "reasons": [
+        "The image contains text on the open book, violating the 'Must not show' rule.",
+        "The 'gift' is not clearly present. While there's a potted plant, it's not explicitly a gift.",
+        "The recipe book is open and appears to have writing in it, which violates the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to specifically request a closed recipe book with a blank cover, and to include a clearly identifiable gift (e.g., a wrapped present).  Also, emphasize that the open book should have blank pages. Add 'no text' to the negative prompt."
+    },
+    "k153": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 114,
+      "image_sha256": "96c401222ac5f56ada6845c579146c14bf220bc42f8b2a79a360e25b29f067f6",
+      "reasons": [
+        "The image shows a drone *on* a sewing machine, not a sewing kit. A sewing kit should be a collection of tools, not a machine.",
+        "There are numbers visible on the spines of the books."
+      ],
+      "fix": "Revise the prompt to specifically request a 'sewing kit' (needles, thread, fabric, etc.) alongside the drone, and emphasize the absence of any numbers or text."
+    },
+    "k154": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 360,
+      "tokens_out": 183,
+      "image_sha256": "793e9802b96f3f1f3ed8248905f77d060aa9fe246416b24da1620c7006132480",
+      "reasons": [
+        "The gift is not visible.",
+        "The scrapbook is not visible.",
+        "The jump rope is not visible.",
+        "The tea set is present, but not clearly the main subject.",
+        "The star chart is present, but not clearly the main subject."
+      ],
+      "fix": "Revise the prompt to specifically request the gift, scrapbook, and jump rope to be prominently displayed alongside the tea set and star chart. Emphasize that these items should be the main focus of the image. For example: 'A cozy bedroom scene featuring a gift, scrapbook, jump rope, star chart, and tea set as the main subjects. The items should be clearly visible and arranged to draw the viewer's attention. No people, faces, text, signatures, watermarks, or logos.' "
+    },
+    "k155": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 203,
+      "image_sha256": "5fa4c022cdbe1842a1b0895985db55b515f7184ad04732330e50fab8ff33c88c",
+      "reasons": [
+        "There is text visible on the sheet music on the right side of the image.",
+        "The 'gift' is not clearly present. While there's a wrapped item, it's not a focal point and doesn't feel like a gift.",
+        "The image is very busy with details, potentially detracting from the guitars being the *main* subject."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the guitars as the primary focus and to explicitly exclude any text or writing. Add 'a brightly wrapped gift' to the prompt.  For example: 'A cozy room with three guitars as the main subject, a brightly wrapped gift, musical instruments, warm lighting, detailed interior. Must not show: text, signatures, watermarks, people, faces, logos.'  Consider adding 'focused on the guitars' to further emphasize their importance."
+    },
+    "k156": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 148,
+      "image_sha256": "77cf187ca89a5e39149cf24ed73804ac22709d1c7a46825dba517e049f4bcc8d",
+      "reasons": [
+        "The 'gift' is not clearly defined or present as a main subject. It's unclear what constitutes the gift in this scene.",
+        "Dolls are present, but not clearly present as a main subject. They are small and blend into the background.",
+        "There are numbers on the book spines on the bookshelf."
+      ],
+      "fix": "Revise the prompt to specifically request a prominent, identifiable 'gift' (e.g., a large, wrapped present). Emphasize the dolls should be larger and more noticeable. Add 'no numbers' to the 'must not show' list."
+    },
+    "k157": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 356,
+      "tokens_out": 229,
+      "image_sha256": "893d0a7e9139619508c7222389d3c0ff2131755237c6a6668ca595cc26aabdff",
+      "reasons": [
+        "The image shows a person/face, which is explicitly prohibited in the 'Must not show' section.",
+        "The gift is not clearly defined or present as a main subject. It's unclear what the 'gift' is supposed to be.",
+        "While musical instruments and a skateboard are present, they don't feel like the *main* subject. The focus is on the person playing the guitar.",
+        "Tools are not clearly visible."
+      ],
+      "fix": "Revise the prompt to emphasize the objects (gift, instruments, skateboard, tools) as the primary focus, and explicitly state 'no people, no faces'.  Be more specific about the 'gift' - what *is* the gift?  For example: 'A brightly lit room filled with a new electric guitar (the gift), a skateboard, a drum set, and a workbench with various tools. The objects are the main focus of the image.'  Also, add 'no figures' to reinforce the exclusion of people."
+    },
+    "k158": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 151,
+      "image_sha256": "14a33cb1e0f79b6fa7b1b439b3748f37ebae930cf340a3388b91abc91d1be64b",
+      "reasons": [
+        "The gift is not clearly defined. It's implied to be the helicopter, but there should be a more obvious 'gift' element like a wrapped present or gift bag.",
+        "Building blocks are present, but very small and not clearly present as a main subject. They are almost hidden.",
+        "There appears to be a book with something on it that could be interpreted as lettering."
+      ],
+      "fix": "Revise the prompt to specifically request a wrapped gift alongside the helicopter and building blocks. Increase the size and prominence of the building blocks. Add 'no lettering' to the 'must not show' list."
+    },
+    "k159": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 182,
+      "image_sha256": "e2dd309eb584f8bdeeb6da4c460c1f7ddf2de3f5c7039743a9293a353fcd1837",
+      "reasons": [
+        "There are multiple pictures on the wall, which could be interpreted as art with potential text or signatures.",
+        "There is a basketball court painted on the floor, which is not part of the brief.",
+        "The gift is not clearly present as the main subject of the image. It's a room with basketball elements, but not focused on a gift.",
+        "There are multiple basketballs in the image, which distracts from the main subject."
+      ],
+      "fix": "Revise the prompt to specifically request a single basketball as the main focus, alongside a clearly visible gift. Emphasize a simple room setting without wall decorations or a basketball court. Add 'no art on walls' and 'no basketball court' to the 'must not show' list."
+    },
+    "k160": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 104,
+      "image_sha256": "8cda0e5b49d17c26bb10e29c3c9254278f73dca80946f096a8e17f917503a9f8",
+      "reasons": [
+        "The star chart is not clearly visible.",
+        "The gift is not clearly visible.",
+        "A face is present in the image."
+      ],
+      "fix": "Revise the prompt to emphasize the visibility of the star chart and gift. Specifically request that the star chart be prominently displayed and the gift be clearly identifiable. Add 'no faces' to the 'must not show' list."
+    },
+    "k161": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 127,
+      "image_sha256": "3cd6879df90af9c81cb69522138d9c9a6c891d541651fca8df85b93f3479e92b",
+      "reasons": [
+        "The prompt is missing the gift, design software, and recipe book. Only the guitar is present.",
+        "There are shapes on the shelves that *could* be interpreted as letters/symbols, though ambiguous."
+      ],
+      "fix": "Revise the prompt to explicitly include 'a gift box', 'a laptop displaying design software', and 'a recipe book' alongside the guitar. Add 'no writing, no symbols' to the 'must not show' list to be extra clear."
+    },
+    "k162": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 151,
+      "image_sha256": "cbad8e0a386aea82cf33fc2f5312948267dba52d9b9316dcf5a0fac91847f281",
+      "reasons": [
+        "There are symbols/letters on the wall above the bookshelf on the left.",
+        "The image shows a room scene, but the 'gift' isn't clearly the main subject. It's lost amongst the other elements.",
+        "There are symbols on some of the books."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the gift as the focal point. Add details about the gift (e.g., 'a beautifully wrapped gift box').  Explicitly state 'no symbols, letters, or writing of any kind'.  Consider simplifying the scene to focus more on the gift and drawing supplies."
+    },
+    "k163": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 201,
+      "image_sha256": "6b347b064fa848de78a4f9c6b5571b3b0e036c204aa02d7ddd80060e338cc7d3",
+      "reasons": [
+        "There are books with visible spines that appear to have letters/text on them.",
+        "The image contains a picture frame on the wall with something visible inside, which could be text or a face.",
+        "The gift is not clearly present as the main subject of the image. While there are toys, they don't dominate the scene.",
+        "The construction toys are present but not clearly emphasized as a main subject."
+      ],
+      "fix": "Revise the prompt to specifically request that book spines are blank or obscured.  Explicitly state that the picture frame should be empty or show a non-textual image. Emphasize the gift and construction toys as the focal point of the image, perhaps by increasing their size or number and positioning them more centrally. Add 'no text on book spines' and 'empty picture frame' to the 'must not show' list."
+    },
+    "k164": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 128,
+      "image_sha256": "554d4c321bba790b6010251d2c811bfe246e5b5926040f80762422bd831e64b5",
+      "reasons": [
+        "There are letters and numbers visible on the spines of the books.",
+        "The image is very busy and the dance shoes, while present, are not the clear main subject. The room and window are competing for attention."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the dance shoes as the *sole* focus. Add 'minimal background' or 'simple background' to reduce distractions. Explicitly state 'no text on any objects' to avoid letters/numbers on books."
+    },
+    "k165": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 220,
+      "image_sha256": "99a37cc1bd15857b29ed587025a898fe5ad181d1deed8c98a7c4f0776dfc7cae",
+      "reasons": [
+        "The image shows a person (a child riding the horse), which is explicitly stated as 'Must not show: people, faces'.",
+        "While there are horse toys, they are not the *main* subject. The rocking horse and child are the focal point.",
+        "Riding boots are not clearly visible."
+      ],
+      "fix": "Revise the prompt to emphasize the horse toys as the sole subject and remove any mention of a rider. Add 'riding boots' to the prompt and specify they should be prominent. For example: 'A cozy children's room bathed in warm light. The main subject is a collection of horse toys, including a rocking horse and smaller toy horses. Prominent riding boots are visible near the toys. No people, faces, text, signatures, watermarks, or logos.'"
+    },
+    "k166": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 102,
+      "image_sha256": "db5b649044cc84a4d645fd833ad94764e586cf1654fc281f968e85bd0223972f",
+      "reasons": [
+        "The scrapbook is missing.",
+        "The gift is not clearly present as the main subject of the image.",
+        "There are letters and numbers on the spines of the books."
+      ],
+      "fix": "Revise the prompt to specifically request a scrapbook and emphasize the gift as the focal point. Add 'no letters, no numbers' to the 'must not show' list."
+    },
+    "k167": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 151,
+      "image_sha256": "e3db086d5acff423c0a7af6096d11946fb484da74808bf5bcf43d6cad71d8510",
+      "reasons": [
+        "The gift is not clearly present as a main subject.",
+        "The soccer ball is not clearly present as a main subject.",
+        "There are letters and numbers on the books and boxes."
+      ],
+      "fix": "Revise the prompt to specifically request a prominent gift and soccer ball. Add 'no text' to the 'must not show' list.  Also, specify the gift type (e.g., 'a brightly wrapped present') and soccer ball details (e.g., 'a classic black and white soccer ball').  Consider adding 'focus on the gift and soccer ball' to emphasize their importance."
+    },
+    "k168": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 149,
+      "image_sha256": "a8287c10164236869e0525bd603febe89512519cc8b3874d656a34e051f2f391",
+      "reasons": [
+        "The image shows a face, which is explicitly forbidden in the 'Must not show' section.",
+        "Video games are not clearly present as a main subject of the image.",
+        "The gift is not clearly present as the main subject of the image."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no visible faces' and emphasize the importance of the gift, video games, and remote control car being the focal point of the image. Consider adding 'full body shot' to ensure the princess dress is fully visible.  Also, specify the type of video games to ensure they are included."
+    },
+    "k169": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 156,
+      "image_sha256": "679f6c34ed681e172c0d8d60895d5e6ae7b73d6b5ac92d16422c89d9343d3c70",
+      "reasons": [
+        "There are faces visible in the image (the child and the dolls).",
+        "There are letters and numbers visible on the book.",
+        "Dolls are present but not clearly the main subject of the image. The remote control car is the main subject, but the dolls are not clearly present alongside it as requested."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no characters, no faces, no text on objects' and emphasize that both the remote control car *and* dolls should be prominent and equally focused on as the main subjects.  Consider adding 'close-up shot' to ensure the gifts are the focus."
+    },
+    "k170": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 120,
+      "image_sha256": "d2ea58248d52232f02169b7afb42408c68a1b46e87333b48650c127c6dddbdcb",
+      "reasons": [
+        "There are letters and numbers visible on the spines of the books.",
+        "The gift is not clearly present as the main subject of the image.",
+        "There are faces visible in the books on the shelves."
+      ],
+      "fix": "Revise the prompt to specifically exclude any text on objects in the scene. Emphasize the dance shoes and dinosaurs as the primary focus, perhaps by making them larger or more central. Add 'no books with faces' to the 'must not show' list."
+    },
+    "k171": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 183,
+      "image_sha256": "59005d48227bdf40e650a0d0dd22b54ee7207b92ea4467c4e63ef7616604293d",
+      "reasons": [
+        "The image shows a room scene with many objects, but the 'gift' is not clearly defined or emphasized as the main subject. It's lost within the overall clutter.",
+        "While beads and space toys are present, they aren't the *main* focus.",
+        "The magic kit is not clearly visible.",
+        "There are books with what appears to be lettering on the spines."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the gift, magic kit, beads, and space toys as the central focus.  Add details to make the gift stand out (e.g., 'a brightly wrapped gift box').  Specifically request a close-up or focused composition.  Add 'no text on books' to the 'must not show' list."
+    },
+    "k172": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 176,
+      "image_sha256": "953f441c17a63d98af3047700df85c51d2bf4ad87307e8d8fc70ebfde47ade6e",
+      "reasons": [
+        "The 'gift' is not clearly defined or present as a main subject. It's unclear what the gift *is*.",
+        "'Tracks' are not visible.",
+        "'Nature guide' is not clearly visible. While there are books, it's not identifiable as a nature guide.",
+        "There is 'text' on the open books and sheet music."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift (e.g., 'a beautifully wrapped present'). Explicitly request 'animal tracks' or 'footprints' to fulfill the 'tracks' requirement. Specify the nature guide as a book with a distinct cover or title. Add 'no text' to the 'must not show' list."
+    },
+    "k173": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 353,
+      "tokens_out": 243,
+      "image_sha256": "c2abe57538815f384e6a580aee3e367bcea05ef28057a5fd98a90e6b0479d024",
+      "reasons": [
+        "The image shows a person (back of a child), which is explicitly forbidden in 'Must not show'.",
+        "There is text on the posters on the wall ('MOT', '\u00a323.9', and other illegible text).",
+        "There are no tracks visible in the image.",
+        "The gift is not clearly visible - it's implied there's a gift *because* of the child's pose, but it isn't actually *shown*."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people', 'no text on any objects', 'include visible tracks leading to/from the skateboard', and 'include a clearly visible gift near the skateboard'.  For example: 'A brightly lit bedroom scene. A skateboard is the main subject, prominently displayed on a wooden floor. Visible tracks lead to and from the skateboard. A brightly wrapped gift is next to the skateboard. The room is messy but cozy. No people, faces, signatures, watermarks, letters, numbers, text, or logos are present.' "
+    },
+    "k174": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 236,
+      "image_sha256": "283dabaf4c5d3f3f54aee8a8e7d6f5a46830ae441254cf294a696b4b0b2256bb",
+      "reasons": [
+        "The prompt asks for 'the gift, coding kit, comic books' to be clearly present as the main subject, but the image only prominently features the RC helicopter. While there are books (potentially comic books) on the shelves, they aren't the main focus. A coding kit is completely missing.",
+        "There are letters and numbers visible on the spines of the books."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the coding kit and comic books alongside the RC helicopter. Add negative prompts to explicitly exclude letters and numbers. For example: 'A cozy bedroom scene with an RC helicopter, a coding kit, and a stack of comic books as the main focus. Warm lighting, inviting atmosphere. Must not show: letters, numbers, text, people, faces, signatures, watermarks, logos.'  Consider adding details about the coding kit (e.g., 'a colorful coding kit with wires and components') and the comic books (e.g., 'a stack of colorful comic books with superhero themes')."
+    },
+    "k175": {
+      "label": "g7",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 219,
+      "image_sha256": "5cb43522ebb0b7854ec9a4cbb364fa99498639d56dced05fa84ff9cc286771b2",
+      "reasons": [
+        "The gift (specifically a tiara and photo album) are not clearly present as the main subject. While there's a book, it doesn't fulfill the 'gift' requirement. The tiara and photo album are missing entirely.",
+        "The star chart is present, but it's integrated into the window and doesn't stand out as a distinct gift."
+      ],
+      "fix": "Revise the prompt to specifically request a tiara and photo album prominently displayed alongside the star chart. Emphasize that these items should be the focal point of the image, representing gifts.  For example: 'A cozy room with a large, ornate star chart hanging on the wall. In the foreground, a beautifully wrapped gift box containing a sparkling tiara and a leather-bound photo album. The scene should be warm and inviting, with a focus on the gifts.'  Also, reiterate 'Must not show' elements to avoid any accidental inclusion."
+    },
+    "k176": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 168,
+      "image_sha256": "d9da7da4bbe9b8f8095311531a5bcba8114489aae2522531a025d36204fec0d8",
+      "reasons": [
+        "The gift is not clearly present as the main subject of the image. It's a small element on the desk and doesn't stand out.",
+        "Comic books are present, but not clearly the main subject. The room is filled with books, but they don't dominate the scene.",
+        "There are shapes that *could* be interpreted as letters/numbers on some of the items on the wall and desk."
+      ],
+      "fix": "Revise the prompt to emphasize the gift and comic books as the central focus. Specifically request that the gift is prominently displayed and that comic books are a significant part of the composition. Add 'no writing' to the 'must not show' list."
+    },
+    "k177": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 99,
+      "image_sha256": "1db547a665516730f165b134e2910c64ebbc97d78bf7e2d677da9fe5bf3e67b2",
+      "reasons": [
+        "The fishing guide is missing.",
+        "The gift is not clearly present as the main subject of the image.",
+        "There are letters on the open book on the bed."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the fishing guide and the gift as the central focus. Add 'no letters' to the 'must not show' list."
+    },
+    "k178": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 133,
+      "image_sha256": "5a6d951aad65071cc8dd96cd862e64b3857c11c98c9f9afc891fe0e3627822b3",
+      "reasons": [
+        "There are letters and numbers on some of the building blocks.",
+        "There are pictures on the walls that could be interpreted as logos or text."
+      ],
+      "fix": "Revise the prompt to specifically state 'no writing or symbols on the building blocks' and 'plain walls with no pictures or decorations'. You could also add 'simple background' to further emphasize the focus on the blocks."
+    },
+    "k179": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 167,
+      "image_sha256": "ec620a7e4d8e5e3e30c4a613468481d12197198aaf155abca3fe814ab40d71b3",
+      "reasons": [
+        "There are letters and numbers visible on the spines of the books on the shelves.",
+        "The fairy wand is present, but it doesn't feel like the main subject of the image. It's somewhat lost in the scene.",
+        "There are paintings on the wall that may contain elements that could be interpreted as letters or symbols."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the fairy wand as the central focus. Add 'highly detailed fairy wand' and 'the fairy wand is the main subject'. Also, specify 'no text on books' or 'books with blank spines'.  Additionally, request 'no paintings on the walls' or 'walls are a solid color'."
+    },
+    "k180": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 201,
+      "image_sha256": "ef3501975d94aac8b65a51680c81522d08d50f9f38593ed962863aacc5e0daf8",
+      "reasons": [
+        "The image shows a lot of text/code on the open book and desk, violating the 'Must not show' rule.",
+        "While there's a book on the floor, it's not clearly a scrapbook or coding kit. The main subject isn't clearly defined as any of the 'Must show' items.",
+        "The image depicts a room scene, but the gifts (scrapbook, coding kit) aren't prominently featured as the main subject."
+      ],
+      "fix": "Revise the prompt to specifically request a close-up shot focusing *only* on a scrapbook and a coding kit. Emphasize that these are the *only* objects in the image. Add negative prompts to reinforce the 'Must not show' rules, such as 'no text', 'no code', 'no writing', 'no room', 'no furniture'."
+    },
+    "k181": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 148,
+      "image_sha256": "b7666813666a1c5e6ab3c2393c53f018f5cae855383b1f2b0bfe739027b5e526",
+      "reasons": [
+        "There is a person visible in the image, specifically a child in the window.",
+        "There are pictures on the wall that could be considered art with elements that might resemble letters or symbols.",
+        "There are books with possible text on the spines."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no figures', 'no artwork on walls', and 'bookshelves with blurred or unreadable book titles'. Also, emphasize that the trampoline should be the *sole* focus of the image, potentially by adding 'close-up shot of a trampoline' or 'trampoline filling the frame'."
+    },
+    "k182": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 176,
+      "image_sha256": "e2c6e533de685e46902cd1860de969669e355c0fe05f487fc3daf29aa487ea95",
+      "reasons": [
+        "The gift is not clearly present as the main subject of the image. It's obscured by other elements and doesn't stand out.",
+        "The design software is present, but not clearly visible as a main subject.",
+        "The building blocks and soccer ball are present, but not clearly present as the main subject of the image.",
+        "There are images on the wall that could be interpreted as logos or letters."
+      ],
+      "fix": "Revise the prompt to emphasize the gift, design software, building blocks, and soccer ball as the *primary* focus of the image. Specifically request that they be prominently displayed and larger in scale than other elements. Add 'no images on the walls' to the 'must not show' list."
+    },
+    "k183": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 206,
+      "image_sha256": "6a88976f8049953d9494ba140cc89c6893d682106401a423f682fc062b9555dd",
+      "reasons": [
+        "The image shows a person/face.",
+        "The image does not show the gift or design software.",
+        "The flying toys are present, but not clearly the main subject.",
+        "The roller skates are present, but not clearly the main subject."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, no faces' and to emphasize the gift, design software, roller skates, and flying toys as the *primary* focus of the image.  Consider adding details about the gift and design software to ensure they are included. For example: 'A brightly lit room with a gift box prominently displayed, a computer screen showing design software, roller skates in the foreground, and several flying toys filling the space. No people, faces, signatures, watermarks, letters, numbers, text, or logos.'  Also, specify the style to avoid the inclusion of a person."
+    },
+    "k184": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 249,
+      "image_sha256": "9c2416b267634695e534eb3fe2fcf21dc6ea82850957e64fe53c3950ac2a6996",
+      "reasons": [
+        "The prompt asks for 'the gift, recipe book, Books' to be the main subject, but the image focuses on a cozy room scene with books as a *part* of it, not the primary focus. A recipe book is not clearly visible.",
+        "There are what appear to be letters/symbols on the open book pages, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to emphasize the gift and recipe book as the central elements. Be more specific about the type of gift. Add negative prompts to explicitly exclude any text or markings on the book pages. For example:\n\n'A beautifully wrapped gift and an open recipe book are the main focus, surrounded by stacks of books. Warm, inviting lighting. No people, faces, signatures, watermarks, letters, numbers, text, or logos.'\n\nConsider adding 'close-up shot' to further emphasize the gift and recipe book."
+    },
+    "k185": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 359,
+      "tokens_out": 184,
+      "image_sha256": "2982a5f8ad2fafac82f4466e5031c34cec82f40fe442ce38dfb5fc4497b4fbb3",
+      "reasons": [
+        "The dollhouse is missing.",
+        "The gift is not clearly present as the main subject of the image.",
+        "There are letters and numbers visible on the walls and items in the room."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the dollhouse and gift as central elements. Add 'no letters, no numbers' to the 'Must not show' section.  For example: 'A cozy room filled with toys, with a prominent dollhouse and a brightly wrapped gift as the main focus. Include robots, speakers, and a music player. Must not show: signatures, watermarks, people, faces, logos, letters, numbers, text.'  Consider adding 'dollhouse in foreground' and 'gift prominently displayed' to further guide the image generation."
+    },
+    "k186": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 225,
+      "image_sha256": "b5e51f3e5f123dad094c9cedf67bec5ea39afc2c1e650e612e091b56d8822cf0",
+      "reasons": [
+        "The image is missing the microscope, binoculars, and photo album. The 'gift' is not clearly defined - it's unclear what the open book represents. There are also what appear to be letters/numbers on the book.",
+        "While there are no people or faces, there are symbols that could be interpreted as letters or numbers floating in the background."
+      ],
+      "fix": "Revise the prompt to be more specific about the arrangement and visibility of all required items. For example: 'A cozy room scene with a vintage microphone prominently displayed on an open book on a bed. Also include a microscope, binoculars, and a photo album, all clearly visible as main subjects. The room should have bookshelves filled with books and other interesting objects. No people, faces, signatures, watermarks, letters, numbers, text, or logos.'  Consider adding details about the style (e.g., 'illustration', 'digital art', 'warm lighting') to guide the image generation."
+    },
+    "k187": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 148,
+      "image_sha256": "1c4ae1d301813e17e703a170741f9698fbddf6ebb351f9d5dc0053c7af7e3470",
+      "reasons": [
+        "The image shows puzzles, but the jewelry making kit is not clearly present as the main subject. It's scattered amongst other items and doesn't stand out.",
+        "There are some items that *look* like they could be letters or numbers on the floor, though it's not definitive."
+      ],
+      "fix": "Revise the prompt to emphasize the jewelry making kit as the central focus. Specifically request a clear, prominent display of the kit's components (beads, tools, etc.). Add 'no writing' to the 'must not show' list to be more explicit."
+    },
+    "k188": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 230,
+      "image_sha256": "c5ccd57b015d437b55eafcc384e4bee28ee4cb18fd20fdb43e2c30a1f56089f2",
+      "reasons": [
+        "The image shows a person (the back of a child).",
+        "The gift is not clearly present as the main subject. It's a tricycle, but it's not emphasized as a 'gift'.",
+        "Riding boots are not visible.",
+        "There are multiple framed pictures on the wall which could be interpreted as containing elements resembling letters or numbers.",
+        "There are books on the shelves which could be interpreted as containing letters or numbers."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people', 'no figures', 'no children', 'focus on the gift as the central element', 'include riding boots prominently', and 'avoid any imagery that could resemble letters or numbers'.  Specifically, add 'riding boots are prominently displayed next to the gift' and 'the gift is a brightly colored, new item that is the focal point of the image'. Also, specify 'no framed artwork'.  Consider adding 'illustration style' to help control the level of detail and avoid unwanted elements."
+    },
+    "k189": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 177,
+      "image_sha256": "24741fdab13d6af42f3f52e8edac858102e0dc97700c5fae610f1aae4df00940",
+      "reasons": [
+        "The image contains a person/face, which is explicitly prohibited in the 'Must not show' section.",
+        "The gift is not clearly present as the main subject of the image. While there's a microphone hanging, it doesn't stand out as a prominent gift.",
+        "There are numbers on the karaoke machine, which is prohibited in the 'Must not show' section."
+      ],
+      "fix": "Revise the prompt to explicitly state 'no people, no faces' and emphasize the gift as a central element.  Specifically, ask for a clear depiction of a gift (e.g., a large, brightly wrapped present) alongside the other elements. Also, add 'no numbers' to the 'Must not show' section."
+    },
+    "k190": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 221,
+      "image_sha256": "134274f4d5b333e6a7ebfd353fdb59303923c2ebec54ace9fb7bce6f2e7bcf44",
+      "reasons": [
+        "The image does not show a gift, racing track, or photo album as the main subject. It shows a room with an open book on a table. There are images on the wall, but they are not clearly identifiable as a photo album or racing track. There is no gift visible.",
+        "The image contains numbers on the open book, violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to specifically request a clear depiction of a gift, a photo album, and a racing track as the central focus of the image.  For example: 'A brightly lit illustration featuring a gift, a photo album open to a page showing racing cars on a racing track. The scene should be warm and inviting. No people, faces, text, signatures, watermarks, or logos.'  Consider adding details about the style (e.g., 'children's book illustration', 'realistic painting') to guide the image generation."
+    },
+    "k191": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 213,
+      "image_sha256": "cba12a5265ac945e0b294e16635e7e3138f0ffbd12006ad3cd8d9c0cda167dec",
+      "reasons": [
+        "The prompt asks for 'the gift' to be shown, but there is no clear gift present in the image. It's interpreted as a bedroom with a planetarium window.",
+        "There are books with spines that appear to have lettering on them.",
+        "There is a framed picture on the wall that appears to have something on it."
+      ],
+      "fix": "Revise the prompt to explicitly state the type of gift to include, and to emphasize the need for completely blank book spines and a blank picture frame. For example: 'A cozy bedroom with a large circular window showing a planetarium view of Earth. A brightly wrapped gift is placed on the bed. Bookshelves are visible, but the books have completely blank spines. A framed picture hangs on the wall, but the picture is a solid color with no details. No people, faces, signatures, watermarks, letters, numbers, text, or logos.' "
+    },
+    "k192": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 107,
+      "image_sha256": "6ff87770de2973d105136dfc112f318a758b5e92010c1002b83d0aefdeff445c",
+      "reasons": [
+        "The fairy wand and crafts are missing from the image.",
+        "The gifts are not clearly present as the main subject of the image."
+      ],
+      "fix": "Revise the prompt to explicitly request a fairy wand and crafts to be included in the image. Emphasize that the gifts (remote control car, fairy wand, chess set, crafts) should be the primary focus of the composition."
+    },
+    "k193": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 355,
+      "tokens_out": 249,
+      "image_sha256": "c351105f599d2c041a3703616976d14fbe757164dc450a1a51dc61503e1b7236",
+      "reasons": [
+        "The 'gift' is not clearly visible as the main subject. While there's a present on the bed, the unicorn is the dominant focus.",
+        "Tech gadgets are present, but not 'clearly present as the main subject' alongside the unicorn. They are more background elements.",
+        "There are symbols/designs on the bedspread that could be interpreted as letters/numbers, potentially violating the 'Must not show' rule."
+      ],
+      "fix": "Revise the prompt to emphasize the gift as a central element, perhaps by specifying its size, placement, and visual prominence.  Also, explicitly state that the tech gadgets should be *equally* prominent with the unicorn. Add 'no symbols, patterns resembling letters or numbers' to the 'Must not show' list.  For example: 'A brightly lit room with a unicorn and a large, beautifully wrapped gift as the main subjects. Several tech gadgets are prominently displayed alongside the unicorn and gift. No people, faces, signatures, watermarks, letters, numbers, text, or logos. No symbols or patterns resembling letters or numbers.' "
+    },
+    "k194": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 358,
+      "tokens_out": 239,
+      "image_sha256": "2cd284b2c22637ae92bb16984d38b78bc4492516b5a90e8286192ec522e2cd95",
+      "reasons": [
+        "The prompt asks for 'the gift' to be the main subject, but it's unclear *what* the gift is. It's a room full of items, but nothing is specifically highlighted as a gift.",
+        "While science experiments are present, they aren't the *main* focus. The image feels more generally 'science-themed room' than 'science experiments as the main subject'.",
+        "Comic books and a coding kit are not clearly visible. There are books, but they aren't obviously comic books. There's no coding kit.",
+        "There are shapes on the books that look like letters."
+      ],
+      "fix": "Revise the prompt to be more specific about the gift. For example: 'A brightly wrapped gift box surrounded by science experiments, comic books, and a coding kit. The gift is the main focus of the image.'  Also, explicitly request 'comic books' and 'a coding kit' to be visible. Add 'no writing on books' to the 'must not show' list."
+    },
+    "k195": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 117,
+      "image_sha256": "0e5adebcf9599b9bf427b0d01db29af09fbb1fa3471cb6072b65cda9746217e2",
+      "reasons": [
+        "The image does not show the gift, filament, or fishing rod as requested in the 'Must show' section.",
+        "The image shows pictures on the wall that contain elements that could be interpreted as letters or numbers."
+      ],
+      "fix": "Revise the prompt to explicitly state the inclusion of a gift, filament, and fishing rod as the main subjects. Add 'no pictures on the wall' to the 'Must not show' section."
+    },
+    "k196": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 351,
+      "tokens_out": 166,
+      "image_sha256": "87d420decabe72cabda0ada2ac4c0a4ab37da098a1699eb800d9cb1c2dcd58bb",
+      "reasons": [
+        "The image does not show a gift or tracks as the main subject. It depicts a cozy room with a bed and window, but lacks the specified elements.",
+        "There is text visible on the papers hanging on the wall and on the window sill."
+      ],
+      "fix": "Revise the prompt to explicitly request a gift and tracks as the central focus of the image. Add negative prompts to reinforce the exclusion of text, such as 'no text', 'no writing', 'no labels'. For example: 'A gift and tracks in a cozy room, warm lighting, detailed illustration, no text, no signatures, no watermarks, no people, no faces, no logos'."
+    },
+    "k197": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 352,
+      "tokens_out": 202,
+      "image_sha256": "f7a48390d33b77c6425848371258a35e45e13fc95c57f238953bd3f336bd393b",
+      "reasons": [
+        "There is a clock visible in the window, which could be interpreted as a number/letter. There are also books with titles on the spines, which could be considered text. The tea set is present, but not clearly the *main* subject - the overall scene is very busy and the focus is diffused.",
+        "The image is very detailed and busy, making it hard to focus on the tea set as the main subject."
+      ],
+      "fix": "Revise the prompt to emphasize the tea set as the primary focus. Add negative prompts to specifically exclude clocks, book titles, and overly detailed backgrounds. For example: 'A cozy scene featuring a beautiful tea set as the main subject, resting on an open book. Warm lighting, soft focus. --no clock, text, book titles, busy background, people, faces, signatures, watermarks, logos' "
+    },
+    "k198": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 357,
+      "tokens_out": 93,
+      "image_sha256": "b97e8981c845704960a789a343e2742f1aae07b7288d2ab867406ab63d25062b",
+      "reasons": [
+        "The gift and camping gear are missing.",
+        "There is a face present in the image."
+      ],
+      "fix": "Revise the prompt to explicitly include 'a gift box' and 'camping gear (tent, backpack, lantern)' in the scene. Add 'no faces' to the 'must not show' list."
+    },
+    "k199": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 354,
+      "tokens_out": 180,
+      "image_sha256": "eccedd95e2b5cc454956628858712ad2397d74e567ed280188a46d659a3ae1d1",
+      "reasons": [
+        "The image shows what appears to be a drawing on the easel, which could be interpreted as 'letters' or 'text' depending on the content. While not explicit words, it violates the 'Must not show' rule.",
+        "The image does not clearly show a Lego set as the gift. It's built *from* Lego, but the gift itself isn't apparent.",
+        "There are small details on the wall that could be interpreted as logos or markings."
+      ],
+      "fix": "Revise the prompt to specifically request an empty canvas on the easel. Add 'a boxed Lego set' to the 'Must show' list to ensure the gift is clearly visible. Add 'no decorative wall markings' to the 'Must not show' list."
+    },
+    "k200": {
+      "label": "g8",
+      "verdict": "RETRY",
+      "tokens_in": 361,
+      "tokens_out": 207,
+      "image_sha256": "814022f0586b58758e30e437c69643f70299840f6a0ca10f87463819b72b84b9",
+      "reasons": [
+        "The 3D printer is missing.",
+        "The gift is not clearly present as the main subject of the image. The superhero action figure is the main focus.",
+        "There are shapes on the wall that could be interpreted as letters or numbers."
+      ],
+      "fix": "Revise the prompt to specifically emphasize the gift as the main subject and include the 3D printer. Add 'abstract shapes' to the 'must not show' list to avoid potential letter/number interpretations. For example: 'A brightly lit gift box with superhero action figures inside, a 3D printer in the background, and a star chart visible. Must not show: signatures, watermarks, people, faces, logos, letters, numbers, text, abstract shapes.'"
+    }
+  }
+}

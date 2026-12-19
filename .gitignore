@@ -26,3 +26,6 @@ __marimo__/
 
 # HW2: keep the homework run drivers, logs and evidence
 !hw2/runs/
+
+# HW3: same — drivers, logs, run state and judge evidence
+!hw3/runs/

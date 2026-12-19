@@ -1,0 +1,47 @@
+{
+  "run_id": "hw3-pilot1",
+  "judge_usd_per_million": {
+    "input_per_m": 0.1,
+    "output_per_m": 0.3
+  },
+  "tokens_in": 1290,
+  "tokens_out": 282,
+  "judge_usd": 0.0002,
+  "accepted": 2,
+  "reviewed": 3,
+  "pass_rate": 0.6667,
+  "floor": 0.7,
+  "below_floor": true,
+  "reviews": {
+    "k01": {
+      "label": "pilot",
+      "verdict": "PASS",
+      "tokens_in": 428,
+      "tokens_out": 81,
+      "image_sha256": "fe3f1bdef4afa95eeb6b8d8d04384c61f9e5318f5555a27cc89476087cb0dfef",
+      "reasons": [],
+      "fix": "The illustration successfully meets all criteria. The telescope is the clear hero object, and no prohibited elements (people, faces, lettering, logos) are present."
+    },
+    "k02": {
+      "label": "pilot",
+      "verdict": "PASS",
+      "tokens_in": 432,
+      "tokens_out": 86,
+      "image_sha256": "11ed6b3abd1ac8b9c9d9fbd8afca24dc6f7deafcbc0f6bf3418948c8afdfdaa4",
+      "reasons": [],
+      "fix": "The illustration successfully meets all requirements of the brief. The wooden train set is the clear hero object, and no prohibited elements (people, faces, lettering, logos) are present."
+    },
+    "k03": {
+      "label": "pilot",
+      "verdict": "RETRY",
+      "tokens_in": 430,
+      "tokens_out": 115,
+      "image_sha256": "903e5821d7abe9f7ce9dbfd11209ea58ba26ddd2e16594f19660df2b6dac8724",
+      "reasons": [
+        "There is lettering/signature in the bottom left corner.",
+        "The robot is a fully assembled robot, not a kit."
+      ],
+      "fix": "Revise the prompt to specifically request a *disassembled* robot kit, with parts scattered around, and to explicitly state 'no signatures or lettering'."
+    }
+  }
+}

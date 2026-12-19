@@ -1,0 +1,12 @@
+Nebius CLI profile: luca-nebius-cloud
+Jobs project: project-e00a42bqpr001t9e1sh1fr
+Bucket access verified: plum-gull-bucket-1 (eu-north1)
+Storage profile: default
+Storage credential source: shared-credentials-file
+Subnet: project default
+pilot: COMPLETED · 6.5 min · 0.2457 USD
+
+run loop done · outcome: completed
+jobs: 1 · peak parallel: 1 · GPU 0.2457 USD
+pilot  aijob-e00wv3t1cmz3bh67a8  COMPLETED
+pilot: COMPLETED · 3/3 illustrations in the bucket
