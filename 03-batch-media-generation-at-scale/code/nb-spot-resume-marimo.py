@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.26.0"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium", app_title="3.2 · Spot Resume (marimo)")
 
 
@@ -47,6 +47,7 @@ def _(mo):
       original fingerprint changed (`regenerated_count` stays 0 — by construction);
     - you can read the GPU savings for the two attempts from `summary.json`.
     """)
+    return
 
 
 @app.cell
@@ -54,6 +55,7 @@ def _(mo):
     mo.md("""
     ## 0. Setup
     """)
+    return
 
 
 @app.cell
@@ -111,6 +113,7 @@ def _():
 def _(CODE):
     for _f in ("batch_jobs.py", "lesson_runs.py", "spot_resume.py", "pause_worker.py"):
         assert (CODE / _f).is_file(), f"{_f} not found next to this notebook (the guide's Setup)"
+    return
 
 
 @app.cell
@@ -136,6 +139,7 @@ def _(mo, sys):
         ),
     )
     sys.executable
+    return
 
 
 @app.cell
@@ -160,6 +164,7 @@ def _(mo, os):
     The CLI checks happen inside the live cells — the setup cell verifies profile,
     project and bucket as soon as you arm `run_live`.
     """)
+    return
 
 
 @app.cell
@@ -173,6 +178,7 @@ def _(mo):
     https://docs.nebius.com/compute/resources/pricing). The saved summary keeps the
     rates used on the run.
     """)
+    return
 
 
 @app.cell
@@ -190,7 +196,7 @@ def _(mo, os):
         value=5, start=1, stop=24, step=1, label="Pause after this many saved pictures",
     )
     spot_rate = mo.ui.number(
-        value=0.79, start=0.01, step=0.01, label="Spot rate (USD per H100-hour)",
+        value=2.28, start=0.01, step=0.01, label="Spot rate (USD per H100-hour)",
     )
     regular_rate = mo.ui.number(
         value=4.50, start=0.01, step=0.01, label="On-demand rate (USD per H100-hour)",
@@ -213,6 +219,7 @@ def _(mo):
     the fifth picture. Offline, every paying cell stops with a note. After the run:
     the **Clean up** cell, then `nebius ai job list` — nothing running.
     """)
+    return
 
 
 @app.cell
@@ -248,6 +255,7 @@ def _(mo):
     After a kernel restart, rerun live setup on this computer to resume the
     unfinished run.
     """)
+    return
 
 
 @app.cell
@@ -307,6 +315,7 @@ def _(mo):
     allocated until you cancel the Job — a real Spot interruption can happen between
     any two pictures.
     """)
+    return
 
 
 @app.cell
@@ -350,6 +359,7 @@ def _(
         mo.md("⏸️ `emma.png` appears here once the first five pictures are in the bucket."),
     )
     mo.image(src=str(_png), width=240)
+    return
 
 
 @app.cell
@@ -363,6 +373,7 @@ def _(mo):
     locally). Emma's picture is already durable even though her Job stopped. An
     incomplete upload stays eligible for recovery.
     """)
+    return
 
 
 @app.cell
@@ -395,6 +406,7 @@ def _(
 def _(before, kids, mo):
     _saved = [kid["name"] for kid in kids if kid["id"] in before]
     mo.md(f"Saved before resume: **{', '.join(_saved)}** ({len(before)} pictures)")
+    return
 
 
 @app.cell
@@ -405,6 +417,7 @@ def _(mo):
     The second Job receives only these rows and writes to `resume/`, so we can tell
     which worker drew each picture.
     """)
+    return
 
 
 @app.cell
@@ -452,6 +465,7 @@ def _(mo):
     removed the completed children and the second worker uses a separate folder;
     these assertions verify that the worker followed that plan.
     """)
+    return
 
 
 @app.cell
@@ -513,6 +527,7 @@ def _(mo):
     difference for equal GPU time; an uninterrupted regular Job could finish in a
     different time. Storage is excluded.
     """)
+    return
 
 
 @app.cell
@@ -557,6 +572,7 @@ def _(
 
     Basis: {_cost['basis']} · {report['completed']} of 25 pictures accounted for.
     """)
+    return
 
 
 @app.cell
@@ -568,6 +584,7 @@ def _(mo):
     Job — normally both already terminal). After a kernel restart, rerun live setup
     with the same run name first so this kernel knows the receipts again.
     """)
+    return
 
 
 @app.cell
@@ -591,6 +608,7 @@ def _(cancel_and_wait, cleanup_live, first_job, mo, resume_job):
     )
     for _label, _job_id in {"first": first_job, "resume": resume_job}.items():
         print(_label, _job_id, cancel_and_wait(_job_id, _label))
+    return
 
 
 if __name__ == "__main__":
