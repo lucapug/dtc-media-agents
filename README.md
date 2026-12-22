@@ -72,12 +72,12 @@ All times are CET. Modules run Monday to Sunday. More on this cohort: [cohorts/2
 | Mon 7 - Sun 13 Dec 2026 | [**Module 2: Multi-Agent Media Workflows**](02-multi-agent-media-workflows/README.md) | Homework 2, due Mon 21 Dec |
 | Mon 14 - Sun 20 Dec 2026 | [**Module 3: Batch Media Generation at Scale**](03-batch-media-generation-at-scale/README.md) | Homework 3, due Mon 21 Dec |
 | Mon 21 - Sun 27 Dec 2026 | [**Module 4: Evaluation, Observability and Production**](04-evaluation-observability-production/README.md) | |
-| Thu 7 Jan 2027 | [Capstone submission, Attempt 0](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/capstone0) | Capstone |
-| Tue 12 Jan 2027 | Peer review, Attempt 0 | Capstone |
-| Fri 15 Jan 2027 | Capstone submission, Attempt 1 | Capstone |
-| Fri 22 Jan 2027 | Peer review, Attempt 1 | Capstone |
-| Fri 29 Jan 2027 | Capstone submission, Attempt 2 | Capstone |
-| Fri 5 Feb 2027 | Final peer review, Attempt 2 | Capstone |
+| Thu 7 Jan 2027 | [Capstone Project (Attempt 0)](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/capstone0) and [Research Project (Attempt 0)](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/research-attempt-0) | Capstone |
+| Tue 12 Jan 2027 | Peer review (Attempt 0) | Capstone |
+| Fri 15 Jan 2027 | [Capstone Project (Attempt 1)](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/project-attempt-1) and [Research Project (Attempt 1)](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/research-attempt-1) | Capstone |
+| Fri 22 Jan 2027 | Peer review (Attempt 1) | Capstone |
+| Fri 29 Jan 2027 | [Capstone Project (Attempt 2)](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/project-attempt-2) and [Research Project (Attempt 2)](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/research-attempt-2) | Capstone |
+| Fri 5 Feb 2027 | Peer review (Attempt 2) | Capstone |
 
 All session recordings are collected in the [YouTube playlist](https://www.youtube.com/playlist?list=PLC73BZc0zZKM).
 
@@ -145,7 +145,7 @@ Mon 21 - Sun 27 Dec 2026 · Measure → Improve → Understand → Decide
 
 ### [Capstone Project](/projects)
 
-Choose the Standard track to build a media generation system or the Research track to run an experiment. Both tracks generate media on Nebius Serverless AI and publish the source code. The [project ideas](projects/ideas.md) can help you choose what to build. Check the [project evaluation criteria](projects/README.md#project-evaluation-criteria) for your track. The first deadline is Thu 7 Jan 2027 ([Attempt 0](https://datatalks.club/courses/production-ai-agents-generative-media/2026/project/capstone0)). Choose a submission attempt and complete three peer reviews by its review deadline.
+Choose the Standard track to build a media generation system or the Research track to run an experiment. Both tracks generate media on Nebius Serverless AI and publish the source code. The [project ideas](projects/ideas.md) can help you choose what to build. Check the [project evaluation criteria](projects/README.md#project-evaluation-criteria) for your track. The first deadline is Thu 7 Jan 2027 for both tracks. Choose a submission attempt and complete three peer reviews by its review deadline.
 
 <p align="center">
   <img src="images/capstone-requirements.png" alt="Capstone requirements: an agent with 2+ tools, an async GPU workload, assets in object storage, an eval suite, tracing, an SLO, a cost report, and proof that a killed run resumes without redoing finished work" width="100%">

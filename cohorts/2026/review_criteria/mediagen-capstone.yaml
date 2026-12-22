@@ -103,7 +103,7 @@ criteria:
   - points: 2
     text: "The public MIT repository includes pinned versions, inputs, and instructions to reproduce the run, including how to configure the model API and object storage."
 - id: presentation
-  title: Presentation
+  title: Sharing your project
   type: scale
   options:
   - points: 0

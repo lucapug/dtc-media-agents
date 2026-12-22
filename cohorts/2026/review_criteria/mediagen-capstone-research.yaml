@@ -1,6 +1,8 @@
 slug: mediagen-capstone-research
 title: Production AI Agents for Generative Media Research capstone
-description: 'The five experiment criteria are scored from 0 to 4. Presentation is scored from 0 to 2. The maximum is 22 points.'
+description: >-
+  These criteria are a draft for the first Research track. Share your idea and
+  feedback in #course-ai-mediagen. The maximum is 24 points.
 criteria:
   - id: question-and-hypothesis
     title: Question and hypothesis
@@ -52,8 +54,16 @@ criteria:
         text: "The repository or conclusions are incomplete. A reviewer is missing inputs, settings, instructions or an explanation of the experiment's limits."
       - points: 4
         text: "The public repository includes the inputs or a reproducible sample, pinned settings and run instructions. The conclusions follow from the evidence and explain its limits."
+  - id: nebius-serverless-ai
+    title: Running the experiment on Nebius Serverless AI
+    type: scale
+    options:
+      - points: 0
+        text: "The submission does not show a media generation run on Nebius Serverless AI."
+      - points: 2
+        text: "The submission shows a run that generated media for the experiment on Nebius Serverless AI and identifies the Job or Endpoint used."
   - id: presentation
-    title: Presentation
+    title: Sharing your project
     type: scale
     options:
       - points: 0
