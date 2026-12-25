@@ -240,8 +240,11 @@ def _(Image, ImageOps, cases, evidence, io, mo, review):
             for _x, _path in zip((0, 520), _files, strict=True):
                 with Image.open(_path) as _picture:
                     _pair.paste(ImageOps.contain(_picture, (512, 512)), (_x, 0))
+            # JPEG, not PNG: marimo's static export silently drops a cell's whole
+            # output once its size crosses a cap; four PNG pairs can cross it,
+            # especially from a fetched run with larger renders.
             _buf = io.BytesIO()
-            _pair.save(_buf, format="PNG")
+            _pair.save(_buf, format="JPEG", quality=85)
             _slide = [
                 _head,
                 mo.image(src=_buf.getvalue(), width=860),

@@ -58,10 +58,13 @@ def _(mo):
 
 @app.cell
 def _():
+    import io
     import json
     import os
     import sys
     from pathlib import Path
+
+    from PIL import Image
 
     NB_DIR = Path(__file__).parent
     MODULE = NB_DIR.parent
@@ -71,7 +74,7 @@ def _():
 
     import media_quality as quality
 
-    return DATA, MODULE, NB_DIR, Path, RUNS, json, os, quality, sys
+    return DATA, Image, MODULE, NB_DIR, Path, RUNS, io, json, os, quality, sys
 
 
 @app.cell
@@ -152,12 +155,18 @@ def _(mo):
 
 
 @app.cell
-def _(mo, reference):
-    mo.image(src=str(reference), width=280)
+def _(Image, io, mo, reference):
+    # Thumbnails, not file paths: marimo's static export silently drops a cell's
+    # whole output once its size crosses a cap (~3 MB did, one image does not).
+    with Image.open(reference) as _im:
+        _im.thumbnail((280, 280))
+        _buf = io.BytesIO()
+        _im.convert("RGB").save(_buf, format="JPEG", quality=90)
+    mo.image(src=_buf.getvalue(), width=280)
 
 
 @app.cell
-def _(golden, labels, mo):
+def _(Image, golden, io, labels, mo):
     _blocks = []
     label_fields = {}
     for _row in golden:
@@ -171,12 +180,16 @@ def _(golden, labels, mo):
             )
         _note = mo.ui.text(value=labels[_key].get("note", ""), label="note", full_width=True)
         label_fields[_key] = {**_fields, "note": _note}
+        with Image.open(_row["image"]) as _im:
+            _im.thumbnail((512, 512))
+            _buf = io.BytesIO()
+            _im.convert("RGB").save(_buf, format="JPEG", quality=88)
         _blocks.append(
             mo.vstack(
                 [
                     mo.md(f"**{_key}**"),
                     mo.plain_text(_row["brief"]),
-                    mo.image(src=str(_row["image"]), width=360),
+                    mo.image(src=_buf.getvalue(), width=512),
                     mo.hstack(list(_fields.values()), widths="equal"),
                     _note,
                 ]
