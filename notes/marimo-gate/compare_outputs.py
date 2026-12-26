@@ -37,7 +37,7 @@ def official(nb):
     for c in nb["cells"]:
         if c["cell_type"] != "code":
             continue
-        texts, tables, images = [], [], 0
+        texts, tables, images, markdowns = [], [], 0, []
         for o in c.get("outputs", []):
             if o.get("output_type") == "stream":
                 t = o["text"] if isinstance(o["text"], str) else "".join(o["text"])
@@ -57,18 +57,23 @@ def official(nb):
                     if body and all(r[0] == str(i) for i, r in enumerate(body)):  # a plain RangeIndex
                         body = [r[1:] for r in body]
                     tables.append(body)
+                elif "text/markdown" in d:
+                    markdowns.append(d["text/markdown"])
                 elif "text/plain" in d:
                     texts.append(d["text/plain"] if isinstance(d["text/plain"], str) else "".join(d["text/plain"]))
-        cells.append({"texts": texts, "tables": tables, "images": images})
+        cells.append({"texts": texts, "tables": tables, "images": images, "markdowns": markdowns})
     return cells
 
 
 def port(page):
     state = [s for s in re.findall(r'<script data-marimo="true">(.*?)</script>', page, re.S) if '"session"' in s][-1]
     mount, _ = json.JSONDecoder().raw_decode(state[state.find("Object.freeze(") + 14 :])
+    code_of = {c["id"]: c["code"] for c in mount["notebook"]["cells"]}
     cells = []
     for c in mount["session"]["cells"]:
-        texts, tables, images = [], [], 0
+        if re.match(r'\s*mo\.md\(\s*"""', code_of[c["id"]]):
+            continue  # lesson prose: in the official notebook it is a markdown cell, with no output
+        texts, tables, images, markdowns = [], [], 0, []
         for e in c["console"]:
             texts.append(TS.sub("<ts> INFO ", str(e.get("text", e))).rstrip("\n"))
         for o in c["outputs"]:
@@ -77,6 +82,12 @@ def port(page):
                 images += 1
                 continue
             h = d.get("text/html", "")
+            if "text/markdown" in d:
+                markdowns.append(d["text/markdown"])
+                continue
+            stacked = re.search(r'<span class="markdown [^"]*">(.*?)</span></div>\s*$', h, re.S)
+            if stacked:  # a markdown block stacked under text blocks in one output
+                markdowns.append(f'<span class="markdown prose dark:prose-invert contents">{stacked.group(1)}</span>')
             if "data:image/png" in h:
                 images += h.count("data:image/png")
                 continue
@@ -90,18 +101,28 @@ def port(page):
                 t = html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))
                 if t.strip():
                     texts.append(t)
-        cells.append({"texts": texts, "tables": tables, "images": images})
+        cells.append({"texts": texts, "tables": tables, "images": images, "markdowns": markdowns})
     return cells
 
 
+def rendered(source):
+    """Official markdown shown with IPython's Markdown, rendered the way marimo renders it."""
+    import marimo as mo
+
+    return mo.md(source)._repr_html_()
+
+
 a, b = official(json.load(open(sys.argv[1]))), port(open(sys.argv[2]).read())
-off = [c for c in a if c["texts"] or c["tables"] or c["images"]]
-prt = [c for c in b if c["texts"] or c["tables"] or c["images"]]
+off = [c for c in a if c["texts"] or c["tables"] or c["images"] or c["markdowns"]]
+prt = [c for c in b if c["texts"] or c["tables"] or c["images"] or c["markdowns"]]
 ok = len(off) == len(prt)
 print(f"official: {len(off)} cells with output | port: {len(prt)}")
 for i, (x, y) in enumerate(zip(off, prt)):
-    tx = [t.rstrip("\n") for t in x["texts"]]
-    ty = [t.rstrip("\n") for t in y["texts"]]
+    tx = ["\n".join(t.rstrip("\n") for t in x["texts"])]
+    ty = ["\n".join(t.rstrip("\n") for t in y["texts"])]  # one cell's printed output is one block
+    SCANNED = re.compile(r'"scanned_at": "[^"]+"')  # the scan's own timestamp
+    tx = [SCANNED.sub('"scanned_at": "<ts>"', t) for t in tx]
+    ty = [SCANNED.sub('"scanned_at": "<ts>"', t) for t in ty]
     if len(tx) == len(ty) and all(re.sub(r"\s+", " ", x) == re.sub(r"\s+", " ", y) for x, y in zip(tx, ty)):
         tx = ty  # a dict shown by a pretty printer: same repr, other line breaks
     if tx != ty:
@@ -119,10 +140,20 @@ for i, (x, y) in enumerate(zip(off, prt)):
             if len(r) != len(vals) or not all(same(p, q) for p, q in zip(r, vals)):
                 ok = False
                 print(f"MISMATCH row: official={r} port={rec}")
+    tidy = lambda m: re.sub(r"\s+", " ", re.sub(r' id="[^"]*"', "", m)).strip()
+    mx = [tidy(rendered(m)) for m in x["markdowns"]]
+    my = [tidy(m) for m in y["markdowns"]]
+    if mx != my:
+        ok = False
+        print(f"MISMATCH markdown, output cell {i}: {len(mx)} vs {len(my)} blocks")
+        for p, q in zip(mx, my):
+            if p != q:
+                k = next((n for n, (c1, c2) in enumerate(zip(p, q)) if c1 != c2), min(len(p), len(q)))
+                print(f"  first difference at {k}: official=...{p[max(0, k - 80):k + 160]!r} port=...{q[max(0, k - 80):k + 160]!r}")
     if x["images"] != y["images"]:
         ok = False
         print(f"MISMATCH images, output cell {i}: {x['images']} vs {y['images']}")
 print("GATE:", "IDENTICAL" if ok else "DIFFERENT")
 for i, (x, y) in enumerate(zip(off, prt)):
-    print(f"  cell {i}: {len(x['texts'])} text blocks, {len(x['tables'])} tables, {x['images']} images")
+    print(f"  cell {i}: {len(x['texts'])} text blocks, {len(x['tables'])} tables, {x['images']} images, {len(x['markdowns'])} markdown blocks")
 sys.exit(0 if ok else 1)
