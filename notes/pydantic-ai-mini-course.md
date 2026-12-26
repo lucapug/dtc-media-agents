@@ -430,8 +430,10 @@ in, memory that carries across sessions, sub-agents, context management for long
 execution that survives a restart. [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/)
 (`pydantic-ai-harness`) is the official library for that "around the loop", shipped as one
 primitive: a **capability**, a self-contained unit of agent behavior you add to
-`capabilities=[...]` on any agent. There are 100+ of them, and complete agents like `Coder` and
-`Researcher` are themselves combinations of capabilities.
+`capabilities=[...]` on any agent. There are 100+ of them, and complete agents like `Coder`,
+`Freehand` and `Researcher` are themselves combinations of capabilities. Both the Harness and Pax
+reached **1.0** on 18 December 2026; the subsections from *Pax* down summarize the
+[1.0 announcement](https://pydantic.dev/articles/pax-harness-1-0).
 
 ```python
 from pydantic_ai import Agent
@@ -451,15 +453,16 @@ Four layers carry the idea; each package installs the one it is built on (`pydan
 | --- | --- | --- | --- |
 | Pydantic AI | `pydantic-ai` | The loop, models from every provider, tools, structured output, the capability system | Building an agent or an LLM feature |
 | Harness | `pydantic-ai-harness` | The SDK for a harness of your own: workspaces, file/shell tools, memory, sub-agents, context management | The agent must edit files, run commands, remember, delegate, or keep working through long runs |
-| `Coder` | in the Harness | A ready-made coding agent in one capability; you supply the workspace and any guardrails | You want a coding agent in your own code, to extend or swap parts |
-| Pax | `pydantic-ai-pax` | The TUI in front of `Coder`, and a terminal interface for *any* Pydantic AI agent | You want to *use* a coding agent, or run your own agent in a terminal |
+| `Coder`, `Freehand` | in the Harness | Ready-made coding agents in one capability: `Coder` batteries-included, `Freehand` one `shell` tool and ~400 tokens; you supply the workspace and any guardrails | You want a coding agent in your own code, to extend or swap parts |
+| Pax | `pydantic-ai-pax` | The plugin-based TUI in front of `Coder`, and a terminal interface for *any* Pydantic AI agent | You want to *use* a coding agent, or run your own agent in a terminal |
+| Code Puppy, Prism, Paxie | separate packages | Applications built on top: a Pax distribution, a PR autoreviewer, a swarm orchestrator (preview in January) | You want the shape of a finished product, or to run one |
 
 ```mermaid
 flowchart TD
     PAI["pydantic-ai<br/>the loop: models, tools, output types"]
     H["pydantic-ai-harness<br/>capabilities: workspace, memory, safety, context"]
-    C["Coder<br/>ready-made coding agent (one capability)"]
-    P["Pax (beta)<br/>terminal TUI or headless"]
+    C["Coder · Freehand<br/>ready-made coding agents (one capability each)"]
+    P["Pax 1.0<br/>terminal TUI or headless"]
     H -- "installs" --> PAI
     C -- "a combined capability of" --> H
     P -- "fronts" --> C
@@ -533,7 +536,8 @@ touching the harness.
 Reuse order, cheapest-first:
 
 - **Workspace as the safety dial**: `LocalWorkspace` on the home server for trusted work; a
-  container or micro-VM workspace when the agent must not touch the host. Harness files (shell
+  container, micro-VM or cloud workspace when the agent must not touch the host (in Pax:
+  `/workspace`, see below). Harness files (shell
   job logs, spilled tool outputs) land in `.pydantic-ai-harness/` in the working directory,
   git-ignored.
 - **`Memory` + `Skills`**: remembers across sessions (namespaced, bounded prompt injection,
@@ -562,22 +566,30 @@ verdict in a comment is prose); the egress allowlist stays a proxy (workspaces a
 not network policy); the resident reviewer stays a plain core agent with `output_type` — a judge
 needs no harness.
 
-### Pax: the interface layer (beta)
+### Pax: the interface layer
 
 Pax is the terminal TUI built on `Coder` — and, via `pax --agent my_module:agent`, a terminal for
-any Pydantic AI agent. Status: **beta, on the road to 1.0 alongside the Harness**. Install:
-`uv tool install pydantic-ai-pax`.
+any Pydantic AI agent. Status: **1.0, stable** (`pydantic-ai-pax`, shipped 18 December 2026 with
+Harness 1.0; it went through a public November beta first). Try it without installing:
+`uvx pydantic-ai-pax`; keep it with `uv tool install pydantic-ai-pax`.
 
 - By default Pax runs commands and edits files **as you, with no sandbox and no approval step** —
-  trusted projects only, or `/sandbox`.
-- **Everything is a plugin, the coding agent included**: `/plugins` toggles `coder`, `ask_user`,
-  `repo_context`, `compaction`, `refinement`, `persistence`, `mcp`, `notifications`,
-  `observability`; add more from Git or by import path. Sandboxes and workspaces are plugins too.
-- **Any model, any account**: `/model` switches mid-conversation; ChatGPT and GitHub Copilot
-  logins need no API key; multiple accounts per provider; **fallback chains** (`chain:NAME`,
-  built on core `ModelFallback`) skip a failing model mid-run.
-- **Run it in a sandbox**: `/sandbox` moves the conversation into a local micro-VM or a hosted
-  sandbox, your branch and uncommitted changes carried over; `!` runs your own command inside it.
+  trusted projects only, or a `/workspace` sandbox.
+- **Everything is a plugin, even the coding agent**. `/plugins` toggles `coder`, `ask_user`,
+  `compaction`, `repo_context`, `persistence`, `mcp`, `planning`, `detect_loops`, `github`,
+  `browser`, `slack` and the rest; `/plugins disable coder` strips every file and shell tool and
+  leaves a clean, toolless chat client. Each plugin is a type-safe wrapper over one or more
+  Capabilities, bundling tools, instructions, lifecycle hooks, slash commands and status-bar
+  widgets. The `plugin_loading` plugin is on by default: Pax can write a new Python plugin for
+  itself mid-session, load its tools at once, or `/reload` after an edit.
+- **Any model, any account**: `/model` switches mid-conversation; `/login github-copilot` and
+  `/login openai-codex` use subscriptions you already pay for, no API key; several accounts per
+  provider roll over on rate limits; **fallback chains** (`chain:NAME`, built on core
+  `ModelFallback`) skip a failing model mid-run.
+- **`/model add` reaches your own GPU box**: pick `openai-compatible` (vLLM, SGLang, LiteLLM,
+  Ollama, llama.cpp) or `anthropic-compatible`, give a server URL and optional token; Pax reads
+  `/v1/models`, picks up the context window when the server advertises it, and the models appear
+  in the `/model` picker. A 3090 running vLLM becomes one more entry beside the paid providers.
 - **Nothing gets lost**: sessions auto-save (`/resume`, `pax -c`); `Esc Esc` rewinds to an
   earlier prompt (file changes are not undone); `/fork PROMPT` runs a background copy; `/compact`
   frees the window; `/usage` and `/cost` show spend.
@@ -585,25 +597,226 @@ any Pydantic AI agent. Status: **beta, on the road to 1.0 alongside the Harness*
   plus the nearest `.env` at startup (shell variables win; `PYTHON_DOTENV_DISABLED=1` skips it).
 - **From TUI to deployment**: prototype in the TUI, then deploy the same agent object — `pax -p`
   for one headless prompt, `open_stock_agent(...)` for Pax's coding agent inside your Python, or
-  plain `agent.run` in a service. `pax --web` (alpha) drives sessions from a browser.
+  plain `agent.run` in a service. *(Beta-docs behaviour, not restated in the 1.0 article: check
+  `/help` on your version.)*
 
 That last bullet is the Pax thesis for Home Factory: the thing you chat with and the thing you
 ship are the same object — the TUI is a front end, not a fork.
 
+### Remote sandboxes: `/workspace`
+
+The author's favourite 1.0 feature, born from running 50–100 agents a day: every one of them
+wants cores to run `pytest`, and on one laptop that "burns a hole straight through your table".
+The `Workspace` abstraction makes file and shell tools target either the local disk or one of ten
+sandbox providers (Modal, E2B, Daytona, Boxd, OpenSandbox, Render, Sprites, Kubernetes, plus local
+Smol and BoxLite micro-VMs) — the same tools, a different place to run.
+
+```mermaid
+flowchart LR
+    L["Laptop<br/>Pax TUI + agent loop<br/>0 tool calls"]
+    S["Remote sandbox<br/>edits, pytest, gh pr create"]
+    G[("GitHub")]
+    L -- "temporary git index → git bundle of the local delta" --> S
+    S -- "gRPC / WebSocket streams" --> L
+    S -. "egress proxy adds the token<br/>outside the VM" .-> G
+```
+
+- **The loop stays, the work leaves.** With `/workspace modal` (or `e2b`, `daytona`, …) the agent
+  loop and Code Mode orchestration run on your laptop; every edit, build, test and `!` command runs
+  in the sandbox.
+- **Byte for byte, untouched.** At boot Pax snapshots your branch *and* the uncommitted tree via a
+  temporary Git index, does a blobless clone in the sandbox and uploads a compact `git bundle` of
+  the delta — your checkout is never modified.
+- **Credentials stay out.** Git and `gh` log in automatically; on proxy-enabled providers (`e2b`,
+  `boxd`, `daytona`, `opensandbox`) your real GitHub token never enters the VM.
+- **Below the container**: Logfire's **Agent Sandboxes** give the Python glue an agent writes in
+  Code Mode an isolated Monty interpreter — millisecond cold starts, strict memory/CPU bounds, only
+  the tools you expose, traced beside the agent spans.
+
+For a home with a GPU and an electricity meter the shape is attractive in both directions: point
+`/workspace` at a cloud sandbox and the home machine only runs the loop; or expose the home model
+via `/model add` and keep inference off the paid providers.
+
+### Freehand: the bitter lesson
+
+The opposite pole from a batteries-included `Coder`. Microsoft's *Freehand* paper applies Rich
+Sutton's *Bitter Lesson* to harnesses: sprawling system prompts, dozens of bespoke tools and
+automatic compaction are **crutches for weak models that become cages for strong ones**. Stripped
+to a short prompt, one `shell` tool, a one-line per-turn meter and an editable `transcript.json`,
+a session starts with about **400 tokens** of context.
+
+Harness 1.0 ships this as the `Freehand` capability, and Pax as the `freehand` plugin
+(`/plugins enable freehand`, or `pax -x freehand` for one launch).
+
+- **The agent edits its own context.** `transcript.json` is an array of Pydantic AI messages; the
+  agent can base64-encode an image over `shell` and inject it as `BinaryContent` — no file-reading
+  or vision tool needed. `Freehand` validates and sanitizes each edit before the next turn and
+  reverts it if the model API rejects the broken entry.
+- **Pax's default is not the paper.** Out of the box the plugin replaces `coder`, automatic
+  `compaction` and Code Mode but *keeps* the surrounding harness: `/permissions` prompts
+  (`ask_user`), `hooks`, `repo_context`, MCP servers, `spend_limits`.
+- **Purist mode** (`purist` in `/plugins configure freehand`) holds off every context-shaping
+  plugin — including `ask_user` — leaving only prompt, `shell`, meter and transcript. Non-context
+  guards (`workspace`, `hooks`, `spend_limits`) stay on. Gated commands are then *denied* without
+  a prompt unless you opt into `/permissions full`: the article's own advice is sandbox only.
+- **It composes with `/workspace`**: the transcript lives inside the sandbox and is synced back
+  across the boundary before each turn.
+
+This is the counterweight to the rest of section 11, worth holding in mind together with it:
+capabilities are how you make an agent *safe and durable*, and every one you add is also context
+the model did not ask for. The right question per capability is "does it guard, or does it
+scaffold?" — guards stay, scaffolds are for the model you have, not the one you will have.
+
+### The capability map at 1.0
+
+The whole Harness fits one `capabilities=[...]` list. From the 1.0 announcement, a read-only
+repository auditor with sandboxed Code Mode, tiered compaction and tracing:
+
+```bash
+uv add "pydantic-ai-harness[codemode,anthropic]" logfire
+```
+
+```python
+import logfire
+from pydantic import BaseModel
+from pydantic_ai import Agent
+from pydantic_ai.capabilities import CompactionThreshold, LocalWorkspace
+from pydantic_ai_harness.code_mode import CodeMode
+from pydantic_ai_harness.compaction import ClearToolResults, SummarizingCompaction, TieredCompaction
+from pydantic_ai_harness.detect_loops import DetectLoops
+from pydantic_ai_harness.file_system import FileSystem
+from pydantic_ai_harness.tool_output_limits import ToolOutputLimits
+
+logfire.configure()
+logfire.instrument_pydantic_ai()
+
+class ReviewVerdict(BaseModel):
+    approved: bool
+    findings: list[str]
+
+reviewer = Agent(
+    "anthropic:claude-sonnet-5-5",
+    output_type=ReviewVerdict,
+    instructions=(
+        "Inspect the repository in read-only mode, check changed files for "
+        "correctness or security defects, and return a structured verdict."
+    ),
+    capabilities=[
+        LocalWorkspace(".", read_only=True),
+        FileSystem(read_only=True),
+        CodeMode(),                                   # tools called from Monty-sandboxed Python
+        CompactionThreshold(fraction=0.8),            # when to compact
+        TieredCompaction(                             # how: escalate only as needed
+            tiers=[ClearToolResults(), SummarizingCompaction()],
+            target_fraction=0.5,
+        ),
+        ToolOutputLimits(),
+        DetectLoops(),
+    ],
+)
+
+if __name__ == "__main__":
+    result = reviewer.run_sync("Audit recent changes for edge-case bugs.")
+    print(result.output)
+```
+
+Three things to notice, because they are the pattern for every Harness agent: the workspace is a
+capability (`LocalWorkspace` — swap it for `ModalSandbox` and nothing else changes); *when* to
+compact and *how* are two capabilities (`CompactionThreshold` + `TieredCompaction`, cheapest tier
+first); and read-only is set once on the workspace and the file tools, so absence does the
+guarding — the boundary principle again.
+
+The 100+ capabilities, by family (counts as listed in the announcement):
+
+| Family | Count | Members worth remembering |
+| --- | --- | --- |
+| Complete harnesses | 3 | `Coder`, `Freehand`, `Researcher` |
+| Workspaces and sandboxes | 15 | `LocalWorkspace` (core), 8 cloud providers, `DockerContainer`, `SmolSandbox`, `BoxLiteSandbox`, `SSHWorkspace`, `BubblewrappedWorkspace` |
+| Files and shell | 4 | `FileSystem`, `SmartSearch`, `Shell`, `AnnounceWorkingDirectory` |
+| Context management and Code Mode | 23 | `CodeMode`, `IPythonCodeMode`, `ToolOutputLimits`, `WarnOnCacheBusts`, core `Caching` and `ToolSearch`, plus a 14-class compaction suite (`SlidingWindowCompaction`, `RelevanceCompaction`, `InContextCompaction`, `ResetCompaction`, `WarnNearLimits`…) |
+| Reasoning, planning, delegation | 10 | core `Thinking`, `Planning`, `PlanMode`, `SubAgents`, `Peers`, `DynamicWorkflow`, `BackgroundTools`, `Timers` |
+| Knowledge, skills, memory | 9 | `Memory`, `Skills` (`SKILL.md` from `.agents/skills` and `.claude/skills`), `RepoContext`, `WorkLog`, `ConversationSearch` |
+| Control, guardrails, safety | 25 — the largest family | `Permissions`, `SpendLimits`, `ToolBudgets`, `DetectLoops`, `AskUser`, `ToolCallJudge`, `TrajectoryJudge`, `RequireVerification`, `PromptInjectionDefender`, input/output/tool/stream `Guardrail`s |
+| Web, browsing, computer use | 13 | core `WebSearch`/`WebFetch`, `PlaywrightBrowser`, `CDPBrowser`, `BrowserUse`, `ComputerUse`, several search providers |
+| Integrations | 17 | core `MCP` and `ImageGeneration`, `GitHub`, `Slack`, `Linear`, `Notion`, `GoogleWorkspace`, `LogfireMCP`… |
+| Self-extension | 2 | `CapabilityCreation` (an agent authors, validates and hot-loads new capabilities), `DynamicOutput` |
+| Durability, persistence, routing | 15+ | `StepPersistence` (SQLite/Postgres/MongoDB stores), `ModelRouter`, `ModelFallback`, `ManagedPrompt`, durable execution on DBOS, Temporal, Prefect and 8 more, experimental ACP |
+
+### The 1.0 ecosystem around the Harness
+
+```mermaid
+flowchart TD
+    A["Pydantic AI · Monty · Logfire"]
+    H["Pydantic AI Harness 1.0<br/>100+ capabilities, semver"]
+    A --> H
+    H --> P["Pax 1.0<br/>coding agent + TUI"]
+    H --> PR["Prism<br/>PR autoreviewer"]
+    H --> PX["Paxie<br/>swarm orchestrator<br/>0.x in January"]
+    P --> CP["Code Puppy 1.0<br/>a distribution of Pax"]
+```
+
+| Project | What it is | The one thing to remember |
+| --- | --- | --- |
+| **Code Puppy** (`code-puppy`) | The author's weekend coding agent (May 2025, on Pydantic AI, at Walmart), adopted internally, first CLI stable on Cerebras. For 1.0 (PR #1124) **222,143 lines of bespoke runtime were deleted** and `pup` rebuilt in 3,760 lines as a distribution of `pydantic-ai-pax`: all nine sandbox extras, automatic migration of `~/.code_puppy`, a bridge for legacy plugins, the puppy personality as a toggleable plugin. | A whole coding agent can be a *thin distribution* of Pax — the Harness absorbed it. |
+| **Termflow** (`termflow-md` 1.0) | The pure-Python streaming-Markdown and multi-window TUI engine under Pax: `/diffs` review screen, background `/fork`, mid-turn menus without dropping streaming. Two dependencies (`pygments`, `wcwidth`), raw ANSI/OSC on a cell-diffing buffer, no Node, no React-in-terminal (Ink flickers and eats memory). Runs shareware DOOM. | A full TUI without a JavaScript runtime. |
+| **Prism** (`mpfaffenberger/prism`) | Open-source GitHub PR autoreviewer you can argue with in review threads, on any provider. Assembled only from Harness capabilities plus FastAPI, DBOS and Logfire. | The **finder / independent checker** two-pass: a bug-hunter proposes, a skeptic that reads the code cold confirms, corrects or rejects, *before anything is posted*. |
+| **Paxie** | The author's always-on swarm orchestrator and personal assistant (own server, PWA on the phone, 120+ SaaS integrations, scheduler). **Not shipped yet**: `0.x` preview announced for January 2027. | The inverted contract: many agents work in the background and call the human only for a real decision. |
+
+Prism deserves a second look because it is the course's judge pattern at product scale, and its
+PR threads show the discipline: on PR #73 Prism flagged a race, the author's Pax agent refused,
+Prism re-verified every link in the call chain and held its ground until the agent conceded; on
+PR #65 it raised a blocking finding, the agent contested it, Prism compared base against head
+and *withdrew the block*. A judge that can hold **and** retract, on evidence. Its plumbing is the
+section-11 vocabulary in one place: `FileSystem(read_only=True)` so review agents have no write
+and no GitHub token; `TieredCompaction` escalating through `ClampOversizedMessages` →
+`DeduplicateFileReads` → `ClearToolResults` → `SummarizingCompaction`; `ToolOutputLimits`
+spilling big diffs to disk for lossless paging; `DetectLoops`; `StepPersistence` carrying review
+memory across follow-up pushes; `SmolSandbox` for untrusted code.
+
+How Paxie gets to 150 issues in parallel without a big server: threads fan out, and each one's
+tools run in a disposable cloud sandbox or on the author's own machines through **Paxie Dock**
+(`paxie dock`) — the loop on the central server, the builds and test suites on the docked
+machines' spare CPU and RAM. The same split as `/workspace`, one level up.
+
+### Revisited for Home Factory at 1.0
+
+The reuse order above still holds. What 1.0 changes:
+
+- **The ops lane gets cheaper to justify.** Pax is stable, needs no install (`uvx`), and speaks to
+  the home model through `/model add` — a read-only ops agent in front of the factory is a config
+  file, not a project.
+- **`/workspace` answers the "where does it run" question** for heavy work: the loop at home, the
+  `pytest` and builds in a throwaway sandbox — or the reverse when the home GPU is the expensive
+  part.
+- **A Prism-style reviewer is now assembleable, not hand-built**: read-only workspace + finder
+  and cold checker + `StepPersistence`. It complements, and does not replace, the objective
+  pytest/sha256 gates — a model's verdict is prose until a test agrees.
+- **Freehand is a prompt to audit, not to adopt**: the factory's own AGENTS.md and gates are
+  guards (keep), but every "helpful" block of instructions should be asked whether it scaffolds a
+  weaker model.
+
 ### Stability: read before pinning
 
-The Harness uses **0.x versioning to signal API stability, not maturity**: tested end-to-end and
-meant for production, but minor releases may rename parameters, change defaults, or restructure
-APIs. Each Harness release pairs with the Pydantic AI release of the same number (Harness
-`0.51.0` ships with Pydantic AI `2.51.0`) and pins that exact `pydantic-ai-slim` — so adding the
-Harness to this fork would replace the `2.71.0` pin. Try it in a scratch project first; for Home
-Factory, pin exact pairs and read the release notes on every minor upgrade. Pax, in beta, moves
-faster still.
+With 1.0 both the Harness and Pax adopt **the same semantic-versioning guarantee as Pydantic AI**:
+public signatures, default parameter values and persisted message-history schemas are stable
+within the major (everything outside `pydantic_ai_harness.experimental`). The 0.x rule — minor
+releases may rename — is over.
+
+Two habits survive anyway. The Harness still **pins an exact paired `pydantic-ai-slim`** (the announcement does not say
+which — read the release notes), so adding it here would replace the `2.71.0` pin — do it in a
+scratch project first. And persisted schemas being
+stable is not the same as your *own* persisted history being forward-compatible across your own
+capability changes: keep the golden runs that prove a resume still works.
 
 Kitchen: the course taught the brigade itself; the Harness is the rest of the building — cold
-room, locked doors, the reservation book, power that comes back after a blackout — and Pax is the
-front window you can point at any chef you wrote.
+room, locked doors, the reservation book, power that comes back after a blackout — Pax is the
+front window you can point at any chef you wrote, `/workspace` is the prep kitchen out back where
+the dirty work happens, Freehand is the chef who insists on an empty station, and Prism is the
+inspector who quotes the line before writing anything on the report.
 
+> **One sentence to keep:** Harness 1.0 is a stable box of guards and tools you clip onto any
+> Pydantic AI agent, Pax is the terminal that uses the box, and `/workspace` is how the box's
+> noisy parts run somewhere other than your machine.
 ## 12. Where the course uses each concept
 
 | Concept | Introduced | You will use it again in |
@@ -621,7 +834,7 @@ front window you can point at any chef you wrote.
 Modules 3 and 4 (as released) focus on batch Jobs, spot interruption, cost and run limits, then
 evaluation, fine-tuning and MLflow tracing — the PydanticAI teaching is concentrated in Module 2,
 which is exactly why this file exists. Section 11 covers the one layer the course never touches —
-the Harness and Pax — kept here for the Home Factory reuse angle. The framework stays pinned at
+the Harness and the Pax ecosystem — kept here for the Home Factory reuse angle. The framework stays pinned at
 repo level, so expect it to remain the agent layer of the factory.
 
 ## 13. Kitchen glossary
@@ -644,6 +857,11 @@ repo level, so expect it to remain the agent layer of the factory.
 | Harness | The rest of the building around the brigade: cold room, locked doors, reservation book, backup power |
 | Capability | A bolt-on station unit for `capabilities=[...]` — what you leave out is what the chef cannot do |
 | Pax | The front-of-house window; point it at any chef with `--agent` |
+| Plugin | A station unit as the front window sells it: tools, briefing, hooks and widgets in one toggle |
+| `/workspace` | The prep kitchen out back: same chefs, dirty work done elsewhere, desk stays cold |
+| Freehand | The chef who asks for an empty station and one good knife: a `shell` tool and a notebook they edit |
+| Prism's finder / checker | The cook who spots the problem, then the inspector who reads the recipe cold before telling the customer |
+| Paxie | The maître d' running fifty kitchens at once, calling you only when a decision is yours |
 
 ## 14. Flash cards
 
@@ -678,6 +896,24 @@ Q&A:
     front of it. Each works without the other.
 11. Is a tool allowlist a security boundary? — No: it guards against accidents only. An agent
     with `Shell` reaches everything its user can; untrusted agents belong in a sandbox workspace.
+12. With `/workspace modal`, what runs on the laptop? — Only the agent loop; every edit, build and
+    shell command runs in the sandbox, and the uncommitted tree travels as a `git bundle`.
+13. Freehand's claim? — Long prompts, many tools and automatic compaction are crutches for weak
+    models and cages for strong ones: one `shell` tool and a transcript the model edits, ~400
+    tokens to start.
+14. Freehand plugin vs purist mode in Pax? — The default keeps the guards (`ask_user`, `hooks`,
+    `repo_context`, MCP, `spend_limits`); purist holds those off too, so gated commands are
+    denied, not asked — sandbox it.
+15. What is a Pax plugin? — A type-safe wrapper over one or more Capabilities: tools, instructions,
+    hooks, slash commands, status widgets — and `coder` is one, so `/plugins disable coder` works.
+16. Prism's two passes? — A finder hunts bugs; an independent checker reads the code cold and
+    confirms, corrects or rejects before anything reaches GitHub. It can hold, and retract.
+17. Code Puppy 1.0 in one number? — 222,143 lines deleted; `pup` is now a 3,760-line distribution
+    of Pax.
+18. What is stable at Harness 1.0? — Public signatures, default parameter values and persisted
+    message-history schemas, within the major, outside `.experimental`.
+19. Paxie vs Pax? — Pax is one agent's terminal; Paxie (0.x in January) orchestrates a swarm and
+    calls you only for real decisions, with tool work on sandboxes or `paxie dock` machines.
 
 ## 15. Learn by rebuilding
 
@@ -693,6 +929,13 @@ Q&A:
 5. In a scratch project (the Harness would bump this fork's `pydantic-ai-slim` pin), rebuild the
    read-only code reader from section 11 over this repo and ask it where `gate()` is enforced —
    compare its answer with your own reading of `04-judge-loop`.
+6. Run `uvx pydantic-ai-pax` in a scratch repo: `/plugins disable coder` and confirm it has no
+   file tools; re-enable it; then try `/plugins enable freehand` and read the transcript file the
+   agent is editing.
+7. Serve a small model locally (vLLM on the 3090) and add it through `/model add` →
+   `openai-compatible`; check that the context window Pax reports matches the server's.
+8. Sketch a Prism-style reviewer for this repo on paper only: which capabilities give the finder,
+   which give the cold checker, and why neither has a GitHub token.
 
 ## 16. Resources
 
@@ -704,5 +947,9 @@ Q&A:
 - Lesson notebooks: `code/03-gpu-tools.ipynb`, `code/04-judge-loop.ipynb`
 - Personal marimo ports: `code/02-media-agent.py`, `code/03-gpu-tools-marimo.py`, `code/04-judge-loop-marimo.py`
 - Pydantic AI Harness docs: https://pydantic.dev/docs/ai/harness/
-- Pax docs (beta): https://pydantic.dev/docs/ai/pax/
-- Pax & Harness beta announcement: https://pydantic.dev/articles/pax-harness-beta
+- Pax docs: https://pydantic.dev/docs/ai/pax/
+- Pax 1.0 & Harness 1.0 announcement (the source of the 1.0 subsections):
+  https://pydantic.dev/articles/pax-harness-1-0
+- Pax & Harness beta announcement (what the beta looked like): https://pydantic.dev/articles/pax-harness-beta
+- Prism: https://github.com/mpfaffenberger/prism · Freehand: https://github.com/microsoft/FreeHand
+- Code Puppy: `code-puppy` on PyPI · Termflow: `termflow-md` on PyPI
